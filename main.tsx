@@ -6,6 +6,7 @@ import entries from './archive.json';
 import BurakPortrait from './BurakPortrait';
 import './style.css';
 
+const Cinematic = React.lazy(()=>import('./Cinematic'));
 const archive = 'https://burak-oksuz-arsiv.belovedzinnia8.chatgpt.site/';
 const reels = [
   ['context-window','context'], ['token','token'], ['7-claude-skilli','skill'],
@@ -32,7 +33,7 @@ function Hero(){
       <h1 lang="en">Hi I'm <em>Burak</em></h1>
       <p>Yapay zekâyla denediklerimi, kullandığım promptları ve üretirken aldığım notları burada paylaşıyorum.</p>
       <a className="primary" href="#projects">Arşivi keşfet <ArrowUpRight size={21}/></a>
-    </div><motion.div className="portrait-scene" style={{scale:reduced?1:scale}}><BurakPortrait/></motion.div></div>
+    </div><motion.div className="portrait-scene" style={{scale:reduced?1:scale}}><BurakPortrait/><a className="cinema-link" href="/?portre=sinematik">Oyun sinematiğini aç <ArrowUpRight size={15}/></a></motion.div></div>
     <div className="hero-foot"><a href="#kesitler"><ArrowDownLeft size={17}/> Video kesitlerine in</a><span>@burakoksuz.ai</span></div>
   </section>;
 }
@@ -78,4 +79,8 @@ function App(){
   },[]);
   return <main><Hero/><Videos/><Library/><footer id="iletisim"><strong>Burak Öksüz</strong><Socials/><a href="#bas">Başa dön <ArrowRight size={16}/></a></footer></main>;
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+createRoot(document.getElementById('root')!).render(
+  new URLSearchParams(location.search).get('portre')==='sinematik'
+    ? <React.Suspense fallback={<p role="status">Sahne açılıyor…</p>}><Cinematic/></React.Suspense>
+    : <App/>
+);
