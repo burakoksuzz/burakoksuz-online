@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "context-window",
+    "title": "Context Window",
+    "kind": "Yapay Zekâ 101",
+    "desc": "Sohbet uzadıkça model önceki mesajları neden unutuyor? Yapay Zekâ 101 serisinin ikinci bölümü.",
+    "info": "Video",
+    "url": "icerik/context-window/index.html",
+    "cover": "icerik/context-window/kapak.png"
+  },
+  {
+    "slug": "yapay-zeka-rolleri",
+    "title": "Yapay zekâ ile rolün değişiyor",
+    "kind": "Rehber",
+    "desc": "Yazılım geliştirme döngüsünde yapay zekâyla birlikte değişen rolleri videoda incele.",
+    "info": "Video",
+    "url": "icerik/yapay-zeka-rolleri/index.html",
+    "cover": "icerik/yapay-zeka-rolleri/kapak.png"
+  },
+  {
+    "slug": "7-claude-skilli",
+    "title": "7 Claude skill sıralaması",
+    "kind": "Skill",
+    "desc": "Yedi Claude skill’ini sıralamadaki yerleriyle incele.",
+    "info": "9 slayt",
+    "url": "icerik/7-claude-skilli/index.html",
+    "cover": "icerik/7-claude-skilli/slayt-01.png"
+  },
+  {
+    "slug": "30-claude-eklentisi",
+    "title": "30 Claude eklentisi",
+    "kind": "Rehber",
+    "desc": "Kod, araştırma, tasarım ve içerik üretimi için eklentileri kullanım alanına göre keşfet.",
+    "info": "7 slayt",
+    "url": "icerik/30-claude-eklentisi/index.html",
+    "cover": "icerik/30-claude-eklentisi/kapak.png"
+  },
+  {
+    "slug": "token",
+    "title": "Token nedir?",
+    "kind": "Yapay Zekâ 101",
+    "desc": "Token, token kimliği ve kullanım kotasını altı slaytta incele.",
+    "info": "6 slayt",
+    "url": "icerik/token/index.html",
+    "cover": "icerik/token/kapak.png"
+  },
+  {
+    "slug": "50-claude-animasyonu",
+    "title": "50 Claude animasyonu",
+    "kind": "Prompt",
+    "desc": "Zee (@zeeuiux) tarafından hazırlanan 50 animasyon promptu ve örnek reel.",
+    "info": "50 prompt · Markdown",
+    "url": "icerik/50-claude-animasyonu/index.html",
+    "cover": "icerik/50-claude-animasyonu/kapak.png"
+  },
+  {
+    "slug": "tiktok-live-oyun",
+    "title": "TikTok LIVE oyun yapım rehberi",
+    "kind": "Rehber",
+    "desc": "Canlı yayın etkileşimlerini oyuna dönüştürmek için mimari, geliştirme promptları ve yayın öncesi test dosyaları.",
+    "info": "PDF · 4 Markdown · Ortam şablonu",
+    "url": "icerik/tiktok-live-oyun/index.html",
+    "cover": "icerik/tiktok-live-oyun/kapak.png"
+  }
+]
