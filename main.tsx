@@ -1,17 +1,12 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform} from 'framer-motion';
-import {ArrowDownLeft, ArrowRight, ArrowUpRight, Instagram, RotateCw} from 'lucide-react';
+import {motion, useReducedMotion, useScroll, useTransform} from 'framer-motion';
+import {ArrowDownLeft, ArrowRight, ArrowUpRight, Instagram} from 'lucide-react';
 import entries from './archive.json';
+import BurakPortrait from './BurakPortrait';
 import './style.css';
 
 const archive = 'https://burak-oksuz-arsiv.belovedzinnia8.chatgpt.site/';
-const poses = [
-  {id: 'selam', name: 'Selam'},
-  {id: 'dusun', name: 'Düşünürken'},
-  {id: 'robot', name: 'Robotla'},
-  {id: 'goz', name: 'Göz kırparken'},
-];
 const reels = [
   ['context-window','context'], ['token','token'], ['7-claude-skilli','skill'],
   ['50-claude-animasyonu','animasyon'], ['yapay-zeka-rolleri','rol'], ['30-claude-eklentisi','eklenti'],
@@ -21,35 +16,6 @@ function Socials(){
   return <div className="socials">
     <a href="https://www.instagram.com/burakoksuz.ai/" target="_blank" rel="noopener noreferrer" aria-label="Burak Öksüz Instagram profili"><Instagram size={19}/></a>
     <a href="https://www.tiktok.com/@burakoksuz.ai" target="_blank" rel="noopener noreferrer" aria-label="Burak Öksüz TikTok profili"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.6 1c.4 3.1 2.3 5.1 5.4 5.4v3.8a10.1 10.1 0 0 1-5.4-1.8v7.8a7 7 0 1 1-6.1-6.9v4a3.1 3.1 0 1 0 2.2 3V1z"/></svg></a>
-  </div>;
-}
-
-function Portrait(){
-  const [index,setIndex] = useState(0);
-  const reduced = useReducedMotion();
-  const x = useMotionValue(0), y = useMotionValue(0);
-  const rotateY = useSpring(x,{stiffness:150,damping:20});
-  const rotateX = useSpring(y,{stiffness:150,damping:20});
-  function tilt(event:React.PointerEvent<HTMLDivElement>){
-    if(reduced || event.pointerType !== 'mouse') return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    x.set(((event.clientX-rect.left)/rect.width-.5)*10);
-    y.set((.5-(event.clientY-rect.top)/rect.height)*8);
-  }
-  return <div className="portrait-area" onPointerMove={tilt} onPointerLeave={()=>{x.set(0);y.set(0)}}>
-    <motion.div className="portrait-card" style={{rotateX,rotateY}}>
-      <div className="portrait-art">
-        <div className="orb" aria-hidden="true"/>
-        <button className="pose-next" onClick={()=>setIndex(value=>(value+1)%poses.length)} aria-label="Sonraki avatar pozunu göster">
-          <img src={'/avatar/'+poses[index].id+'.webp'} alt={'Burak Öksüz avatarı — '+poses[index].name} fetchPriority="high"/>
-          <span className="rotate-icon" aria-hidden="true"><RotateCw size={18}/></span>
-        </button>
-      </div>
-      <div className="portrait-caption">
-        <div><small>AVATAR</small><strong aria-live="polite">{poses[index].name}</strong></div>
-        <div className="pose-options" role="group" aria-label="Avatar pozu seç">{poses.map((pose,i)=><button key={pose.id} aria-label={pose.name} aria-pressed={i===index} onClick={()=>setIndex(i)}><img src={'/avatar/'+pose.id+'-mini.webp'} alt=""/></button>)}</div>
-      </div>
-    </motion.div>
   </div>;
 }
 
@@ -66,7 +32,7 @@ function Hero(){
       <h1 lang="en">Hi I'm <em>Burak</em></h1>
       <p>Yapay zekâyla denediklerimi, kullandığım promptları ve üretirken aldığım notları burada paylaşıyorum.</p>
       <a className="primary" href="#projects">Arşivi keşfet <ArrowUpRight size={21}/></a>
-    </div><motion.div className="portrait-scene" style={{scale:reduced?1:scale}}><Portrait/></motion.div></div>
+    </div><motion.div className="portrait-scene" style={{scale:reduced?1:scale}}><BurakPortrait/></motion.div></div>
     <div className="hero-foot"><a href="#kesitler"><ArrowDownLeft size={17}/> Video kesitlerine in</a><span>@burakoksuz.ai</span></div>
   </section>;
 }
