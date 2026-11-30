@@ -1370,13 +1370,16 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
   font-size: 13.5px;
   color: var(--secondary);
 }
 
 .bento-footer-links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 14px 20px;
 }
 
 .bento-footer-links a:hover {
