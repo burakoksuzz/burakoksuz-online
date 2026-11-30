@@ -387,6 +387,10 @@ button {
   display: block;
 }
 
+.bento-intro {
+  min-width: 0;
+}
+
 .bento-headline {
   margin: 0;
   font-size: clamp(28px, 3vw, 40px);
@@ -1923,7 +1927,34 @@ button {
   .bento-shell,
   .ec-shell,
   .bento-footer {
-    padding-inline: 18px;
+    padding-inline: 16px;
+  }
+
+  .bento-topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 14px;
+  }
+
+  .bento-brand {
+    white-space: nowrap;
+  }
+
+  .bento-topbar-actions {
+    margin-left: auto;
+    gap: 6px;
+  }
+
+  .bento-social-link {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .bento-back-btn {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    white-space: nowrap;
   }
 
   .bento-nav {
@@ -1938,6 +1969,17 @@ button {
   .bento-avatar-wrap {
     width: 108px;
     height: 108px;
+  }
+
+  .bento-voice-pill {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .bento-waveform {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
   }
 
   .bento-card--downloads,
@@ -1967,6 +2009,13 @@ button {
   .bento-search-box,
   .ec-search {
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .bento-social-buttons,
+  .bento-resource-social-row {
+    grid-template-columns: 1fr;
   }
 }
 
