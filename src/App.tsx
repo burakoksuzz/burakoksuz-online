@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowUpRight,
-  BookOpen,
   Download,
   ExternalLink,
   FileText,
@@ -10,7 +9,6 @@ import {
   Layers,
   Mail,
   MapPin,
-  Newspaper,
   Pause,
   Play,
   Search,
@@ -24,12 +22,10 @@ import AnimationsPage from './AnimationsPage';
 import TokenPage from './TokenPage';
 import {
   ABOUT_INFO,
-  BLOG_POSTS,
   DOWNLOADS,
   SITE_PROFILE,
   VIDEOS,
   WORK_STEPS,
-  type BlogPost,
   type DownloadResource,
   type VideoItem,
 } from './siteData';
@@ -104,7 +100,6 @@ export default function App() {
 
   // Modals & filters
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [videoFilter, setVideoFilter] = useState<'Tümü' | 'Instagram' | 'TikTok'>('Tümü');
   const [downloadQuery, setDownloadQuery] = useState('');
   const [downloadCategory, setDownloadCategory] = useState<string>('Tümü');
@@ -231,7 +226,6 @@ export default function App() {
             <a href="#videolar">Videolar</a>
             <a href="#dosyalar">Dosyalar</a>
             <a href="#hakkinda">Hakkında</a>
-            <a href="#blog">Blog &amp; Haberler</a>
           </nav>
         )}
 
@@ -580,29 +574,6 @@ export default function App() {
               </div>
             </article>
 
-            {/* Card 3: Blog & AI Haberleri */}
-            <article className="bento-card bento-card--blog bento-reveal" style={{ animationDelay: '240ms' }}>
-              <div className="bento-card-header">
-                <span className="bento-chip">
-                  <Newspaper size={12} /> Blog &amp; Haberler
-                </span>
-                <span className="bento-muted-tag">Yakında</span>
-              </div>
-
-              <div className="bento-blog-card-inner">
-                <h2 className="bento-blog-title">
-                  Yapay Zekâ &amp; Teknoloji Notları
-                </h2>
-                <p className="bento-blog-sub">
-                  Burak Öksüz · Güncel AI gelişmeleri ve pratik rehberler çok yakında burada.
-                </p>
-
-                <a href="#blog" className="bento-blog-cta">
-                  Taslakları gör <ArrowUpRight size={14} />
-                </a>
-              </div>
-            </article>
-
             {/* Card 4: Kanallar */}
             <article className="bento-card bento-card--social bento-reveal" style={{ animationDelay: '320ms' }}>
               <div className="bento-card-header">
@@ -918,41 +889,6 @@ export default function App() {
               </div>
             </article>
           </section>
-
-          {/* SECTION 4: BLOG & AI / TECH NEWS */}
-          <section id="blog" className="bento-section">
-            <div className="bento-section-head">
-              <div>
-                <span className="bento-section-eyebrow">YAPAY ZEKÂ &amp; TEKNOLOJİ</span>
-                <h2 className="bento-section-title">Blog &amp; Haberler</h2>
-              </div>
-              <span className="bento-chip">
-                <Sparkles size={12} /> Yakında aktif
-              </span>
-            </div>
-
-            <div className="bento-blog-grid">
-              {BLOG_POSTS.map((post) => (
-                <article
-                  key={post.id}
-                  className="bento-card bento-blog-item"
-                  onClick={() => setSelectedPost(post)}
-                >
-                  <div className="bento-blog-item-top">
-                    <span className="bento-chip">{post.category}</span>
-                    <span className="bento-muted-tag">
-                      {post.status} · {post.readTime}
-                    </span>
-                  </div>
-                  <h3>{post.title}</h3>
-                  <p>{post.excerpt}</p>
-                  <span className="bento-read-more">
-                    <BookOpen size={14} /> Önizle
-                  </span>
-                </article>
-              ))}
-            </div>
-          </section>
         </main>
       )}
 
@@ -1036,29 +972,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Blog Draft Modal */}
-      {selectedPost && (
-        <div className="bento-modal-backdrop" onClick={() => setSelectedPost(null)}>
-          <div className="bento-modal bento-modal--narrow" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="bento-modal-close"
-              aria-label="Kapat"
-              onClick={() => setSelectedPost(null)}
-            >
-              <X size={18} />
-            </button>
-            <div className="bento-modal-body">
-              <span className="bento-chip">{selectedPost.category}</span>
-              <h3 style={{ marginTop: 12 }}>{selectedPost.title}</h3>
-              <p>{selectedPost.excerpt}</p>
-              <div className="bento-draft-notice">
-                Bu yazı alanı şu an <strong>{selectedPost.status}</strong> durumunda. Yeni yazılar eklendiğinde doğrudan burada yayınlanacak.
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -556,14 +556,14 @@ button {
 }
 
 .bento-card--downloads {
-  grid-column: span 4;
+  grid-column: span 5;
   min-height: 264px;
   display: flex;
   flex-direction: column;
 }
 
 .bento-card--video {
-  grid-column: span 5;
+  grid-column: span 7;
   min-height: 264px;
   display: flex;
   flex-direction: column;

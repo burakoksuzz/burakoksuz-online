@@ -26,16 +26,6 @@ export interface DownloadResource {
   cover: string;
 }
 
-export interface BlogPost {
-  id: string;
-  title: string;
-  category: 'Yapay Zekâ' | 'Teknoloji' | 'Haberler';
-  date: string;
-  readTime: string;
-  excerpt: string;
-  status: 'Taslak' | 'Yakında';
-}
-
 export interface WorkStep {
   step: string;
   label: string;
@@ -113,36 +103,6 @@ export const DOWNLOADS: DownloadResource[] = [
   },
 ];
 
-export const BLOG_POSTS: BlogPost[] = [
-  {
-    id: 'ai-haberler-yakinda',
-    title: 'Haftalık Yapay Zekâ & Teknoloji Notları',
-    category: 'Haberler',
-    date: 'Yakında',
-    readTime: '3 dk',
-    excerpt: 'Yeni çıkan modeller, açık kaynak araçlar ve günlük iş akışını etkileyen teknoloji haberleri burada toplanacak.',
-    status: 'Yakında',
-  },
-  {
-    id: 'agentic-workflow-blog',
-    title: 'Ajan Tabanlı Kodlama Araçları Nereye Gidiyor?',
-    category: 'Yapay Zekâ',
-    date: 'Taslak',
-    readTime: '5 dk',
-    excerpt: 'MCP sunucuları, yerel araç entegrasyonları ve içerik üreticileri için pratik otomasyon yaklaşımları.',
-    status: 'Taslak',
-  },
-  {
-    id: 'icerik-otomasyon-notlari',
-    title: 'Kısa Video Üretiminde Teknik Altyapı',
-    category: 'Teknoloji',
-    date: 'Taslak',
-    readTime: '4 dk',
-    excerpt: 'Instagram Reels ve TikTok içeriklerini destekleyen kaynak dağıtımı ve dosya paylaşım düzeni.',
-    status: 'Taslak',
-  },
-];
-
 export const WORK_STEPS: WorkStep[] = [
   {
     step: '01',
@@ -164,8 +124,8 @@ export const WORK_STEPS: WorkStep[] = [
   },
   {
     step: '04',
-    label: '04 Oku',
-    title: '04 Blog & Haberleri Takip Et',
-    description: 'Yakında açılacak blog bölümünde yapay zekâ ve teknoloji gündemini özet yazılarla takip et.',
+    label: '04 Takip Et',
+    title: '04 Yeni İçerikleri Kaçırma',
+    description: 'Yeni yapay zekâ videoları ve incelemeler için @burakoksuz.tech ve @burakoksuz.ai hesaplarını takip et.',
   },
 ];
