@@ -1,0 +1,1062 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BookOpen,
+  Download,
+  ExternalLink,
+  FileText,
+  Film,
+  Layers,
+  Mail,
+  MapPin,
+  Newspaper,
+  Pause,
+  Play,
+  Search,
+  SkipBack,
+  SkipForward,
+  Sparkles,
+  Volume2,
+  X,
+} from 'lucide-react';
+import AnimationsPage from './AnimationsPage';
+import {
+  ABOUT_INFO,
+  BLOG_POSTS,
+  DOWNLOADS,
+  SITE_PROFILE,
+  VIDEOS,
+  WORK_STEPS,
+  type BlogPost,
+  type DownloadResource,
+  type VideoItem,
+} from './siteData';
+
+const WAVEFORM_BARS = Array.from({ length: 64 }, (_, i) => {
+  const burst1 = Math.exp(-Math.pow((i - 18) / 5.5, 2)) * 0.65;
+  const burst2 = Math.exp(-Math.pow((i - 44) / 6.5, 2)) * 0.72;
+  const seed = Math.abs(Math.sin(i * 1.73 + 0.4)) * 0.42;
+  return Math.min(1, Math.max(0.18, 0.22 + seed + burst1 + burst2));
+});
+
+function InstagramLogo({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="2" />
+      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+function TikTokLogo({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.26 8.26 0 0 0 4.76 1.5V6.86a4.84 4.84 0 0 1-1-.17z" />
+    </svg>
+  );
+}
+
+function LinkedInLogo({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  );
+}
+
+function formatTime(totalSeconds: number) {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = Math.floor(totalSeconds % 60);
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+function parseResourceHash(): string | null {
+  const hash = window.location.hash;
+  if (hash.startsWith('#/kaynak/')) {
+    return decodeURIComponent(hash.slice('#/kaynak/'.length));
+  }
+  return null;
+}
+
+export default function App() {
+  const [resourceId, setResourceId] = useState<string | null>(() => parseResourceHash());
+
+  // Voice note pill state
+  const [voicePlaying, setVoicePlaying] = useState(true);
+  const [voiceTime, setVoiceTime] = useState(0);
+  const voiceDuration = 28;
+
+  // Featured video player in bento card (default to context-window)
+  const defaultPreviewIdx = Math.max(
+    0,
+    VIDEOS.findIndex((v) => v.id === 'context-window'),
+  );
+  const [activeVideoIdx, setActiveVideoIdx] = useState(defaultPreviewIdx);
+  const [cardVideoPlaying, setCardVideoPlaying] = useState(false);
+  const cardVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  // How it works segmented step
+  const [activeStep, setActiveStep] = useState(0);
+  const [stepHoldUntil, setStepHoldUntil] = useState(0);
+
+  // Modals & filters
+  const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
+  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const [videoFilter, setVideoFilter] = useState<'Tümü' | 'Instagram' | 'TikTok'>('Tümü');
+  const [downloadQuery, setDownloadQuery] = useState('');
+  const [downloadCategory, setDownloadCategory] = useState<string>('Tümü');
+
+  const activeVideo = VIDEOS[activeVideoIdx];
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setResourceId(parseResourceHash());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const navigateToResource = (id: string) => {
+    setSelectedVideo(null);
+    window.location.hash = `#/kaynak/${encodeURIComponent(id)}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateHome = (sectionHash?: string) => {
+    window.location.hash = sectionHash ? sectionHash : '';
+    if (!sectionHash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    if (!voicePlaying) return;
+    const id = window.setInterval(() => {
+      setVoiceTime((prev) => (prev >= voiceDuration ? 0 : prev + 0.2));
+    }, 200);
+    return () => window.clearInterval(id);
+  }, [voicePlaying]);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (Date.now() < stepHoldUntil) return;
+      setActiveStep((prev) => (prev + 1) % WORK_STEPS.length);
+    }, 2600);
+    return () => window.clearInterval(id);
+  }, [stepHoldUntil]);
+
+  useEffect(() => {
+    const el = cardVideoRef.current;
+    if (!el) return;
+    if (cardVideoPlaying) {
+      el.play().catch(() => setCardVideoPlaying(false));
+    } else {
+      el.pause();
+    }
+  }, [cardVideoPlaying, activeVideoIdx]);
+
+  const handleStepClick = (idx: number) => {
+    setActiveStep(idx);
+    setStepHoldUntil(Date.now() + 7000);
+  };
+
+  const filteredVideos = useMemo(() => {
+    if (videoFilter === 'Tümü') return VIDEOS;
+    return VIDEOS.filter((v) => v.platform.includes(videoFilter));
+  }, [videoFilter]);
+
+  const downloadCategories = useMemo(
+    () => ['Tümü', ...Array.from(new Set(DOWNLOADS.map((d) => d.category)))],
+    [],
+  );
+
+  const filteredDownloads = useMemo(() => {
+    const q = downloadQuery.trim().toLowerCase();
+    return DOWNLOADS.filter((item) => {
+      const matchesCat = downloadCategory === 'Tümü' || item.category === downloadCategory;
+      const matchesQ =
+        !q ||
+        item.keyword.toLowerCase().includes(q) ||
+        item.title.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q);
+      return matchesCat && matchesQ;
+    });
+  }, [downloadQuery, downloadCategory]);
+
+  const linkedDownloadFor = (video: VideoItem): DownloadResource | undefined =>
+    DOWNLOADS.find((d) => d.id === video.downloadId);
+
+  const activeResource = useMemo(
+    () => (resourceId ? DOWNLOADS.find((d) => d.id === resourceId) ?? null : null),
+    [resourceId],
+  );
+
+  const resourceVideo = useMemo(
+    () => (activeResource ? VIDEOS.find((v) => v.downloadId === activeResource.id) ?? null : null),
+    [activeResource],
+  );
+
+  const voiceProgress = voiceTime / voiceDuration;
+
+  return (
+    <div className="bento-page">
+      {/* Top minimal navigation */}
+      <header className="bento-topbar">
+        <a
+          href="#"
+          className="bento-brand"
+          onClick={(e) => {
+            if (activeResource || resourceId) {
+              e.preventDefault();
+              navigateHome();
+            }
+          }}
+        >
+          <span className="bento-brand-dot" />
+          <span>{SITE_PROFILE.name}</span>
+        </a>
+
+        {activeResource ? (
+          <button
+            type="button"
+            className="bento-back-btn"
+            onClick={() => navigateHome()}
+          >
+            <ArrowLeft size={15} /> Ana sayfaya dön
+          </button>
+        ) : (
+          <nav className="bento-nav" aria-label="Ana menü">
+            <a href="#videolar">Videolar</a>
+            <a href="#dosyalar">Dosyalar</a>
+            <a href="#hakkinda">Hakkında</a>
+            <a href="#blog">Blog &amp; Haberler</a>
+          </nav>
+        )}
+
+        <div className="bento-topbar-actions">
+          <a
+            href={SITE_PROFILE.instagramUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="bento-social-link bento-brand-instagram"
+          >
+            <InstagramLogo size={14} /> Instagram <ArrowUpRight size={14} />
+          </a>
+          <a
+            href={SITE_PROFILE.tiktokUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="bento-social-link bento-brand-tiktok"
+          >
+            <TikTokLogo size={14} /> TikTok <ArrowUpRight size={14} />
+          </a>
+        </div>
+      </header>
+
+      {/* ROUTE 1: Dedicated 50 Claude Animasyonu Page */}
+      {resourceId === '50-claude-animasyonu' ? (
+        <AnimationsPage onBackHome={() => navigateHome()} />
+      ) : activeResource ? (
+        /* ROUTE 2: Other Dedicated Resource Pages */
+        <main key={activeResource.id} className="bento-shell bento-page-transition">
+          <div className="bento-resource-breadcrumb">
+            <button type="button" className="bento-back-link" onClick={() => navigateHome()}>
+              <ArrowLeft size={14} /> Ana sayfaya dön
+            </button>
+            <span>/</span>
+            <span className="bento-keyword-pill">#{activeResource.keyword}</span>
+          </div>
+
+          <section className="bento-resource-layout">
+            <article className="bento-card bento-resource-media">
+              <div className="bento-card-header">
+                <span className="bento-chip">
+                  <Film size={12} /> İlgili Video
+                </span>
+                {resourceVideo && (
+                  <span className="bento-platform-tag">{resourceVideo.platform}</span>
+                )}
+              </div>
+
+              <div className="bento-resource-player-wrap">
+                {resourceVideo?.videoUrl ? (
+                  <video
+                    src={resourceVideo.videoUrl}
+                    poster={resourceVideo.cover}
+                    controls
+                    playsInline
+                    className="bento-resource-player"
+                  />
+                ) : (
+                  <img
+                    src={resourceVideo?.cover ?? activeResource.cover}
+                    alt={activeResource.title}
+                    className="bento-resource-player"
+                  />
+                )}
+              </div>
+
+              {resourceVideo && (
+                <div className="bento-resource-video-info">
+                  <h2>{resourceVideo.title}</h2>
+                  <p>{resourceVideo.desc}</p>
+                </div>
+              )}
+            </article>
+
+            <article className="bento-card bento-resource-download">
+              <div className="bento-card-header">
+                <span className="bento-chip">
+                  <Download size={12} /> Yorum Kaynağı
+                </span>
+                <span className="bento-keyword-pill">#{activeResource.keyword}</span>
+              </div>
+
+              <h1 className="bento-resource-title">{activeResource.title}</h1>
+              <p className="bento-resource-desc">{activeResource.desc}</p>
+
+              <div className="bento-resource-filebox">
+                <div className="bento-resource-filemeta">
+                  <FileText size={18} />
+                  <div>
+                    <strong>{activeResource.fileName}</strong>
+                    <span>
+                      {activeResource.format} · {activeResource.size}
+                    </span>
+                  </div>
+                </div>
+
+                <a
+                  href={activeResource.fileUrl}
+                  download={activeResource.fileName}
+                  className="bento-btn-primary bento-btn-large"
+                >
+                  <Download size={16} /> Dosyayı İndir
+                </a>
+              </div>
+
+              <div className="bento-resource-social-row">
+                <a
+                  href={SITE_PROFILE.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bento-channel-btn bento-brand-instagram"
+                >
+                  <span className="bento-channel-title">
+                    <InstagramLogo size={15} /> Instagram’da İzle
+                  </span>
+                  <small>{SITE_PROFILE.instagramHandle}</small>
+                </a>
+                <a
+                  href={SITE_PROFILE.tiktokUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bento-channel-btn bento-brand-tiktok"
+                >
+                  <span className="bento-channel-title">
+                    <TikTokLogo size={15} /> TikTok’ta İzle
+                  </span>
+                  <small>{SITE_PROFILE.tiktokHandle}</small>
+                </a>
+              </div>
+            </article>
+          </section>
+
+          <section className="bento-section" style={{ marginTop: 42 }}>
+            <div className="bento-section-head">
+              <div>
+                <span className="bento-section-eyebrow">DİĞER YORUM KAYNAKLARI</span>
+                <h2 className="bento-section-title">Diğer Dosya Sayfaları</h2>
+              </div>
+            </div>
+            <div className="bento-download-grid">
+              {DOWNLOADS.filter((d) => d.id !== activeResource.id).map((item) => (
+                <article
+                  key={item.id}
+                  className="bento-card bento-download-card bento-clickable-card"
+                  onClick={() => navigateToResource(item.id)}
+                >
+                  <div className="bento-download-top">
+                    <span className="bento-keyword-pill">#{item.keyword}</span>
+                    <span className="bento-file-format">
+                      <FileText size={13} /> {item.format}
+                    </span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                  <div className="bento-download-footer">
+                    <span className="bento-cat-label">{item.category}</span>
+                    <span className="bento-btn-secondary">
+                      Sayfaya Git <ArrowUpRight size={14} />
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </main>
+      ) : (
+        /* ROUTE 3: MAIN BENTO HOMEPAGE (Electric Cobalt) */
+        <main key="home" className="bento-shell bento-page-transition">
+          {/* HERO / INTRO */}
+          <section className="bento-hero bento-reveal" style={{ animationDelay: '0ms' }}>
+            <div className="bento-avatar-wrap">
+              <img
+                src={SITE_PROFILE.avatar}
+                alt={SITE_PROFILE.avatarAlt}
+                className="bento-avatar"
+              />
+            </div>
+
+            <div className="bento-intro">
+              <h1 className="bento-headline">
+                Merhaba, ben {SITE_PROFILE.name} — {SITE_PROFILE.role}.{' '}
+                <span className="bento-headline-muted">{SITE_PROFILE.prevNote}</span>
+              </h1>
+
+              <p className="bento-bio">{SITE_PROFILE.bio}</p>
+
+              <div className="bento-pills-row">
+                <div className="bento-voice-pill" role="region" aria-label="Kısa sesli özet">
+                  <button
+                    type="button"
+                    className="bento-voice-btn"
+                    onClick={() => setVoicePlaying((p) => !p)}
+                    aria-label={voicePlaying ? 'Duraklat' : 'Oynat'}
+                  >
+                    {voicePlaying ? <Pause size={13} fill="currentColor" /> : <Play size={13} fill="currentColor" />}
+                  </button>
+
+                  <div className="bento-waveform" aria-hidden="true">
+                    {WAVEFORM_BARS.map((height, idx) => {
+                      const barRatio = idx / WAVEFORM_BARS.length;
+                      const passed = barRatio <= voiceProgress;
+                      const nearHead = voicePlaying && Math.abs(barRatio - voiceProgress) < 0.06;
+                      return (
+                        <span
+                          key={idx}
+                          className={`bento-wave-bar ${passed ? 'is-active' : ''} ${nearHead ? 'is-bounce' : ''}`}
+                          style={{ height: `${Math.round(height * 24)}px` }}
+                        />
+                      );
+                    })}
+                  </div>
+
+                  <span className="bento-voice-time">{formatTime(voiceTime)}</span>
+                </div>
+
+                <a href="#dosyalar" className="bento-status-pill">
+                  <span className="bento-green-dot-wrap" aria-hidden="true">
+                    <span className="bento-green-halo" />
+                    <span className="bento-green-dot" />
+                  </span>
+                  <span>{SITE_PROFILE.availabilityText}</span>
+                </a>
+
+                <a href={`mailto:${SITE_PROFILE.email}`} className="bento-status-pill">
+                  <Mail size={15} />
+                  <span>{SITE_PROFILE.email}</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* BENTO GRID */}
+          <section className="bento-grid" aria-label="Öne çıkan kartlar">
+            {/* Card 1: Yorum Dosyaları */}
+            <article className="bento-card bento-card--downloads bento-reveal" style={{ animationDelay: '80ms' }}>
+              <div className="bento-card-header">
+                <span className="bento-chip">
+                  <Download size={12} /> Yorum Dosyaları
+                </span>
+                <a href="#dosyalar" className="bento-mini-link">
+                  Tümü <ArrowUpRight size={12} />
+                </a>
+              </div>
+
+              <div className="bento-timeline-mask">
+                <div className="bento-timeline-list">
+                  {DOWNLOADS.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => navigateToResource(item.id)}
+                      className="bento-timeline-item"
+                    >
+                      <span className="bento-timeline-dot" />
+                      <div className="bento-timeline-content">
+                        <div className="bento-timeline-title">{item.title}</div>
+                        <div className="bento-timeline-meta">
+                          Kod: <strong>#{item.keyword}</strong> · {item.format}
+                        </div>
+                      </div>
+                      <span className="bento-dl-badge">Aç →</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </article>
+
+            {/* Card 2: Video Önizleme */}
+            <article className="bento-card bento-card--video bento-reveal" style={{ animationDelay: '160ms' }}>
+              <div className="bento-card-header">
+                <span className="bento-chip">
+                  <Film size={12} /> Video Önizleme
+                </span>
+                <span className="bento-platform-tag">{activeVideo.platform}</span>
+              </div>
+
+              <div className="bento-media-body">
+                <div className="bento-media-thumb-wrap" onClick={() => setSelectedVideo(activeVideo)}>
+                  <video
+                    ref={cardVideoRef}
+                    src={activeVideo.videoUrl}
+                    poster={activeVideo.cover}
+                    muted
+                    loop
+                    playsInline
+                    className="bento-media-thumb"
+                  />
+                  <span className="bento-media-expand">İzle</span>
+                </div>
+
+                <div className="bento-media-info">
+                  <div>
+                    <h2 className="bento-media-title">{activeVideo.title}</h2>
+                    <p className="bento-media-sub">
+                      {activeVideo.category} · Kod: #{activeVideo.code}
+                    </p>
+                  </div>
+
+                  <div className="bento-progress-row">
+                    <div className="bento-progress-track">
+                      <div
+                        className="bento-progress-fill"
+                        style={{ width: cardVideoPlaying ? '68%' : '36%' }}
+                      />
+                    </div>
+                    <span className="bento-progress-time">{activeVideo.duration}</span>
+                  </div>
+
+                  <div className="bento-media-controls">
+                    <button
+                      type="button"
+                      aria-label="Önceki video"
+                      onClick={() =>
+                        setActiveVideoIdx((i) => (i - 1 + VIDEOS.length) % VIDEOS.length)
+                      }
+                    >
+                      <SkipBack size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className="bento-media-play"
+                      aria-label={cardVideoPlaying ? 'Videoyu duraklat' : 'Videoyu oynat'}
+                      onClick={() => setCardVideoPlaying((p) => !p)}
+                    >
+                      {cardVideoPlaying ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Sonraki video"
+                      onClick={() => setActiveVideoIdx((i) => (i + 1) % VIDEOS.length)}
+                    >
+                      <SkipForward size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className="bento-media-vol"
+                      aria-label="Tam önizlemeyi aç"
+                      onClick={() => setSelectedVideo(activeVideo)}
+                    >
+                      <Volume2 size={15} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* Card 3: Blog & AI Haberleri */}
+            <article className="bento-card bento-card--blog bento-reveal" style={{ animationDelay: '240ms' }}>
+              <div className="bento-card-header">
+                <span className="bento-chip">
+                  <Newspaper size={12} /> Blog &amp; Haberler
+                </span>
+                <span className="bento-muted-tag">Yakında</span>
+              </div>
+
+              <div className="bento-blog-card-inner">
+                <h2 className="bento-blog-title">
+                  Yapay Zekâ &amp; Teknoloji Notları
+                </h2>
+                <p className="bento-blog-sub">
+                  Burak Öksüz · Güncel AI gelişmeleri ve pratik rehberler çok yakında burada.
+                </p>
+
+                <a href="#blog" className="bento-blog-cta">
+                  Taslakları gör <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </article>
+
+            {/* Card 4: Kanallar */}
+            <article className="bento-card bento-card--social bento-reveal" style={{ animationDelay: '320ms' }}>
+              <div className="bento-card-header">
+                <span className="bento-chip">
+                  <MapPin size={12} /> Kanallar
+                </span>
+              </div>
+
+              <div className="bento-social-box">
+                <div className="bento-social-city">{SITE_PROFILE.location}</div>
+                <p className="bento-social-desc">
+                  Yeni videolar ve canlı yayın duyuruları için takip et.
+                </p>
+                <div className="bento-social-buttons">
+                  <a
+                    href={SITE_PROFILE.instagramUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bento-channel-btn bento-brand-instagram"
+                  >
+                    <span className="bento-channel-title">
+                      <InstagramLogo size={15} /> Instagram
+                    </span>
+                    <small>{SITE_PROFILE.instagramHandle}</small>
+                  </a>
+                  <a
+                    href={SITE_PROFILE.tiktokUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bento-channel-btn bento-brand-tiktok"
+                  >
+                    <span className="bento-channel-title">
+                      <TikTokLogo size={15} /> TikTok
+                    </span>
+                    <small>{SITE_PROFILE.tiktokHandle}</small>
+                  </a>
+                  <a
+                    href={SITE_PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bento-channel-btn"
+                  >
+                    <span className="bento-channel-title">
+                      <LinkedInLogo size={15} /> LinkedIn
+                    </span>
+                    <small>{SITE_PROFILE.linkedinHandle}</small>
+                  </a>
+                  <a
+                    href={`mailto:${SITE_PROFILE.email}`}
+                    className="bento-channel-btn"
+                  >
+                    <span className="bento-channel-title">
+                      <Mail size={15} /> E-posta
+                    </span>
+                    <small>{SITE_PROFILE.email}</small>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            {/* Card 5: Yorum yapanlara özel dosyalar */}
+            <article className="bento-card bento-card--comment-list bento-reveal" style={{ animationDelay: '400ms' }}>
+              <div className="bento-card-header">
+                <span className="bento-chip">
+                  <Sparkles size={12} /> Yorum Yapanlara Özel
+                </span>
+                <a href="#dosyalar" className="bento-mini-link">
+                  Merkez <ArrowUpRight size={12} />
+                </a>
+              </div>
+
+              <div className="bento-comment-files">
+                {DOWNLOADS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => navigateToResource(item.id)}
+                    className="bento-comment-file-row"
+                  >
+                    <span className="bento-keyword-pill">#{item.keyword}</span>
+                    <span className="bento-comment-file-name">{item.title}</span>
+                    <ArrowUpRight size={14} className="bento-comment-dl-icon" />
+                  </button>
+                ))}
+              </div>
+            </article>
+
+            {/* Card 6: Nasıl Çalışır */}
+            <article className="bento-card bento-card--steps bento-reveal" style={{ animationDelay: '480ms' }}>
+              <div className="bento-card-header">
+                <span className="bento-chip">
+                  <Layers size={12} /> Nasıl Çalışır
+                </span>
+              </div>
+
+              <div className="bento-step-body">
+                <div key={activeStep} className="bento-step-animate">
+                  <h2 className="bento-step-title">{WORK_STEPS[activeStep].title}</h2>
+                  <p className="bento-step-desc">{WORK_STEPS[activeStep].description}</p>
+                </div>
+
+                <div className="bento-segmented" role="tablist" aria-label="Kullanım adımları">
+                  <div
+                    className="bento-segmented-pill"
+                    style={{ transform: `translateX(${activeStep * 100}%)` }}
+                  />
+                  {WORK_STEPS.map((s, idx) => (
+                    <button
+                      key={s.step}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeStep === idx}
+                      className={`bento-segmented-btn ${activeStep === idx ? 'is-selected' : ''}`}
+                      onClick={() => handleStepClick(idx)}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </article>
+          </section>
+
+          {/* SECTION 1: VIDEO PREVIEWS */}
+          <section id="videolar" className="bento-section">
+            <div className="bento-section-head">
+              <div>
+                <span className="bento-section-eyebrow">INSTAGRAM &amp; TIKTOK</span>
+                <h2 className="bento-section-title">Video Önizlemeleri</h2>
+              </div>
+
+              <div className="bento-filter-group">
+                {(['Tümü', 'Instagram', 'TikTok'] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    className={`bento-filter-btn ${videoFilter === tab ? 'is-active' : ''}`}
+                    onClick={() => setVideoFilter(tab)}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="bento-video-grid">
+              {filteredVideos.map((video) => {
+                const dl = linkedDownloadFor(video);
+                return (
+                  <article key={video.id} className="bento-card bento-video-card">
+                    <div
+                      className="bento-video-cover-wrap"
+                      onClick={() => setSelectedVideo(video)}
+                    >
+                      <img src={video.cover} alt={video.title} className="bento-video-cover" />
+                      <span className={`bento-video-badge ${video.featured ? 'bento-video-badge--featured' : ''}`}>
+                        {video.featured ? 'Ana Video' : video.platform}
+                      </span>
+                      <span className="bento-video-play-icon">
+                        <Play size={16} fill="currentColor" />
+                      </span>
+                    </div>
+
+                    <div className="bento-video-card-body">
+                      <div className="bento-video-meta">
+                        <span>{video.category}</span>
+                        <span>Kod: #{video.code}</span>
+                      </div>
+                      <h3>{video.title}</h3>
+                      <p>{video.desc}</p>
+
+                      <div className="bento-video-actions">
+                        <button
+                          type="button"
+                          className="bento-btn-secondary"
+                          onClick={() => setSelectedVideo(video)}
+                        >
+                          Önizle
+                        </button>
+                        {dl && (
+                          <button
+                            type="button"
+                            className="bento-btn-primary"
+                            onClick={() => navigateToResource(dl.id)}
+                          >
+                            Sayfaya Git <ArrowUpRight size={14} />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* SECTION 2: RESOURCE PAGES DIRECTORY */}
+          <section id="dosyalar" className="bento-section">
+            <div className="bento-section-head">
+              <div>
+                <span className="bento-section-eyebrow">YORUMCULARA ÖZEL SAYFALAR</span>
+                <h2 className="bento-section-title">Kaynak &amp; Dosya Sayfaları</h2>
+              </div>
+
+              <label className="bento-search-box">
+                <Search size={15} />
+                <input
+                  type="search"
+                  value={downloadQuery}
+                  onChange={(e) => setDownloadQuery(e.target.value)}
+                  placeholder="Hashtag veya başlık ara (örn: ANIMASYON)"
+                  aria-label="Dosyalarda ara"
+                />
+              </label>
+            </div>
+
+            <div className="bento-filter-group bento-filter-group--left">
+              {downloadCategories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`bento-filter-btn ${downloadCategory === cat ? 'is-active' : ''}`}
+                  onClick={() => setDownloadCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            <div className="bento-download-grid">
+              {filteredDownloads.map((item) => (
+                <article
+                  key={item.id}
+                  className="bento-card bento-download-card bento-clickable-card"
+                  onClick={() => navigateToResource(item.id)}
+                >
+                  <div className="bento-download-top">
+                    <span className="bento-keyword-pill">#{item.keyword}</span>
+                    <span className="bento-file-format">
+                      <FileText size={13} /> {item.format} · {item.size}
+                    </span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                  <div className="bento-download-footer">
+                    <span className="bento-cat-label">{item.category}</span>
+                    <button
+                      type="button"
+                      className="bento-btn-primary"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigateToResource(item.id);
+                      }}
+                    >
+                      Sayfaya Git <ArrowUpRight size={14} />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {/* SECTION 3: HAKKINDA */}
+          <section id="hakkinda" className="bento-section">
+            <div className="bento-section-head">
+              <div>
+                <span className="bento-section-eyebrow">PROFİL &amp; DENEYİM</span>
+                <h2 className="bento-section-title">{ABOUT_INFO.title}</h2>
+              </div>
+              <a
+                href={SITE_PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="bento-btn-primary"
+              >
+                <LinkedInLogo size={15} /> LinkedIn Profili <ArrowUpRight size={14} />
+              </a>
+            </div>
+
+            <article className="bento-card bento-about-main">
+              <p className="bento-about-text">{ABOUT_INFO.summary}</p>
+              <div className="bento-about-links">
+                <a
+                  href={SITE_PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bento-btn-secondary"
+                >
+                  <LinkedInLogo size={14} /> {SITE_PROFILE.linkedinHandle}
+                </a>
+                <a
+                  href={SITE_PROFILE.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bento-btn-secondary bento-brand-instagram"
+                >
+                  <InstagramLogo size={14} /> {SITE_PROFILE.instagramHandle}
+                </a>
+                <a
+                  href={SITE_PROFILE.tiktokUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bento-btn-secondary bento-brand-tiktok"
+                >
+                  <TikTokLogo size={14} /> {SITE_PROFILE.tiktokHandle}
+                </a>
+                <a
+                  href={`mailto:${SITE_PROFILE.email}`}
+                  className="bento-btn-secondary"
+                >
+                  <Mail size={14} /> {SITE_PROFILE.email}
+                </a>
+              </div>
+            </article>
+          </section>
+
+          {/* SECTION 4: BLOG & AI / TECH NEWS */}
+          <section id="blog" className="bento-section">
+            <div className="bento-section-head">
+              <div>
+                <span className="bento-section-eyebrow">YAPAY ZEKÂ &amp; TEKNOLOJİ</span>
+                <h2 className="bento-section-title">Blog &amp; Haberler</h2>
+              </div>
+              <span className="bento-chip">
+                <Sparkles size={12} /> Yakında aktif
+              </span>
+            </div>
+
+            <div className="bento-blog-grid">
+              {BLOG_POSTS.map((post) => (
+                <article
+                  key={post.id}
+                  className="bento-card bento-blog-item"
+                  onClick={() => setSelectedPost(post)}
+                >
+                  <div className="bento-blog-item-top">
+                    <span className="bento-chip">{post.category}</span>
+                    <span className="bento-muted-tag">
+                      {post.status} · {post.readTime}
+                    </span>
+                  </div>
+                  <h3>{post.title}</h3>
+                  <p>{post.excerpt}</p>
+                  <span className="bento-read-more">
+                    <BookOpen size={14} /> Önizle
+                  </span>
+                </article>
+              ))}
+            </div>
+          </section>
+        </main>
+      )}
+
+      <footer className="bento-footer">
+        <span>© {new Date().getFullYear()} {SITE_PROFILE.name}</span>
+        <div className="bento-footer-links">
+          <a href={`mailto:${SITE_PROFILE.email}`}>
+            {SITE_PROFILE.email}
+          </a>
+          <a href={SITE_PROFILE.linkedinUrl} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a href={SITE_PROFILE.instagramUrl} target="_blank" rel="noreferrer">
+            Instagram
+          </a>
+          <a href={SITE_PROFILE.tiktokUrl} target="_blank" rel="noreferrer">
+            TikTok
+          </a>
+          <a href="#">Başa dön ↑</a>
+        </div>
+      </footer>
+
+      {/* Video Preview Modal */}
+      {selectedVideo && (
+        <div className="bento-modal-backdrop" onClick={() => setSelectedVideo(null)}>
+          <div className="bento-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="bento-modal-close"
+              aria-label="Kapat"
+              onClick={() => setSelectedVideo(null)}
+            >
+              <X size={18} />
+            </button>
+            <div className="bento-modal-video-wrap">
+              {selectedVideo.videoUrl ? (
+                <video
+                  src={selectedVideo.videoUrl}
+                  poster={selectedVideo.cover}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="bento-modal-video"
+                />
+              ) : (
+                <img
+                  src={selectedVideo.cover}
+                  alt={selectedVideo.title}
+                  className="bento-modal-video"
+                />
+              )}
+            </div>
+            <div className="bento-modal-body">
+              <div className="bento-video-meta">
+                <span>{selectedVideo.platform}</span>
+                <span>Kod: #{selectedVideo.code}</span>
+              </div>
+              <h3>{selectedVideo.title}</h3>
+              <p>{selectedVideo.desc}</p>
+              <div className="bento-modal-actions">
+                <a
+                  href={selectedVideo.socialUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bento-btn-secondary"
+                >
+                  Platformda Aç <ExternalLink size={14} />
+                </a>
+                {linkedDownloadFor(selectedVideo) && (
+                  <button
+                    type="button"
+                    className="bento-btn-primary"
+                    onClick={() => navigateToResource(linkedDownloadFor(selectedVideo)!.id)}
+                  >
+                    Dosya Sayfasına Git <ArrowUpRight size={14} />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Blog Draft Modal */}
+      {selectedPost && (
+        <div className="bento-modal-backdrop" onClick={() => setSelectedPost(null)}>
+          <div className="bento-modal bento-modal--narrow" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="bento-modal-close"
+              aria-label="Kapat"
+              onClick={() => setSelectedPost(null)}
+            >
+              <X size={18} />
+            </button>
+            <div className="bento-modal-body">
+              <span className="bento-chip">{selectedPost.category}</span>
+              <h3 style={{ marginTop: 12 }}>{selectedPost.title}</h3>
+              <p>{selectedPost.excerpt}</p>
+              <div className="bento-draft-notice">
+                Bu yazı alanı şu an <strong>{selectedPost.status}</strong> durumunda. Yeni yazılar eklendiğinde doğrudan burada yayınlanacak.
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
