@@ -111,18 +111,6 @@ export const DOWNLOADS: DownloadResource[] = [
     fileName: '50-Claude-Animations.md',
     cover: '/kapaklar/50-claude-animasyonu.jpg',
   },
-  {
-    id: 'token',
-    keyword: 'TOKEN',
-    title: 'Token Nedir? (6 Slayt + Video)',
-    category: 'Yapay Zekâ 101',
-    format: '6 Slayt · Video',
-    size: '3 KB',
-    desc: 'Yapay zekâda token, token kimliği ve girdi/çıktı kotası anlatımı.',
-    fileUrl: '/downloads/yapay-zeka-101-notlar.md',
-    fileName: 'yapay-zeka-101-notlar.md',
-    cover: '/kapaklar/token.jpg',
-  },
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -166,7 +154,7 @@ export const WORK_STEPS: WorkStep[] = [
     step: '02',
     label: '02 Yorum',
     title: '02 Anahtar Kelimeyi Gör',
-    description: 'Videonun yorumlarında paylaştığım anahtar kelimeyi (örneğin ANIMASYON, TOKEN) not et.',
+    description: 'Videonun yorumlarında paylaştığım anahtar kelimeyi (örneğin ANIMASYON) not et.',
   },
   {
     step: '03',

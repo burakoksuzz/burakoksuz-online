@@ -186,8 +186,7 @@ export default function App() {
     });
   }, [downloadQuery, downloadCategory]);
 
-  const linkedDownloadFor = (video: VideoItem): DownloadResource | undefined =>
-    DOWNLOADS.find((d) => d.id === video.downloadId);
+  const linkedPageIdFor = (video: VideoItem): string | undefined => video.downloadId;
 
   const activeResource = useMemo(
     () => (resourceId ? DOWNLOADS.find((d) => d.id === resourceId) ?? null : null),
@@ -219,7 +218,7 @@ export default function App() {
           <span>{SITE_PROFILE.name}</span>
         </a>
 
-        {activeResource ? (
+        {activeResource || resourceId === 'token' ? (
           <button
             type="button"
             className="bento-back-btn"
@@ -751,7 +750,7 @@ export default function App() {
 
             <div className="bento-video-grid">
               {filteredVideos.map((video) => {
-                const dl = linkedDownloadFor(video);
+                const pageId = linkedPageIdFor(video);
                 return (
                   <article key={video.id} className="bento-card bento-video-card">
                     <div
@@ -783,11 +782,11 @@ export default function App() {
                         >
                           Önizle
                         </button>
-                        {dl && (
+                        {pageId && (
                           <button
                             type="button"
                             className="bento-btn-primary"
-                            onClick={() => navigateToResource(dl.id)}
+                            onClick={() => navigateToResource(pageId)}
                           >
                             Sayfaya Git <ArrowUpRight size={14} />
                           </button>
@@ -1022,13 +1021,13 @@ export default function App() {
                 >
                   Platformda Aç <ExternalLink size={14} />
                 </a>
-                {linkedDownloadFor(selectedVideo) && (
+                {linkedPageIdFor(selectedVideo) && (
                   <button
                     type="button"
                     className="bento-btn-primary"
-                    onClick={() => navigateToResource(linkedDownloadFor(selectedVideo)!.id)}
+                    onClick={() => navigateToResource(linkedPageIdFor(selectedVideo)!)}
                   >
-                    Dosya Sayfasına Git <ArrowUpRight size={14} />
+                    Sayfasına Git <ArrowUpRight size={14} />
                   </button>
                 )}
               </div>

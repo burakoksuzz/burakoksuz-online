@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
-  Download,
   Film,
   Images,
 } from 'lucide-react';
@@ -58,14 +57,7 @@ export default function TokenPage({ onBackHome }: TokenPageProps) {
           </p>
 
           <div className="ec-hero-cta-row">
-            <a
-              href="/downloads/yapay-zeka-101-notlar.md"
-              download="yapay-zeka-101-notlar.md"
-              className="ec-btn-cobalt"
-            >
-              <Download size={15} /> Özet Notu İndir (.md)
-            </a>
-            <button type="button" onClick={onBackHome} className="ec-btn-ghost">
+            <button type="button" onClick={onBackHome} className="ec-btn-cobalt">
               <ArrowLeft size={15} /> Ana Sayfaya Dön
             </button>
           </div>
@@ -127,7 +119,7 @@ export default function TokenPage({ onBackHome }: TokenPageProps) {
           </div>
         </article>
 
-        {/* Right: Video Player + Download */}
+        {/* Right: Video Player + Socials */}
         <article className="bento-card bento-resource-download">
           <div className="bento-card-header">
             <span className="bento-chip">
@@ -146,23 +138,11 @@ export default function TokenPage({ onBackHome }: TokenPageProps) {
             />
           </div>
 
-          <div className="bento-resource-filebox" style={{ marginTop: 18 }}>
-            <div className="bento-resource-filemeta">
-              <div>
-                <strong>yapay-zeka-101-notlar.md</strong>
-                <span>Markdown (.md) · 3 KB</span>
-              </div>
-            </div>
-            <a
-              href="/downloads/yapay-zeka-101-notlar.md"
-              download="yapay-zeka-101-notlar.md"
-              className="bento-btn-primary"
-            >
-              <Download size={14} /> İndir
-            </a>
-          </div>
+          <p className="bento-resource-desc" style={{ marginTop: 16 }}>
+            Yapay zekâ 101 serisinin ilk bölümü: tokenların nasıl sayıldığını ve yanıt sınırlarının neden oluştuğunu videoda izle.
+          </p>
 
-          <div className="bento-resource-social-row" style={{ marginTop: 16 }}>
+          <div className="bento-resource-social-row" style={{ marginTop: 'auto', paddingTop: 20 }}>
             <a
               href={SITE_PROFILE.instagramUrl}
               target="_blank"
