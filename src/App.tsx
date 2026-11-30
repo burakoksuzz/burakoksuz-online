@@ -21,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import AnimationsPage from './AnimationsPage';
+import TokenPage from './TokenPage';
 import {
   ABOUT_INFO,
   BLOG_POSTS,
@@ -258,6 +259,8 @@ export default function App() {
       {/* ROUTE 1: Dedicated 50 Claude Animasyonu Page */}
       {resourceId === '50-claude-animasyonu' ? (
         <AnimationsPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'token' ? (
+        <TokenPage onBackHome={() => navigateHome()} />
       ) : activeResource ? (
         /* ROUTE 2: Other Dedicated Resource Pages */
         <main key={activeResource.id} className="bento-shell bento-page-transition">

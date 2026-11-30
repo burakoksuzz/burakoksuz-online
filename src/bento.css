@@ -1472,6 +1472,72 @@ button {
   color: var(--secondary);
 }
 
+/* Token Slide Viewer */
+.token-slide-stage {
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ink);
+  border: 1px solid var(--hairline);
+  aspect-ratio: 4 / 5;
+  max-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.token-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.token-slide-controls {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.token-slide-caption {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  flex: 1;
+}
+
+.token-thumbs {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.token-thumb-btn {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.token-thumb-btn.is-active,
+.token-thumb-btn:hover {
+  opacity: 1;
+  border-color: var(--cobalt);
+}
+
+.token-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* =========================================================
    50 CLAUDE ANIMASYONU DEDICATED PAGE (.ec-*)
    ========================================================= */

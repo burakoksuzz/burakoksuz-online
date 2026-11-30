@@ -17,7 +17,7 @@ export interface DownloadResource {
   id: string;
   keyword: string;
   title: string;
-  category: 'Prompt';
+  category: 'Prompt' | 'Yapay Zekâ 101';
   format: string;
   size: string;
   desc: string;
@@ -83,6 +83,19 @@ export const VIDEOS: VideoItem[] = [
     downloadId: '50-claude-animasyonu',
     featured: true,
   },
+  {
+    id: 'token',
+    code: 'TOKEN',
+    title: 'Token nedir?',
+    platform: 'Instagram & TikTok',
+    category: 'Yapay Zekâ 101',
+    duration: '00:49',
+    desc: 'Token mantığı, token kimliği ve kullanım kotası sınırlarını 6 slaytta ve videoda incele.',
+    cover: '/kapaklar/token.jpg',
+    videoUrl: '/video/token.mp4',
+    socialUrl: 'https://www.tiktok.com/@burakoksuz.ai',
+    downloadId: 'token',
+  },
 ];
 
 export const DOWNLOADS: DownloadResource[] = [
@@ -97,6 +110,18 @@ export const DOWNLOADS: DownloadResource[] = [
     fileUrl: '/downloads/50-Claude-Animations.md',
     fileName: '50-Claude-Animations.md',
     cover: '/kapaklar/50-claude-animasyonu.jpg',
+  },
+  {
+    id: 'token',
+    keyword: 'TOKEN',
+    title: 'Token Nedir? (6 Slayt + Video)',
+    category: 'Yapay Zekâ 101',
+    format: '6 Slayt · Video',
+    size: '3 KB',
+    desc: 'Yapay zekâda token, token kimliği ve girdi/çıktı kotası anlatımı.',
+    fileUrl: '/downloads/yapay-zeka-101-notlar.md',
+    fileName: 'yapay-zeka-101-notlar.md',
+    cover: '/kapaklar/token.jpg',
   },
 ];
 
@@ -141,7 +166,7 @@ export const WORK_STEPS: WorkStep[] = [
     step: '02',
     label: '02 Yorum',
     title: '02 Anahtar Kelimeyi Gör',
-    description: 'Videonun yorumlarında paylaştığım anahtar kelimeyi (örneğin ANIMASYON) not et.',
+    description: 'Videonun yorumlarında paylaştığım anahtar kelimeyi (örneğin ANIMASYON, TOKEN) not et.',
   },
   {
     step: '03',
