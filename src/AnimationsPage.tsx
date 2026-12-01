@@ -4,22 +4,35 @@ import {
   ArrowLeft,
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   Copy,
   Download,
   Film,
+  Images,
   Search,
   Sparkles,
 } from 'lucide-react';
 import { ANIMATION_PROMPTS, type AnimationPrompt } from './animationsData';
 import { LIVE_DEMOS, LiveAnimationCanvas, type DemoKey } from './AnimationDemos';
 
+const POST_SLIDES = [
+  '/anim-posts/slayt-01.mp4',
+  '/anim-posts/slayt-02.mp4',
+  '/anim-posts/slayt-03.mp4',
+  '/anim-posts/slayt-04.mp4',
+  '/anim-posts/slayt-05.mp4',
+  '/anim-posts/slayt-06.mp4',
+];
+
 interface AnimationsPageProps {
   onBackHome: () => void;
 }
 
 export default function AnimationsPage({ onBackHome }: AnimationsPageProps) {
-  const [showcaseMode, setShowcaseMode] = useState<'demo' | 'video'>('demo');
+  const [showcaseMode, setShowcaseMode] = useState<'demo' | 'video' | 'posts'>('demo');
+  const [postSlideIdx, setPostSlideIdx] = useState(0);
   const [activeDemo, setActiveDemo] = useState<DemoKey>('kinetic');
   const [selectedCategory, setSelectedCategory] = useState<string>('Tümü');
   const [query, setQuery] = useState('');
@@ -136,7 +149,14 @@ export default function AnimationsPage({ onBackHome }: AnimationsPageProps) {
                 className={`ec-mode-btn ${showcaseMode === 'video' ? 'is-active' : ''}`}
                 onClick={() => setShowcaseMode('video')}
               >
-                <Film size={14} /> Reel Videosu
+                <Film size={14} /> Paylaşım Videosu
+              </button>
+              <button
+                type="button"
+                className={`ec-mode-btn ${showcaseMode === 'posts' ? 'is-active' : ''}`}
+                onClick={() => setShowcaseMode('posts')}
+              >
+                <Images size={14} /> Post Slaytları (6)
               </button>
             </div>
 
@@ -174,15 +194,49 @@ export default function AnimationsPage({ onBackHome }: AnimationsPageProps) {
                 ))}
               </div>
             </>
-          ) : (
+          ) : showcaseMode === 'video' ? (
             <div className="ec-stage-frame ec-stage-frame--video">
               <video
                 src="/video/animasyon.mp4"
-                poster="/kapaklar/50-claude-animasyonu.jpg"
+                poster="/kapaklar/50-claude-animasyonu.png"
                 controls
                 playsInline
                 className="ec-reel-video"
               />
+            </div>
+          ) : (
+            <div>
+              <div className="ec-stage-frame ec-stage-frame--video">
+                <video
+                  key={POST_SLIDES[postSlideIdx]}
+                  src={POST_SLIDES[postSlideIdx]}
+                  autoPlay
+                  muted
+                  loop
+                  controls
+                  playsInline
+                  className="ec-reel-video"
+                />
+              </div>
+              <div className="token-slide-controls" style={{ marginTop: 12 }}>
+                <button
+                  type="button"
+                  onClick={() => setPostSlideIdx((i) => (i - 1 + POST_SLIDES.length) % POST_SLIDES.length)}
+                  className="bento-btn-secondary"
+                >
+                  <ChevronLeft size={16} /> Önceki Slayt
+                </button>
+                <strong className="token-slide-caption">
+                  Post Slayt {postSlideIdx + 1} / {POST_SLIDES.length}
+                </strong>
+                <button
+                  type="button"
+                  onClick={() => setPostSlideIdx((i) => (i + 1) % POST_SLIDES.length)}
+                  className="bento-btn-primary"
+                >
+                  Sonraki Slayt <ChevronRight size={16} />
+                </button>
+              </div>
             </div>
           )}
         </div>

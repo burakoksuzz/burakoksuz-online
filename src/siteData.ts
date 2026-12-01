@@ -65,9 +65,9 @@ export const VIDEOS: VideoItem[] = [
     title: '50 Claude animasyonu',
     platform: 'Instagram & TikTok',
     category: 'Ana Video · Prompt',
-    duration: '00:58',
+    duration: '00:54',
     desc: 'Web arayüzleri için hazırlanan 50 mikro-etkileşim ve animasyon promptu. Yorumlara ANIMASYON yazanlar için tüm set burada.',
-    cover: '/kapaklar/50-claude-animasyonu.jpg',
+    cover: '/kapaklar/50-claude-animasyonu.png',
     videoUrl: '/video/animasyon.mp4',
     socialUrl: 'https://www.instagram.com/burakoksuz.tech/',
     downloadId: '50-claude-animasyonu',
@@ -99,7 +99,7 @@ export const DOWNLOADS: DownloadResource[] = [
     desc: 'Arayüz ve mikro-etkileşimler için canlı gösterimli 50 animasyon promptu.',
     fileUrl: '/downloads/50-Claude-Animations.md',
     fileName: '50-Claude-Animations.md',
-    cover: '/kapaklar/50-claude-animasyonu.jpg',
+    cover: '/kapaklar/50-claude-animasyonu.png',
   },
 ];
 

@@ -1,6 +1,6 @@
 # 50 Claude animations: the prompts
 
-By Burak Öksüz (@burakoksuz.tech) 
+By Burak Öksüz · Instagram @burakoksuz.tech · TikTok @burakoksuz.ai
 
 How to use: copy one prompt, paste it into Claude, and you get a single HTML file that opens in any browser. Change the colours and fonts in the Brand lines and swap the words marked in brackets. Claude writes new code each time, so expect a close match to the video on the page, not a copy.
 
@@ -34,14 +34,14 @@ Check before you finish:
 A phone turns to face you. Use it for an app reveal or a product shot.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Phone Orbit. A realistic phone turns in 3D on a soft light-cobalt background: a rounded slab with a brushed metal edge and side buttons, a thin black bezel, a pill-shaped camera cutout and a status bar showing 9:41. It starts turned about 56° away, showing its metal side, and glides round to face the viewer with a slight tilt and a gentle bob. The screen shows an app: the headline "Ideas that compound." (second word in cobalt italic serif), a cobalt video card with a play button, two small stat tiles and a dark tab bar. A thin cobalt orbit ring circles the phone at a tilt, drawn faint behind it and bright in front, with a glowing cobalt dot travelling along it. A soft blurred floor shadow widens as the phone turns. Draw the screen to an off-screen canvas first, then map it onto the phone's face in perspective by splitting it into a grid of small triangles, each drawn with an affine transform and a clip.
+Phone Orbit. A realistic phone turns in 3D on a soft light-cobalt background with a white glow behind it. Build it in Three.js: a rounded slab (ExtrudeGeometry of a rounded rectangle 260 × 530, radius 46, 30 deep, with a small bevel) in a satin metal material, two side buttons, and a slightly darker back panel. The screen is a separate rounded plane just in front of the slab, textured with an off-screen 2D canvas (CanvasTexture): the headline "Ideas that compound." (second word in cobalt italic serif), a cobalt video card with a play button, two small stat tiles and a dark tab bar, drawn with an unlit material so the colours stay exact. It starts turned about 64° away, showing its metal side, and glides round to face the viewer with a slight tilt and a gentle bob. A thin cobalt orbit ring (a torus of radius 350) circles the phone at a tilt, its back half passing behind the phone and its front half in front of it, with a cobalt ball travelling along it. A soft floor shadow sits under the phone. Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -159,14 +159,14 @@ Check before you finish:
 Type wrapped around a turning ring. Use it for a title card or a section break.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Type Ring. The line "CLAUDE ANIMATIONS • NOW IN 3D •" repeats around a turning ring of large type (about 124 px) on bone with a dot grid. The ring is a circle of radius about 296 seen at a low angle, so it reads as a wide ellipse. Each letter sits on the ring and is squeezed sideways by how far it is turned away. Letters on the front are solid, ink with "NOW IN 3D" in cobalt; letters on the back are mirrored and faint (16% opacity), so you see them through the ring. A thin ellipse line marks the ring. It scales from 88% to 100% with ease out and keeps rotating at a steady speed. [Swap in your line]
+Type Ring. The line "CLAUDE ANIMATIONS • NOW IN 3D •" stands in a ring in 3D on bone, seen from slightly above. Build it in Three.js: each letter is its own plane (about 124 px tall) textured with the letter drawn on a 2D canvas, placed on a circle of radius about 300 and turned to face outward, so letters on the front read normally and letters on the back are seen mirrored through the ring. Front letters are cobalt with the dots in ink; back letters are ink at about 18% opacity. A thin faint ellipse marks the floor of the ring. It scales from 88% to 100% with ease out and keeps rotating at a steady speed. [Swap in your line]
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -209,14 +209,14 @@ Check before you finish:
 Twenty-seven cubes close into one. Use it when the point is that it all comes together.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Cube Stack. 27 small cubes start spread far apart (2.5 times their final spacing) and glide together into one 3 × 3 × 3 cube while the whole group turns about a third of a turn. Most cubes are white, a few are cobalt and a few are ink. Use flat shading: each visible face gets a tone between a dark and a light version of its colour, depending on which way it faces, with a thin ink outline. Bone background with a dot grid, and a soft blurred floor shadow that tightens as the cubes close. Do the 3D by hand: rotate each point, project it with simple perspective, sort back to front, then draw.
+Cube Stack. 27 cubes with softly rounded edges start spread far apart (2.5 times their final spacing) and glide together into one 3 × 3 × 3 cube while the whole group turns about a third of a turn. Most cubes are white, a few are cobalt and a few are ink, all in a matte standard material. Bone background, and a real soft floor shadow that tightens as the cubes close. Build it in Three.js. Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -284,14 +284,14 @@ Check before you finish:
 A small city rises in a wave. Use it for growth, a launch or building blocks.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Iso City. A 5 × 5 grid of isometric blocks on a pale ground plate, white background. The blocks rise from the ground in a diagonal wave from the back corner to the front: each diagonal starts 0.045 later and rises with ease out over half the timeline. Heights vary. The centre tower is the tallest and cobalt, three blocks are ink, and the rest are white. Give each block three flat tones (top lightest, left side mid, right side darkest) and a thin ink outline, and draw them back to front.
+Iso City. A 5 × 5 grid of blocks on a pale rounded ground plate, on a soft light-cobalt background, seen from high above with a long lens so it reads almost isometric. Build it in Three.js. The blocks rise from the plate in a diagonal wave from the centre outward: each ring starts 0.06 later and rises with ease out over 40% of the timeline. Heights vary. The centre tower is the tallest and cobalt, a few blocks are ink, and the rest are white, in a matte material. The camera turns slowly round the city and each block casts a soft shadow on its neighbours and the plate. Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -334,14 +334,14 @@ Check before you finish:
 Three screens in one shot. Use it to show the key screens of an app together.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Phone Trio. Three realistic phones stand side by side in 3D on a light background: a centre phone facing the viewer and slightly forward, and two side phones set back and turned about 30° toward the centre. Each phone has a metal edge, a thin black bezel, a pill-shaped camera cutout and a status bar. Each screen shows a different app screen: a home feed in the centre, a profile with stats and a photo grid on the left, and a dark analytics screen with a line chart and bars on the right. The phones rise 140 px into place one after another with ease out as they fade in, then float gently while the whole group sways a few degrees. Soft blurred shadows sit under each phone. Draw the screen to an off-screen canvas first, then map it onto the phone's face in perspective by splitting it into a grid of small triangles, each drawn with an affine transform and a clip.
+Phone Trio. Three realistic phones stand side by side in 3D on ink with a cobalt glow behind them. Build each phone in Three.js as a rounded metal slab (260 × 530, radius 46, 30 deep) with a screen plane in front textured from a 2D canvas: a home feed in the centre (headline, cobalt video card, stat tiles, tab bar), a cobalt video screen on the left and a dark analytics screen with bars on the right. The centre phone faces the viewer slightly forward; the two side phones sit further back and turn about 30° toward the centre. They rise 140 px into place one after another with ease out as they fade in, then float gently while the whole group sways a few degrees. Soft shadows sit under each phone. Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -534,14 +534,14 @@ Check before you finish:
 A card flips from text to video. Use it for before and after, or question and answer.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Card Flip. A tall white card (316 × 432, radius 34) on a soft light-cobalt background flips 180° around its vertical axis in real perspective (t 0.08 to 0.86, glide). The front is a text post: a small tag, four ink text lines, a grey quote block and a cobalt dot. The back is solid cobalt with a white play button and a progress bar. Swap faces at the moment the card is edge-on. A blurred floor shadow narrows as the card turns. Do the 3D by hand: rotate each point, project it with simple perspective, sort back to front, then draw.
+Card Flip. A tall card (330 × 450, radius 36, 16 deep, with a small bevel) on a soft light-cobalt background flips 180° around its vertical axis in real 3D (t 0.02 to 0.64, glide), lifting a little at the middle of the turn. Build it in Three.js: a rounded slab with a light grey edge, a front face textured from a 2D canvas (the word "Prompt" and five text bars, one in cobalt) and a back face that is solid cobalt with a white play button and the word "Play". A soft floor shadow narrows as the card turns. Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -609,14 +609,14 @@ Check before you finish:
 A double helix that keeps turning. Use it for science, systems or what something is made of.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Helix. A DNA-style double helix on bone with a dot grid, tilted about 65° so it runs diagonally across the frame. 38 pairs of balls sit on two strands, one ink and one cobalt, and each pair is joined by a thin grey rung. The helix rotates steadily around its long axis and stretches from a tight stack to its full length over the first half with ease out. Balls nearer the camera are larger and stronger in colour; balls further away are smaller and paler. Do the 3D by hand: rotate each point, project it with simple perspective, sort back to front, then draw.
+Helix. A DNA-style double helix on bone, tilted about 25° so it runs diagonally across the frame. Build it in Three.js: 25 pairs of glossy balls on two strands, one cobalt and one ink, each pair joined by a thin grey rod (a cylinder stretched between the two balls). The helix rotates steadily around its long axis and opens from a tight line to its full width over the first half with ease out. Perspective and lighting make near balls bigger and brighter. Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -637,7 +637,7 @@ Notifications stack up, newest on top. Use it for activity, updates or social pr
 Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
 
 The animation:
-Notifications. Three notification cards stack up on a light background. Each card (620 × 120, radius 32, white, soft shadow) drops in from 44 px above with ease out and a slight scale up, and pushes the earlier cards down by 140 px. In order: "New prompt saved" with "blueprint-draw.md" and 1H (black icon tile with a sparkle), then "Zee left a comment" with "Slow the hero reveal" and 2M (black tile with a dot), then "Render complete" with "50 clips exported" and NOW (cobalt tile with a tick that draws itself, plus a cobalt unread dot that lands). They arrive at t 0.03, 0.3 and 0.57. [Swap in your three messages]
+Notifications. Three notification cards stack up on a light background. Each card (620 × 120, radius 32, white, soft shadow) drops in from 44 px above with ease out and a slight scale up, and pushes the earlier cards down by 140 px. In order: "New prompt saved" with "blueprint-draw.md" and 1H (black icon tile with a sparkle), then "Burak left a comment" with "Slow the hero reveal" and 2M (black tile with a dot), then "Render complete" with "50 clips exported" and NOW (cobalt tile with a tick that draws itself, plus a cobalt unread dot that lands). They arrive at t 0.03, 0.3 and 0.57. [Swap in your three messages]
 
 Setup:
 - One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
@@ -684,14 +684,14 @@ Check before you finish:
 A bar chart grows in 3D. Use it for a result, with your own numbers.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-3D Bars. A 5 × 4 block of 3D bars stands on a pale floor plate with faint grid lines, white background. The bars grow from the floor in a diagonal wave with ease out, to varied heights. Most are white, some are ink, and the tallest is cobalt. The camera orbits about 30° during the animation. Use flat shading with a lighter top and darker sides. When the bars finish (t 0.66), a black pill reading "+62%" lands above the tallest bar. [Swap in your number] Do the 3D by hand: rotate each point, project it with simple perspective, sort back to front, then draw.
+3D Bars. A 4 × 4 block of 3D bars stands on a dark rounded floor plate, on ink with a cobalt glow, seen from high above with a long lens. Build it in Three.js. The bars grow from the plate in a diagonal wave with ease out, to varied heights. Most are white, the tall back row is light cobalt, and the tallest corner bar is cobalt. The camera orbits slowly and every bar casts a soft shadow on the plate. [Swap in your numbers] Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -834,14 +834,14 @@ Check before you finish:
 A 3D carousel turns to the next card. Use it for a gallery, case studies or a feed.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Carousel Ring. Nine portrait cards stand in a ring in 3D on ink, like a carousel seen from slightly above. The ring turns by exactly one card with glide, so the next card arrives at the front. Cards facing the viewer are white with a coloured thumbnail, a title bar, a grey line and a cobalt dot; the first card has a cobalt thumbnail with a play button. Cards get narrower as they turn side-on and darker with distance, and show a dark outlined back when they face away. A row of nine small dots at the bottom marks the active card in cobalt. Do the 3D by hand: rotate each point, project it with simple perspective, sort back to front, then draw.
+Carousel Ring. Eight portrait cards (196 × 280, radius 26, 8 deep) stand in a ring in 3D on ink with a cobalt glow, seen from slightly above. Build it in Three.js. The ring turns by a quarter turn with glide, so the next card arrives at the front. Each card front is a 2D canvas texture with a coloured fill (cobalt, white, light cobalt or grey), a play button and two text bars; the backs are dark grey. Cards further away get darker. [Swap in your cards] Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -909,14 +909,14 @@ Check before you finish:
 A two-colour ribbon twists across the frame. Use it for a divider, a banner or a brand flourish.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Ribbon Twist. A wide ribbon runs across the frame on bone with a dot grid, twisting along its length like a streamer. One side is cobalt and the other is ink. Build it from about 110 short flat pieces along a gentle spiral path, shade each piece by how much it faces the camera (lighter when it faces you, darker as it turns away), and draw them back to front. The ribbon unrolls from left to right over the first 55% with glide, and the twist keeps travelling along it. Do the 3D by hand: rotate each point, project it with simple perspective, sort back to front, then draw.
+Ribbon Twist. A wide ribbon runs across the frame on bone, waving up and down and twisting around its own length as it moves. Build it in Three.js as one strip of about 90 segments (a BufferGeometry you rewrite every frame, then recompute the normals). Draw the same geometry twice: the front side in cobalt and the back side in ink, both in a slightly glossy standard material, so the light rolls across the twists. The ribbon draws itself from left to right over the first 60% of the timeline with ease out. Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -1134,14 +1134,14 @@ Check before you finish:
 One screen pulls apart into its layers. Use it to explain how a design is built.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Layer Explode. A UI card in isometric view on ink separates into four stacked layers, rising apart from 6 px to 98 px between layers with glide. From bottom to top: a dark dotted background plate, a layout layer with three light blocks, a type layer reading "Ideas that compound." (second word in cobalt italic serif), and a motion layer with a cobalt outline, a cobalt button, a cursor and a curved motion path. Thin dashed lines join the corners of the layers. On the right, a leader line draws from each layer to its label: 01. Background, 02. Layout, 03. Type, 04. Motion (serif italic numbers in cobalt).
+Layer Explode. A UI card seen from high above on ink separates into four stacked layers that spread apart vertically with ease out. Build it in Three.js: each layer is a thin rounded slab (260 × 260, 10 deep) turned 45°: Base (dark grey), Layout (grey, with two light blocks), Type (grey, with three white text bars) and Motion (cobalt, slightly see-through, with a white motion line). Each layer casts a soft shadow on the one below. A cobalt leader line runs from the corner of each layer to its label on the right (Motion, Type, Layout, Base), drawn in 2D on top using the projected corner position, and the labels fade in one after another. Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -1184,14 +1184,14 @@ Check before you finish:
 A flat net folds into a cube. Use it for packaging, a product or a build moment.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Cube Fold. The unfolded net of a cube (a flat cross of six squares) lies on a white background and folds up into a closed cube (t 0.06 to 0.68, glide) while it slowly turns. The camera tilts from a top view to a three-quarter view as it closes. Four faces are white, one is ink, and the lid is cobalt; the lid hangs off the end of one side face and folds over last. Use flat shading by face direction with a thin ink outline, and add a blurred floor shadow that shrinks as the cube closes. Do the 3D by hand: rotate each point, project it with simple perspective, sort back to front, then draw.
+Cube Fold. The unfolded net of a cube (a flat cross of six square panels, 170 px, each a few px thick) lies on bone and folds itself up into a closed cube with glide, while the view turns slowly. Build it in Three.js with hinges: put each side panel inside a group whose pivot sits on the shared edge, and the top panel inside the group of the side it hangs from, then rotate every hinge by the same angle from 0 to 90°. Panels are grey (base), cobalt, light cobalt, dark grey, white and ink. The cube grows a little as it closes and a soft floor shadow sits under it. Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -1209,14 +1209,14 @@ Check before you finish:
 Type with a deep shadow that swings round. Use it for a headline number or a title card.
 
 ```
-Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
+Build this animation as a single self-contained HTML file (inline CSS and JS). Use Three.js for the 3D, imported as an ES module from https://unpkg.com/three@0.160.0/build/three.module.js. Keep flat labels in a 2D canvas or HTML on top.
 
 The animation:
-Extrude Type. A giant "50" (400 px, bone) on a cobalt background with a deep 3D extrusion, built from 46 stacked copies of the type in dark tones, each offset a step further in one direction. The extrusion grows from nothing to its full depth (about 92 px) at the start, and its direction swings round through about 110° with glide, like a light moving across the type. Small caps label at the bottom: EXTRUDE · 46 LAYERS. [Swap in your number or word]
+Extrude Type. A giant solid "50" in real 3D on a cobalt background. Build it in Three.js with ExtrudeGeometry (about 110 deep, small bevel): white front faces and dark cobalt sides. Use TextGeometry with a bold typeface font, or build the digits from shapes. The depth grows from nothing to full at the start with ease out, then the number swings round on its vertical axis about ±25° and tilts gently, so the light slides across the sides. [Swap in your number or word] Light it with a soft hemisphere light plus one directional key light that casts soft shadows (PCF soft shadow map), and catch the shadow on an invisible ShadowMaterial floor.
 
 Setup:
-- One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
-- Write the whole animation as one function draw(ctx, t), where t runs from 0 to 1 and every frame depends only on t.
+- One WebGL canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
+- Write the whole animation as one function render(t), where t runs from 0 to 1: set every position, rotation, scale and colour from t only, then call renderer.render(scene, camera). Use a perspective camera and a transparent renderer so the background shows through.
 - Play t from 0 to 1 over 2 seconds, hold the last frame for 1 second, then loop.
 - Easing words I use above: "ease out" is cubic-bezier(0.16, 1, 0.3, 1), "glide" is cubic-bezier(0.65, 0, 0.35, 1), and "lands" means a small overshoot, cubic-bezier(0.34, 1.56, 0.64, 1).
 
@@ -1237,7 +1237,7 @@ The logo draws itself, then the dot lands. Use it to end any video.
 Build this animation as a single self-contained HTML file (inline CSS and vanilla JS, canvas 2D only, no libraries).
 
 The animation:
-Logo Land. A logo reveal on white. The mark wipes on in three strokes, in the order you would draw it: the top bar from left to right, the diagonal from top to bottom, then the bottom bar from left to right, each revealed by a mask with glide. Then the dot of the logo drops in from above, squashes a little as it hits, and settles with a quick wobble, while a cobalt ring ripples out from where it landed. [Attach your logo as an SVG. Without one, use a bold letter Z with a cobalt dot]
+Logo Land. A logo reveal on white. The mark wipes on in three strokes, in the order you would draw it: the top bar from left to right, the diagonal from top to bottom, then the bottom bar from left to right, each revealed by a mask with glide. Then the dot of the logo drops in from above, squashes a little as it hits, and settles with a quick wobble, while a cobalt ring ripples out from where it landed. [Attach your logo as an SVG. Without one, use a bold letter B with a cobalt dot]
 
 Setup:
 - One canvas with a 912 × 600 drawing space, centred on the page, scaled to fit the window and sharp on retina screens.
