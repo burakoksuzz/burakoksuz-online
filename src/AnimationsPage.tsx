@@ -94,6 +94,7 @@ export default function AnimationsPage({ onBackHome }: AnimationsPageProps) {
           <ArrowLeft size={14} /> Ana sayfaya dön
         </button>
         <span>/</span>
+        <span className="bento-keyword-pill">#HARAKET</span>
         <span className="bento-keyword-pill">#ANIMASYON</span>
       </div>
 

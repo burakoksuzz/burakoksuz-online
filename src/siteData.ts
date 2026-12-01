@@ -61,12 +61,12 @@ export const ABOUT_INFO = {
 export const VIDEOS: VideoItem[] = [
   {
     id: '50-claude-animasyonu',
-    code: 'ANIMASYON',
+    code: 'HARAKET · #ANIMASYON',
     title: '50 Claude animasyonu',
     platform: 'Instagram & TikTok',
     category: 'Ana Video · Prompt',
     duration: '00:54',
-    desc: 'Web arayüzleri için hazırlanan 50 mikro-etkileşim ve animasyon promptu. Yorumlara ANIMASYON yazanlar için tüm set burada.',
+    desc: 'Web arayüzleri için hazırlanan 50 mikro-etkileşim ve animasyon promptu. Yorumlara HARAKET veya ANIMASYON yazanlar için tüm set burada.',
     cover: '/kapaklar/50-claude-animasyonu.png',
     videoUrl: '/video/animasyon.mp4',
     socialUrl: 'https://www.instagram.com/burakoksuz.tech/',
@@ -91,7 +91,7 @@ export const VIDEOS: VideoItem[] = [
 export const DOWNLOADS: DownloadResource[] = [
   {
     id: '50-claude-animasyonu',
-    keyword: 'ANIMASYON',
+    keyword: 'HARAKET · #ANIMASYON',
     title: '50 Claude Animasyonu Promptları',
     category: 'Prompt',
     format: 'Markdown (.md)',
@@ -114,7 +114,7 @@ export const WORK_STEPS: WorkStep[] = [
     step: '02',
     label: '02 Yorum',
     title: '02 Anahtar Kelimeyi Gör',
-    description: 'Videonun yorumlarında paylaştığım anahtar kelimeyi (örneğin ANIMASYON) not et.',
+    description: 'Videonun yorumlarında paylaştığım anahtar kelimeyi (örneğin HARAKET veya ANIMASYON) not et.',
   },
   {
     step: '03',

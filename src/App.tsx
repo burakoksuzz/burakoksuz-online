@@ -784,7 +784,7 @@ export default function App() {
                   type="search"
                   value={downloadQuery}
                   onChange={(e) => setDownloadQuery(e.target.value)}
-                  placeholder="Hashtag veya başlık ara (örn: ANIMASYON)"
+                  placeholder="Hashtag veya başlık ara (örn: HARAKET, ANIMASYON)"
                   aria-label="Dosyalarda ara"
                 />
               </label>
