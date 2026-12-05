@@ -215,6 +215,34 @@ export function renderShareCardDataUrl(
     ctx.restore();
   };
 
+  const letterColors = [palette.accent, palette.secondary, '#FFD166'];
+
+  const drawStackedTraits = (
+    traits: Array<{ letter: string; word: string }>,
+    tx: number,
+    startY: number,
+    rowStep: number,
+    fontSize: number,
+  ) => {
+    traits.slice(0, 3).forEach((tr, idx) => {
+      const ry = startY + idx * rowStep;
+      ctx.font = displayFont(800, fontSize);
+      ctx.fillStyle = letterColors[idx % letterColors.length];
+      ctx.fillText(tr.letter, tx, ry);
+
+      const letterW = ctx.measureText(tr.letter).width;
+      ctx.fillStyle = textMuted;
+      ctx.font = monoFont(700, Math.round(fontSize * 0.85));
+      const arrowX = tx + letterW + 14;
+      ctx.fillText('→', arrowX, ry);
+
+      const arrowW = ctx.measureText('→').width;
+      ctx.fillStyle = textWhite;
+      ctx.font = displayFont(700, Math.round(fontSize * 0.92));
+      ctx.fillText(tr.word, arrowX + arrowW + 14, ry);
+    });
+  };
+
   if (isSquare) {
     // 1080x1080 Square Layout
     drawLogoBadge(920, 74, 88, 24);
@@ -223,71 +251,68 @@ export function renderShareCardDataUrl(
     ctx.fillText(`${platformName.toUpperCase()} WRAPPED ${yearText}`, 72, 108);
 
     const headlineText = cleanName
-      ? `${cleanName} · ${platformName}`
+      ? lang === 'tr'
+        ? `${cleanName} · 2026 Özetim`
+        : `${cleanName} · 2026 Wrapped`
       : lang === 'tr'
-        ? `${platformName} ile yılım`
-        : `My year with ${platformName}`;
-    const hlSize = fitFontSize(headlineText, 920, 66, 38);
+        ? `${platformName} 2026 Özetim`
+        : `${platformName} 2026 Wrapped`;
+    const hlSize = fitFontSize(headlineText, 810, 62, 36);
     ctx.fillStyle = textWhite;
     ctx.font = displayFont(800, hlSize);
-    ctx.fillText(ellipsis(headlineText, 920), 72, 186);
+    ctx.fillText(ellipsis(headlineText, 810), 72, 182);
 
-    // Glass personality panel
+    // Glass personality panel with 3 stacked multi-color traits
     ctx.fillStyle = glassFill;
     ctx.strokeStyle = glassStroke;
     ctx.lineWidth = 2;
-    roundRect(ctx, 72, 234, 936, 210, 32);
+    roundRect(ctx, 72, 222, 936, 268, 32);
     ctx.fill();
     ctx.stroke();
 
     ctx.fillStyle = textMuted;
     ctx.font = monoFont(700, 20);
-    ctx.fillText(personalityKicker, 110, 286);
+    ctx.fillText(personalityKicker, 110, 268);
 
-    const archSize = fitFontSize(arch.name, 860, 74, 42);
+    const archSize = fitFontSize(arch.name, 860, 62, 38);
     ctx.fillStyle = palette.accent;
     ctx.font = displayFont(800, archSize);
-    ctx.fillText(arch.name, 110, 286 + archSize + 8);
+    ctx.fillText(arch.name, 110, 268 + archSize + 4);
 
-    ctx.fillStyle = textWhite;
-    ctx.font = monoFont(700, 22);
-    ctx.fillText(ellipsis(arch.legend, 860), 110, 412);
+    drawStackedTraits(arch.traits, 112, 380, 38, 26);
 
     // 2x2 stat tiles
     statTiles.forEach(([val, lbl], i) => {
       const sx = 72 + (i % 2) * 480;
-      const sy = 476 + Math.floor(i / 2) * 180;
+      const sy = 516 + Math.floor(i / 2) * 168;
       ctx.fillStyle = glassFill;
       ctx.strokeStyle = glassStroke;
-      roundRect(ctx, sx, sy, 456, 158, 26);
+      roundRect(ctx, sx, sy, 456, 148, 26);
       ctx.fill();
       ctx.stroke();
 
-      const vs = fitFontSize(val, 400, 68, 36);
+      const vs = fitFontSize(val, 400, 64, 34);
       ctx.fillStyle = palette.accent;
       ctx.font = displayFont(800, vs);
-      ctx.fillText(val, sx + 28, sy + 82);
+      ctx.fillText(val, sx + 28, sy + 76);
 
       ctx.fillStyle = textMuted;
       ctx.font = monoFont(700, 20);
-      ctx.fillText(ellipsis(lbl.toUpperCase(), 400), sx + 28, sy + 128);
+      ctx.fillText(ellipsis(lbl.toUpperCase(), 400), sx + 28, sy + 120);
     });
 
     // Top model + footer
     const topModel = stats.topModels[0]?.name ?? platformName;
     const topThemeName = stats.themes[0] ? t.themes[stats.themes[0].id] : t.themes.coding;
     ctx.fillStyle = textWhite;
-    ctx.font = displayFont(700, 30);
-    ctx.fillText(ellipsis(`${topModel}  ·  ${topThemeName}`, 936), 72, 908);
+    ctx.font = displayFont(700, 28);
+    ctx.fillText(ellipsis(`${topModel}  ·  ${topThemeName}`, 936), 72, 912);
 
     ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
     ctx.fillRect(72, 954, 936, 2);
     ctx.fillStyle = textMuted;
     ctx.font = monoFont(700, 22);
     ctx.fillText('burakoksuz.online', 72, 1006);
-    ctx.textAlign = 'right';
-    ctx.fillText(stats.platform === 'claude' ? '/claude-wrapped' : '/chatgpt-wrapped', 1008, 1006);
-    ctx.textAlign = 'left';
 
     return canvas.toDataURL('image/png');
   }
@@ -300,23 +325,26 @@ export function renderShareCardDataUrl(
 
   ctx.fillStyle = textWhite;
   if (cleanName) {
-    const nameSize = fitFontSize(cleanName, 910, 82, 46);
+    const nameSize = fitFontSize(cleanName, 790, 80, 44);
     ctx.font = displayFont(800, nameSize);
-    ctx.fillText(ellipsis(cleanName, 910), 84, 306);
-    ctx.font = displayFont(800, 64);
+    ctx.fillText(ellipsis(cleanName, 790), 84, 306);
+    ctx.font = displayFont(800, 58);
     ctx.fillText(
-      ellipsis(lang === 'tr' ? `${platformName} yılı` : `with ${platformName}`, 910),
+      ellipsis(
+        lang === 'tr' ? `${platformName} 2026 Özetim` : `${platformName} 2026 Wrapped`,
+        910,
+      ),
       84,
-      386,
+      384,
     );
   } else {
-    ctx.font = displayFont(800, 84);
+    ctx.font = displayFont(800, 80);
     if (lang === 'tr') {
-      ctx.fillText(ellipsis(`${platformName} ile`, 910), 84, 306);
-      ctx.fillText('yılım', 84, 398);
+      ctx.fillText(ellipsis(`${platformName} 2026`, 790), 84, 306);
+      ctx.fillText('Özetim', 84, 396);
     } else {
-      ctx.fillText('My year', 84, 306);
-      ctx.fillText(ellipsis(`with ${platformName}`, 910), 84, 398);
+      ctx.fillText(ellipsis(`${platformName} 2026`, 790), 84, 306);
+      ctx.fillText('Wrapped', 84, 396);
     }
   }
 
@@ -352,56 +380,54 @@ export function renderShareCardDataUrl(
     ctx.fillText(item.sub, 156, ry + 34);
   });
 
-  // Glass Personality Card
-  const pY = 890;
+  // Glass Personality Card with 3 stacked multi-color traits
+  const pY = 856;
   ctx.fillStyle = glassFill;
   ctx.strokeStyle = glassStroke;
   ctx.lineWidth = 2;
-  roundRect(ctx, 84, pY, 912, 240, 36);
+  roundRect(ctx, 84, pY, 912, 320, 36);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = textMuted;
   ctx.font = monoFont(700, 22);
-  ctx.fillText(personalityKicker, 124, pY + 56);
+  ctx.fillText(personalityKicker, 124, pY + 52);
 
-  const archSize = fitFontSize(arch.name, 830, 80, 44);
+  const archSize = fitFontSize(arch.name, 830, 74, 42);
   ctx.fillStyle = palette.accent;
   ctx.font = displayFont(800, archSize);
-  ctx.fillText(arch.name, 124, pY + 56 + archSize + 10);
+  ctx.fillText(arch.name, 124, pY + 52 + archSize + 8);
 
-  ctx.fillStyle = textWhite;
-  ctx.font = monoFont(700, 24);
-  ctx.fillText(ellipsis(arch.legend, 830), 124, pY + 198);
+  drawStackedTraits(arch.traits, 124, pY + 186, 46, 32);
 
   // 2x2 Glass Stat Tiles
   statTiles.forEach(([val, lbl], i) => {
     const sx = 84 + (i % 2) * 468;
-    const sy = 1164 + Math.floor(i / 2) * 204;
+    const sy = 1204 + Math.floor(i / 2) * 190;
     ctx.fillStyle = glassFill;
     ctx.strokeStyle = glassStroke;
-    roundRect(ctx, sx, sy, 444, 180, 28);
+    roundRect(ctx, sx, sy, 444, 168, 28);
     ctx.fill();
     ctx.stroke();
 
-    const vs = fitFontSize(val, 390, 74, 38);
+    const vs = fitFontSize(val, 390, 70, 36);
     ctx.fillStyle = palette.accent;
     ctx.font = displayFont(800, vs);
-    ctx.fillText(val, sx + 28, sy + 92);
+    ctx.fillText(val, sx + 28, sy + 86);
 
     ctx.fillStyle = textMuted;
     ctx.font = monoFont(700, 22);
-    ctx.fillText(ellipsis(lbl.toUpperCase(), 390), sx + 28, sy + 144);
+    ctx.fillText(ellipsis(lbl.toUpperCase(), 390), sx + 28, sy + 136);
   });
 
   // Top Genre / Theme line
   const topThemeName = stats.themes[0] ? t.themes[stats.themes[0].id] : t.themes.coding;
   ctx.fillStyle = textMuted;
   ctx.font = monoFont(700, 22);
-  ctx.fillText(t.shareCard.topTopicLabel, 84, 1630);
+  ctx.fillText(t.shareCard.topTopicLabel, 84, 1638);
   ctx.fillStyle = textWhite;
-  ctx.font = displayFont(800, 44);
-  ctx.fillText(ellipsis(topThemeName, 912), 84, 1686);
+  ctx.font = displayFont(800, 42);
+  ctx.fillText(ellipsis(topThemeName, 912), 84, 1692);
 
   // Footer
   ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
@@ -410,9 +436,6 @@ export function renderShareCardDataUrl(
   ctx.fillStyle = textMuted;
   ctx.font = monoFont(700, 24);
   ctx.fillText('burakoksuz.online', 84, 1804);
-  ctx.textAlign = 'right';
-  ctx.fillText(stats.platform === 'claude' ? '/claude-wrapped' : '/chatgpt-wrapped', 996, 1804);
-  ctx.textAlign = 'left';
 
   return canvas.toDataURL('image/png');
 }

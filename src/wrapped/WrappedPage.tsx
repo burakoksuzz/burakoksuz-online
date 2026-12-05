@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertCircle,
@@ -6,6 +7,7 @@ import {
   BarChart2,
   ChevronDown,
   ChevronLeft,
+  ChevronRight,
   Download,
   ExternalLink,
   FolderOpen,
@@ -17,6 +19,7 @@ import {
   Upload,
   Volume2,
   VolumeX,
+  X,
 } from 'lucide-react';
 import { getDemoStats } from './demoData';
 import { WRAPPED_I18N } from './i18n';
@@ -51,6 +54,14 @@ const PLATFORM_LOGOS: Record<WrappedPlatform, string> = {
   chatgpt: '/logos/chatgpt.png',
   claude: '/logos/claude.webp',
 };
+
+function GitHubIcon({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+    </svg>
+  );
+}
 
 function AnimatedNumber({
   value,
@@ -117,6 +128,7 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
   const [shareTheme, setShareTheme] = useState<ShareThemeId>('neon_contour');
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [consentWarning, setConsentWarning] = useState(false);
+  const [kvkkOpen, setKvkkOpen] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [manifestLinks, setManifestLinks] = useState<ClaudeManifestLink[] | null>(null);
   const [quizGuess, setQuizGuess] = useState<number | null>(null);
@@ -234,6 +246,16 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
     const pid = SLIDE_PALETTE_MAP[currentSlide] ?? 'lime_ripple';
     return SPOTIFY_PALETTES[pid];
   }, [currentSlide, shareTheme]);
+
+  // Close KVKK modal on Escape
+  useEffect(() => {
+    if (!kvkkOpen) return;
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setKvkkOpen(false);
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [kvkkOpen]);
 
   // Keyboard navigation when viewing slides
   useEffect(() => {
@@ -546,7 +568,21 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
                   if (e.target.checked) setConsentWarning(false);
                 }}
               />
-              <span>{t.privacyConsentLabel}</span>
+              <span>
+                {t.privacyConsentLabel}
+                <button
+                  type="button"
+                  className="wrapped-kvkk-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setKvkkOpen(true);
+                  }}
+                >
+                  {t.kvkkLinkText}
+                </button>
+                {t.kvkkConsentSuffix}
+              </span>
             </label>
 
             {consentWarning && !privacyAccepted && (
@@ -837,16 +873,30 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
           </div>
 
           <div className="wrapped-story-stage">
-            <div
-              className="wrapped-story-card"
-              data-platform={stats.platform}
-              style={
-                {
-                  background: buildRippleCssBackground(activePalette),
-                  '--wr-accent': activePalette.accent,
-                } as React.CSSProperties
-              }
-            >
+            <div className="wrapped-stage-row">
+              <button
+                type="button"
+                className="wrapped-side-arrow"
+                aria-label={t.prevSlide}
+                disabled={slideIdx === 0}
+                onClick={() => {
+                  playTapChime(soundEnabled);
+                  setSlideIdx((prev) => Math.max(0, prev - 1));
+                }}
+              >
+                <ChevronLeft size={20} />
+              </button>
+
+              <div
+                className="wrapped-story-card"
+                data-platform={stats.platform}
+                style={
+                  {
+                    background: buildRippleCssBackground(activePalette),
+                    '--wr-accent': activePalette.accent,
+                  } as React.CSSProperties
+                }
+              >
               <div className="wrapped-story-grain" aria-hidden="true" />
               {/* Progress bars + Spotify-style Top Chrome (<, Logo, Sound) */}
               <div className="wrapped-progress-row">
@@ -915,18 +965,17 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
                         <h2 className="wrapped-capsule-title">
                           {stats.year === 'all' ? t.allYears : stats.year}
                         </h2>
-                        <div className="wrapped-big-stat" style={{ fontSize: 44 }}>
+                        <div className="wrapped-capsule-stat">
                           <AnimatedNumber value={stats.totalConversations} locale={numLocale} />
                         </div>
                         <div className="wrapped-stat-sub">{t.slides.coverConversations}</div>
-                        {stats.firstConversationDate && (
-                          <div className="wrapped-capsule-since">
-                            {t.slides.coverSince}: {stats.firstConversationDate} ·{' '}
-                            {stats.daysSinceFirst.toLocaleString(numLocale)}{' '}
-                            {t.slides.coverDaysAgo}
-                          </div>
-                        )}
                       </div>
+                      {stats.firstConversationDate && (
+                        <div className="wrapped-capsule-since">
+                          {t.slides.coverSince}: {stats.firstConversationDate} ·{' '}
+                          {stats.daysSinceFirst.toLocaleString(numLocale)} {t.slides.coverDaysAgo}
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -1487,21 +1536,19 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Spotify-style Bottom Chrome: Sonraki ↓ + Share Pill */}
+              {/* Spotify-style Bottom Chrome: Prominent Sonraki + Share Pill */}
               <div className="wrapped-spotify-bottom-chrome">
                 <button
                   type="button"
-                  className="wrapped-next-circle-wrap"
+                  className="wrapped-next-pill"
                   disabled={slideIdx >= slides.length - 1}
                   onClick={() => {
                     playTapChime(soundEnabled);
                     setSlideIdx((prev) => Math.min(slides.length - 1, prev + 1));
                   }}
                 >
-                  <span className="wrapped-next-label">{t.nextSlide}</span>
-                  <span className="wrapped-chrome-circle">
-                    <ArrowDown size={16} />
-                  </span>
+                  <span>{t.nextSlide}</span>
+                  <ChevronRight size={16} />
                 </button>
 
                 {currentSlide !== 'share' ? (
@@ -1529,6 +1576,20 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
                   {slideIdx + 1} / {slides.length}
                 </span>
               </div>
+              </div>
+
+              <button
+                type="button"
+                className="wrapped-side-arrow"
+                aria-label={t.nextSlide}
+                disabled={slideIdx >= slides.length - 1}
+                onClick={() => {
+                  playTapChime(soundEnabled);
+                  setSlideIdx((prev) => Math.min(slides.length - 1, prev + 1));
+                }}
+              >
+                <ChevronRight size={20} />
+              </button>
             </div>
 
             <div className="wrapped-story-footer-actions">
@@ -1553,6 +1614,100 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
           </div>
         </section>
       )}
+
+      {/* Open-Source GitHub Repo Attribution */}
+      <footer className="wrapped-sources-footer">
+        <a
+          href="https://github.com/sanjeed5/chatgpt-wrapped"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="wrapped-github-pill"
+        >
+          <GitHubIcon size={15} />
+          <span>sanjeed5/chatgpt-wrapped</span>
+        </a>
+        <a
+          href="https://github.com/nateherkai/claude-wrapped"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="wrapped-github-pill"
+        >
+          <GitHubIcon size={15} />
+          <span>nateherkai/claude-wrapped</span>
+        </a>
+      </footer>
+
+      {kvkkOpen &&
+        createPortal(
+          <div
+            className="wrapped-kvkk-backdrop"
+            data-platform={platform}
+            style={
+              {
+                '--wr-accent': platform === 'claude' ? '#d97757' : '#10a37f',
+                '--wr-accent-dark': platform === 'claude' ? '#b35537' : '#0a785c',
+              } as React.CSSProperties
+            }
+            role="presentation"
+            onClick={() => setKvkkOpen(false)}
+          >
+            <div
+              className="wrapped-kvkk-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="wrapped-kvkk-title"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="wrapped-kvkk-header">
+                <div>
+                  <h2 id="wrapped-kvkk-title">{t.kvkkModal.title}</h2>
+                  <p>{t.kvkkModal.subtitle}</p>
+                </div>
+                <button
+                  type="button"
+                  className="wrapped-kvkk-close"
+                  aria-label={t.kvkkModal.closeBtn}
+                  onClick={() => setKvkkOpen(false)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="wrapped-kvkk-body">
+                <div className="wrapped-kvkk-updated">{t.kvkkModal.lastUpdated}</div>
+                {t.kvkkModal.sections.map((sec, idx) => (
+                  <div key={idx} className="wrapped-kvkk-section">
+                    <h3>{sec.heading}</h3>
+                    <p>{sec.body}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="wrapped-kvkk-footer">
+                <button
+                  type="button"
+                  className="wrapped-btn-secondary"
+                  onClick={() => setKvkkOpen(false)}
+                >
+                  {t.kvkkModal.closeBtn}
+                </button>
+                <button
+                  type="button"
+                  className="wrapped-btn-primary"
+                  onClick={() => {
+                    setPrivacyAccepted(true);
+                    setConsentWarning(false);
+                    setKvkkOpen(false);
+                  }}
+                >
+                  <ShieldCheck size={16} />
+                  <span>{t.kvkkModal.acceptBtn}</span>
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </main>
   );
 }

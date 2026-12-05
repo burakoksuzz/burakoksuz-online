@@ -23,6 +23,7 @@ import CavemanPage from './CavemanPage';
 import TokenDirectivesPage from './TokenDirectivesPage';
 import TokenPage from './TokenPage';
 import WrappedPage from './wrapped/WrappedPage';
+import { SHARE_PALETTE_IDS, SPOTIFY_PALETTES } from './wrapped/palettes';
 import {
   ABOUT_INFO,
   DOWNLOADS,
@@ -109,6 +110,23 @@ export default function App() {
   const [videoFilter, setVideoFilter] = useState<'Tümü' | 'Instagram' | 'TikTok'>('Tümü');
   const [downloadQuery, setDownloadQuery] = useState('');
   const [downloadCategory, setDownloadCategory] = useState<string>('Tümü');
+  const [wrappedHoverIdx, setWrappedHoverIdx] = useState<number>(() =>
+    Math.floor(Math.random() * SHARE_PALETTE_IDS.length),
+  );
+
+  const pickNextWrappedPalette = () => {
+    setWrappedHoverIdx((prev) => {
+      if (SHARE_PALETTE_IDS.length <= 1) return 0;
+      let next = Math.floor(Math.random() * SHARE_PALETTE_IDS.length);
+      if (next === prev) next = (prev + 1) % SHARE_PALETTE_IDS.length;
+      return next;
+    });
+  };
+
+  const wrappedHoverGradient = useMemo(() => {
+    const pal = SPOTIFY_PALETTES[SHARE_PALETTE_IDS[wrappedHoverIdx] ?? 'lime_ripple'];
+    return `linear-gradient(120deg, ${pal.stops[1]}, ${pal.stops[2]}, ${pal.stops[4]}, ${pal.stops[5]})`;
+  }, [wrappedHoverIdx]);
 
   const activeVideo = VIDEOS[activeVideoIdx];
 
@@ -469,7 +487,13 @@ export default function App() {
                   <span>{SITE_PROFILE.email}</span>
                 </a>
 
-                <a href="#/wrapped" className="bento-status-pill">
+                <a
+                  href="#/wrapped"
+                  className="bento-status-pill bento-wrapped-pill"
+                  onMouseEnter={pickNextWrappedPalette}
+                  onFocus={pickNextWrappedPalette}
+                  style={{ '--wrapped-hover-grad': wrappedHoverGradient } as React.CSSProperties}
+                >
                   <Sparkles size={15} />
                   <span>ChatGPT &amp; Claude Wrapped</span>
                 </a>

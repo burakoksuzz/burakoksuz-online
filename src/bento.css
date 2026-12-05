@@ -499,6 +499,40 @@ button {
   border-color: var(--cobalt);
 }
 
+.bento-wrapped-pill {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition:
+    transform 0.22s var(--ease-out),
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.bento-wrapped-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--wrapped-hover-grad, linear-gradient(120deg, #10a37f, #d97757));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.bento-wrapped-pill:hover,
+.bento-wrapped-pill:focus-visible {
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(11, 11, 12, 0.16);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.38);
+}
+
+.bento-wrapped-pill:hover::before,
+.bento-wrapped-pill:focus-visible::before {
+  opacity: 1;
+}
+
 .bento-green-dot-wrap {
   position: relative;
   width: 10px;

@@ -19,6 +19,16 @@ export interface WrappedCopy {
   tryDemoBtn: string;
   demoBadge: string;
   privacyConsentLabel: string;
+  kvkkLinkText: string;
+  kvkkConsentSuffix: string;
+  kvkkModal: {
+    title: string;
+    subtitle: string;
+    lastUpdated: string;
+    closeBtn: string;
+    acceptBtn: string;
+    sections: Array<{ heading: string; body: string }>;
+  };
   privacyConsentWarning: string;
   howToTitle: string;
   howToIntro: string;
@@ -161,7 +171,16 @@ export interface WrappedCopy {
   };
   habits: Record<HabitWordId, string>;
   themes: Record<ThemeId, string>;
-  archetypes: Record<ArchetypeId, { name: string; desc: string; badge: string; legend: string }>;
+  archetypes: Record<
+    ArchetypeId,
+    {
+      name: string;
+      desc: string;
+      badge: string;
+      legend: string;
+      traits: Array<{ letter: string; word: string }>;
+    }
+  >;
   shareCard: {
     personalityClaude: string;
     personalityChatGPT: string;
@@ -199,7 +218,46 @@ export const WRAPPED_I18N: Record<WrappedLang, WrappedCopy> = {
     tryDemoBtn: 'Örnek Özeti Gör',
     demoBadge: 'Örnek Özet',
     privacyConsentLabel:
-      'Sohbet verilerimin hiçbir sunucuya gönderilmediğini, hiçbir yerde kaydedilmediğini ve yalnızca bu tarayıcıda özet oluşturmak için işlendiğini okudum ve anladım.',
+      'Sohbet verilerimin hiçbir sunucuya gönderilmediğini, hiçbir yerde kaydedilmediğini ve yalnızca bu tarayıcıda özet oluşturmak için işlendiğini bildiren ',
+    kvkkLinkText: 'KVKK Aydınlatma Metni ve Gizlilik Beyanı',
+    kvkkConsentSuffix: '’nı okudum ve anladım.',
+    kvkkModal: {
+      title: 'KVKK Aydınlatma Metni ve Gizlilik Beyanı',
+      subtitle: '6698 Sayılı Kişisel Verilerin Korunması Kanunu Kapsamında Bilgilendirme',
+      lastUpdated: 'Son güncelleme: Aralık 2026',
+      closeBtn: 'Kapat',
+      acceptBtn: 'Okudum, Anladım',
+      sections: [
+        {
+          heading: '1. Site Sahibi ve İletişim',
+          body: 'Bu web aracı Burak Öksüz (burakoksuz.online) tarafından ücretsiz olarak sunulmaktadır. Her türlü soru veya talebiniz için iletisim@burakoksuz.online adresi üzerinden iletişime geçebilirsiniz.',
+        },
+        {
+          heading: '2. %100 Tarayıcı İçi (Yerel) İşleme Mimarisi',
+          body: 'Yüklediğiniz sohbet dışa aktarma dosyaları (.zip, .json, .jsonl veya klasör) yalnızca kendi cihazınızdaki web tarayıcısının geçici belleğinde (RAM) ve tarayıcı içi Web Worker üzerinde okunur. İşlem tamamen istemci tarafında (client-side) gerçekleşir.',
+        },
+        {
+          heading: '3. Sıfır Veri Toplama, Saklama ve Aktarım',
+          body: 'Yüklediğiniz dosyalar, sohbet metinleri, prompt içerikleri veya hesaplanan istatistikler hiçbir sunucuya yüklenmez; tarafımızca indirilmez, kaydedilmez, yedeklenmez veya görüntülenmez. Araç içinde veritabanı, üçüncü parti analitik, reklam takipçisi, çerez (cookie), localStorage, sessionStorage veya IndexedDB kaydı bulunmaz. Yurt içi veya yurt dışı herhangi bir üçüncü tarafa veri aktarımı yapılmaz.',
+        },
+        {
+          heading: '4. Otomatik Silinme',
+          body: 'Seçtiğiniz dosya yalnızca ekrandaki istatistik slaytlarını oluşturmak için anlık olarak işlenir. Sayfayı yenilediğinizde, başka dosya yüklediğinizde veya tarayıcı sekmesini kapattığınızda bellekteki tüm veriler anında ve kalıcı olarak temizlenir.',
+        },
+        {
+          heading: '5. Paylaşım Kartı Gizliliği',
+          body: 'Son adımda oluşturabileceğiniz 1080×1920 veya 1080×1080 PNG paylaşım kartı yalnızca kendi cihazınızda çizilir. Sohbet içerikleriniz, prompt metinleriniz ve proje adlarınız paylaşım kartına kesinlikle eklenmez.',
+        },
+        {
+          heading: '6. 6698 Sayılı KVKK Kapsamındaki Haklarınız',
+          body: 'Tarafımızca herhangi bir kişisel veri toplanmadığı ve saklanmadığı için sunucularımızda tutulan bir kaydınız bulunmamaktadır. Yine de 6698 sayılı Kanun’un 11. maddesi kapsamındaki bilgi talepleriniz ve sorularınız için iletisim@burakoksuz.online adresine yazabilirsiniz.',
+        },
+        {
+          heading: '7. Bağımsızlık Beyanı',
+          body: 'Bu araç açık kaynaklı topluluk projelerinden esinlenerek hazırlanmış bağımsız bir uygulamadır; OpenAI, Anthropic veya Spotify ile resmi bir bağlantısı bulunmamaktadır.',
+        },
+      ],
+    },
     privacyConsentWarning:
       'Dosya yüklemeden önce lütfen yukarıdaki gizlilik onay kutusunu işaretle.',
     howToTitle: 'Nasıl Yapılır?',
@@ -399,36 +457,66 @@ export const WRAPPED_I18N: Record<WrappedLang, WrappedCopy> = {
         desc: 'En parlak fikirlerin herkes uyurken geliyor. Geç saatlerde derin odakla üretiyorsun.',
         badge: 'GECE KUŞU',
         legend: 'G GECE KUŞU  ·  D DERİN ODAK  ·  Ü ÜRETİCİ',
+        traits: [
+          { letter: 'G', word: 'Gece Kuşu' },
+          { letter: 'D', word: 'Derin Odak' },
+          { letter: 'Ü', word: 'Üretici' },
+        ],
       },
       polite_strategist: {
         name: 'Nazik Stratejist',
         desc: 'Etkileşimlerinde kibarlığını koruyor, net hedeflerle adım adım sonuca ulaşıyorsun.',
         badge: 'NEZAKET USTASI',
         legend: 'N NEZAKET  ·  S STRATEJİ  ·  N NET HEDEF',
+        traits: [
+          { letter: 'N', word: 'Nezaket' },
+          { letter: 'S', word: 'Strateji' },
+          { letter: 'H', word: 'Hedef Odaklı' },
+        ],
       },
       code_alchemist: {
         name: 'Kod Simyacısı',
         desc: 'Hata ayıklama, mimari ve otomasyon senin oyun alanın. Terminal ve editör hiç soğumuyor.',
         badge: 'ÜRETİCİ',
         legend: 'K KODLAMA  ·  M MİMARİ  ·  O OTOMASYON',
+        traits: [
+          { letter: 'K', word: 'Kodlama' },
+          { letter: 'M', word: 'Mimari' },
+          { letter: 'O', word: 'Otomasyon' },
+        ],
       },
       curious_polymath: {
         name: 'Meraklı Kaşif',
         desc: 'Tek bir alana sığmıyorsun; bilimden tasarıma her konuyu sorgulayıp öğreniyorsun.',
         badge: 'ÇOK YÖNLÜ',
         legend: 'M MERAK  ·  K KEŞİF  ·  Ç ÇOK YÖNLÜ',
+        traits: [
+          { letter: 'M', word: 'Merak' },
+          { letter: 'K', word: 'Keşif' },
+          { letter: 'Ç', word: 'Çok Yönlü' },
+        ],
       },
       sprint_operator: {
         name: 'Sprint Operatörü',
         desc: 'Seri üretiyorsun, istikrarlısın ve sohbetleri günlük iş akışının kalbine koymuşsun.',
         badge: 'İSTİKRAR',
         legend: 'S SERİ  ·  İ İSTİKRAR  ·  H HIZ',
+        traits: [
+          { letter: 'S', word: 'Seri' },
+          { letter: 'İ', word: 'İstikrar' },
+          { letter: 'H', word: 'Hız' },
+        ],
       },
       deep_researcher: {
         name: 'Derin Araştırmacı',
         desc: 'Uzun soluklu sohbetler, detaylı analizler ve kapsamlı okumalarla derine iniyorsun.',
         badge: 'ANALİTİK',
         legend: 'A ANALİZ  ·  D DERİNLİK  ·  A ARAŞTIRMA',
+        traits: [
+          { letter: 'A', word: 'Analiz' },
+          { letter: 'D', word: 'Derinlik' },
+          { letter: 'R', word: 'Araştırma' },
+        ],
       },
     },
     shareCard: {
@@ -466,7 +554,47 @@ export const WRAPPED_I18N: Record<WrappedLang, WrappedCopy> = {
     tryDemoBtn: 'Preview Sample',
     demoBadge: 'Sample Preview',
     privacyConsentLabel:
-      'I understand that my chat data is never uploaded or stored anywhere and is processed solely in my browser to generate this summary.',
+      'I have read and understood the ',
+    kvkkLinkText: 'KVKK Privacy & Local Processing Notice',
+    kvkkConsentSuffix:
+      ' confirming that my chat data is never uploaded or stored anywhere and is processed solely in my browser.',
+    kvkkModal: {
+      title: 'KVKK Privacy & Local Processing Notice',
+      subtitle: 'Information Notice Pursuant to Turkish Law No. 6698 (KVKK)',
+      lastUpdated: 'Last updated: December 2026',
+      closeBtn: 'Close',
+      acceptBtn: 'I Have Read & Understood',
+      sections: [
+        {
+          heading: '1. Site Owner & Contact',
+          body: 'This tool is provided free of charge by Burak Öksüz (burakoksuz.online). For any questions or requests, you can reach out at iletisim@burakoksuz.online.',
+        },
+        {
+          heading: '2. 100% Browser-Only (Local) Processing',
+          body: 'The chat export files you select (.zip, .json, .jsonl, or folder) are read strictly inside your own web browser’s temporary memory (RAM) via a local Web Worker. All parsing and computation happen exclusively on your device.',
+        },
+        {
+          heading: '3. Zero Collection, Storage, or Transfer',
+          body: 'Your files, chat messages, prompts, and computed metrics are never uploaded to any server, never downloaded by us, and never logged or viewed. This tool uses no backend database, no third-party analytics, no tracking cookies, and no localStorage, sessionStorage, or IndexedDB persistence. Zero data is transferred domestically or abroad.',
+        },
+        {
+          heading: '4. Immediate Erasure',
+          body: 'Your selected file is processed transiently in RAM solely to render the slides on your screen. Refreshing the page, uploading another file, or closing the browser tab immediately clears all data from memory.',
+        },
+        {
+          heading: '5. Share Card Privacy',
+          body: 'The optional 1080×1920 or 1080×1080 PNG share card is rendered locally on your device. Private prompts, conversation text, and project names are never included on the generated image.',
+        },
+        {
+          heading: '6. Your Rights Under Law No. 6698 (KVKK Art. 11)',
+          body: 'Because we do not collect or store any personal data on any server, no personal records are held by us. For any inquiries under Article 11 of KVKK, please contact iletisim@burakoksuz.online.',
+        },
+        {
+          heading: '7. Independence Disclaimer',
+          body: 'This is an independent open-source-inspired tool and is not officially affiliated with OpenAI, Anthropic, or Spotify.',
+        },
+      ],
+    },
     privacyConsentWarning: 'Please check the privacy confirmation box above before uploading.',
     howToTitle: 'How It Works',
     howToIntro:
@@ -665,36 +793,66 @@ export const WRAPPED_I18N: Record<WrappedLang, WrappedCopy> = {
         desc: 'Your best ideas arrive after dark. You build and think deeply in late-night sessions.',
         badge: 'NIGHT OWL',
         legend: 'N NIGHT OWL  ·  D DEEP FOCUS  ·  B BUILDER',
+        traits: [
+          { letter: 'N', word: 'Night Owl' },
+          { letter: 'D', word: 'Deep Focus' },
+          { letter: 'B', word: 'Builder' },
+        ],
       },
       polite_strategist: {
         name: 'Polite Strategist',
         desc: 'Graceful even with machines — structured prompts, clear goals, and high manners.',
         badge: 'MANNERS FIRST',
         legend: 'M MANNERS  ·  S STRATEGY  ·  C CLARITY',
+        traits: [
+          { letter: 'M', word: 'Manners' },
+          { letter: 'S', word: 'Strategy' },
+          { letter: 'C', word: 'Clarity' },
+        ],
       },
       code_alchemist: {
         name: 'Code Alchemist',
         desc: 'Debugging, architecture, and automation are your playground. Your terminal never cools.',
         badge: 'BUILDER',
         legend: 'C CODING  ·  A ARCHITECTURE  ·  S SYSTEMS',
+        traits: [
+          { letter: 'C', word: 'Coding' },
+          { letter: 'A', word: 'Architecture' },
+          { letter: 'S', word: 'Systems' },
+        ],
       },
       curious_polymath: {
         name: 'Curious Polymath',
         desc: 'No single topic holds you back — you explore across science, design, and strategy.',
         badge: 'POLYMATH',
         legend: 'C CURIOSITY  ·  E EXPLORATION  ·  B BREADTH',
+        traits: [
+          { letter: 'C', word: 'Curiosity' },
+          { letter: 'E', word: 'Exploration' },
+          { letter: 'B', word: 'Breadth' },
+        ],
       },
       sprint_operator: {
         name: 'Sprint Operator',
         desc: 'High consistency and daily streaks — woven directly into your everyday workflow.',
         badge: 'CONSISTENT',
-        legend: 'S STREAKS  ·  C CONSISTENCY  ·  S SPEED',
+        legend: 'S STREAKS  ·  C CONSISTENCY  ·  F FLOW',
+        traits: [
+          { letter: 'S', word: 'Streaks' },
+          { letter: 'C', word: 'Consistency' },
+          { letter: 'F', word: 'Flow' },
+        ],
       },
       deep_researcher: {
         name: 'Deep Researcher',
         desc: 'Long-form threads, thorough analyses, and patient deep dives define your style.',
         badge: 'ANALYTICAL',
         legend: 'A ANALYSIS  ·  D DEPTH  ·  R RESEARCH',
+        traits: [
+          { letter: 'A', word: 'Analysis' },
+          { letter: 'D', word: 'Depth' },
+          { letter: 'R', word: 'Research' },
+        ],
       },
     },
     shareCard: {
