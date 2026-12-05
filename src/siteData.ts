@@ -17,7 +17,7 @@ export interface DownloadResource {
   id: string;
   keyword: string;
   title: string;
-  category: 'Prompt' | 'Yapay Zekâ 101';
+  category: 'Prompt' | 'Yapay Zekâ 101' | 'Test' | 'Rehber';
   format: string;
   size: string;
   desc: string;
@@ -100,6 +100,30 @@ export const DOWNLOADS: DownloadResource[] = [
     fileUrl: '/downloads/50-Claude-Animations.md',
     fileName: '50-Claude-Animations.md',
     cover: '/kapaklar/50-claude-animasyonu.png',
+  },
+  {
+    id: 'caveman-testi',
+    keyword: 'CAVEMAN',
+    title: 'Caveman Testi: Gerçek mi, Abartı mı?',
+    category: 'Test',
+    format: 'Markdown (.md)',
+    size: '18 KB',
+    desc: '174 çalıştırmalık A/B/C testi: caveman cevabı kısaltıyor ama faturayı düşürmüyor.',
+    fileUrl: '/downloads/caveman-test-raporu.md',
+    fileName: 'caveman-test-raporu.md',
+    cover: '/kapaklar/context-window.jpg',
+  },
+  {
+    id: 'claude-token-direktifleri',
+    keyword: 'DİREKTİF',
+    title: "Claude'un Kendi Mühendislerinden Direktifler",
+    category: 'Rehber',
+    format: 'Markdown (.md)',
+    size: '5,4 KB',
+    desc: "Claude'da araçsız daha az token harcamak için 10 yöntem.",
+    fileUrl: '/downloads/claude-token-direktifleri.md',
+    fileName: 'claude-token-direktifleri.md',
+    cover: '/kapaklar/token.jpg',
   },
 ];
 

@@ -19,7 +19,10 @@ import {
   X,
 } from 'lucide-react';
 import AnimationsPage from './AnimationsPage';
+import CavemanPage from './CavemanPage';
+import TokenDirectivesPage from './TokenDirectivesPage';
 import TokenPage from './TokenPage';
+import WrappedPage from './wrapped/WrappedPage';
 import {
   ABOUT_INFO,
   DOWNLOADS,
@@ -71,6 +74,9 @@ function formatTime(totalSeconds: number) {
 
 function parseResourceHash(): string | null {
   const hash = window.location.hash;
+  if (hash === '#/wrapped' || hash === '#/kaynak/ai-wrapped') {
+    return 'ai-wrapped';
+  }
   if (hash.startsWith('#/kaynak/')) {
     return decodeURIComponent(hash.slice('#/kaynak/'.length));
   }
@@ -213,7 +219,7 @@ export default function App() {
           <span>{SITE_PROFILE.name}</span>
         </a>
 
-        {activeResource || resourceId === 'token' ? (
+        {activeResource || resourceId === 'token' || resourceId === 'ai-wrapped' ? (
           <button
             type="button"
             className="bento-back-btn"
@@ -225,6 +231,7 @@ export default function App() {
           <nav className="bento-nav" aria-label="Ana menü">
             <a href="#videolar">Videolar</a>
             <a href="#dosyalar">Dosyalar</a>
+            <a href="#/wrapped">Wrapped</a>
             <a href="#hakkinda">Hakkında</a>
           </nav>
         )}
@@ -249,11 +256,17 @@ export default function App() {
         </div>
       </header>
 
-      {/* ROUTE 1: Dedicated 50 Claude Animasyonu Page */}
+      {/* ROUTE 1: Dedicated Pages */}
       {resourceId === '50-claude-animasyonu' ? (
         <AnimationsPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'caveman-testi' ? (
+        <CavemanPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
+      ) : resourceId === 'claude-token-direktifleri' ? (
+        <TokenDirectivesPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
       ) : resourceId === 'token' ? (
         <TokenPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'ai-wrapped' ? (
+        <WrappedPage onBackHome={() => navigateHome()} />
       ) : activeResource ? (
         /* ROUTE 2: Other Dedicated Resource Pages */
         <main key={activeResource.id} className="bento-shell bento-page-transition">
@@ -454,6 +467,11 @@ export default function App() {
                 <a href={`mailto:${SITE_PROFILE.email}`} className="bento-status-pill">
                   <Mail size={15} />
                   <span>{SITE_PROFILE.email}</span>
+                </a>
+
+                <a href="#/wrapped" className="bento-status-pill">
+                  <Sparkles size={15} />
+                  <span>ChatGPT &amp; Claude Wrapped</span>
                 </a>
               </div>
             </div>
