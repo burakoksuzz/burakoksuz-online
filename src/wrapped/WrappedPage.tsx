@@ -58,6 +58,13 @@ const PLATFORM_LOGOS: Record<WrappedPlatform, string> = {
   claude: '/logos/claude.webp',
 };
 
+const DECK_PREVIEW_THEMES: ShareThemeId[] = [
+  'lime_ripple',
+  'coral_prism',
+  'neon_contour',
+  'party_glow',
+];
+
 function GitHubIcon({ size = 15 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -134,6 +141,7 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
   const [kvkkOpen, setKvkkOpen] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [promptCopied, setPromptCopied] = useState(false);
+  const [previewDeckIdx, setPreviewDeckIdx] = useState(0);
   const [manifestLinks, setManifestLinks] = useState<ClaudeManifestLink[] | null>(null);
   const [quizGuess, setQuizGuess] = useState<number | null>(null);
   const [quizDisplayHours, setQuizDisplayHours] = useState<number | null>(null);
@@ -433,6 +441,15 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
   };
 
   const activePrompt = useMemo(() => getSelfRunPrompt(platform, lang), [platform, lang]);
+
+  const previewDeckUrls = useMemo(() => {
+    if (stats) return [];
+    const sample = getDemoStats(platform, lang, 2026);
+    const logo = loadedLogos[platform] ?? null;
+    return DECK_PREVIEW_THEMES.map((themeId) =>
+      renderShareCardDataUrl(sample, lang, themeId, undefined, 'story', logo),
+    );
+  }, [stats, platform, lang, loadedLogos]);
 
   const handleCopyPrompt = async () => {
     try {
@@ -837,6 +854,48 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
 
           {/* SELF-RUN PROMPT CARD (No Upload Needed) */}
           <section className="wrapped-prompt-card" aria-label={t.promptSection.badge}>
+            {previewDeckUrls.length > 0 && (
+              <div className="wrapped-preview-deck-wrap">
+                <div
+                  className="wrapped-preview-deck"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={lang === 'tr' ? 'Örnek kart destesi' : 'Sample card deck'}
+                  onClick={() => setPreviewDeckIdx((prev) => (prev + 1) % previewDeckUrls.length)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setPreviewDeckIdx((prev) => (prev + 1) % previewDeckUrls.length);
+                    }
+                  }}
+                >
+                  {previewDeckUrls.map((url, idx) => {
+                    const offset =
+                      (idx - previewDeckIdx + previewDeckUrls.length) % previewDeckUrls.length;
+                    const xShift = offset === 0 ? 0 : offset === 1 ? 48 : offset === 2 ? -48 : 88;
+                    const rot = offset === 0 ? 0 : offset === 1 ? 6 : offset === 2 ? -6 : 11;
+                    const scale = offset === 0 ? 1 : offset === 3 ? 0.84 : 0.91;
+                    const zIndex = previewDeckUrls.length - offset;
+                    const opacity = offset === 3 ? 0.72 : 1;
+                    return (
+                      <motion.img
+                        key={DECK_PREVIEW_THEMES[idx]}
+                        src={url}
+                        alt={`${platform} sample card ${idx + 1}`}
+                        className="wrapped-preview-deck-card"
+                        animate={{ x: xShift, rotate: rot, scale, opacity }}
+                        transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+                        style={{ zIndex }}
+                      />
+                    );
+                  })}
+                </div>
+                <span className="wrapped-preview-deck-hint">
+                  {lang === 'tr' ? 'Örnek kartlar · geçiş için dokun' : 'Sample cards · tap to cycle'}
+                </span>
+              </div>
+            )}
+
             <div className="wrapped-prompt-header">
               <div>
                 <div className="wrapped-privacy-pill" style={{ marginBottom: 10 }}>
