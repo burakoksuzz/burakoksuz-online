@@ -571,6 +571,24 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
       {!stats ? (
         /* LANDING & UPLOAD VIEW (Scrollable Stack) */
         <div className="wrapped-landing-stack">
+          {previewDeckUrls[0] && (
+            <div className="wrapped-spin-showcase" aria-hidden="true">
+              <div className="wrapped-spin-card-3d">
+                <div className="wrapped-spin-face wrapped-spin-face-front">
+                  <img src={previewDeckUrls[0]} alt="" />
+                  <div className="wrapped-spin-gloss" />
+                </div>
+                <div className="wrapped-spin-face wrapped-spin-face-back">
+                  <div className="wrapped-spin-back-logo">
+                    <img src={PLATFORM_LOGOS[platform]} alt="" />
+                  </div>
+                  <div className="wrapped-spin-back-year">2026</div>
+                  <div className="wrapped-spin-gloss" />
+                </div>
+              </div>
+            </div>
+          )}
+
           <section className="wrapped-hero-card">
             <div className="wrapped-privacy-pill">
               <ShieldCheck size={15} />
@@ -890,9 +908,6 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
                     );
                   })}
                 </div>
-                <span className="wrapped-preview-deck-hint">
-                  {lang === 'tr' ? 'Örnek kartlar · geçiş için dokun' : 'Sample cards · tap to cycle'}
-                </span>
               </div>
             )}
 
