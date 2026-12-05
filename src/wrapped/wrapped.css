@@ -150,23 +150,57 @@
   color: #ffffff;
 }
 
-/* Landing / Upload Layout — Scrollable Stack */
+/* Landing / Upload Layout — Scrollable Bento Stack */
 .wrapped-landing-stack {
-  max-width: 820px;
+  max-width: 960px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 
 .wrapped-hero-card,
+.wrapped-prompt-card,
 .wrapped-guide-card,
 .wrapped-faq-card {
   background: var(--card);
   border: 1px solid var(--hairline);
-  border-radius: 26px;
-  padding: 28px;
+  border-radius: 24px;
+  padding: 26px 28px;
   box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.25s var(--ease-out);
+}
+
+/* Self-Run Prompt Card */
+.wrapped-prompt-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.wrapped-prompt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.wrapped-prompt-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--chip);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.wrapped-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .wrapped-scroll-cue {
@@ -481,10 +515,11 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: var(--bg);
-  font-size: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--bone);
+  border: 1px solid var(--hairline);
+  font-size: 13.5px;
   color: var(--secondary);
 }
 

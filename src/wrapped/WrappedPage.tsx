@@ -5,9 +5,11 @@ import {
   AlertCircle,
   ArrowDown,
   BarChart2,
+  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Copy,
   Download,
   ExternalLink,
   FolderOpen,
@@ -23,6 +25,7 @@ import {
 } from 'lucide-react';
 import { getDemoStats } from './demoData';
 import { WRAPPED_I18N } from './i18n';
+import { getSelfRunPrompt } from './prompts';
 import {
   buildRippleCssBackground,
   buildSwatchGradient,
@@ -130,6 +133,7 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
   const [consentWarning, setConsentWarning] = useState(false);
   const [kvkkOpen, setKvkkOpen] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [promptCopied, setPromptCopied] = useState(false);
   const [manifestLinks, setManifestLinks] = useState<ClaudeManifestLink[] | null>(null);
   const [quizGuess, setQuizGuess] = useState<number | null>(null);
   const [quizDisplayHours, setQuizDisplayHours] = useState<number | null>(null);
@@ -299,6 +303,7 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
     setPlatform(next);
     setErrorMsg(null);
     setManifestLinks(null);
+    setPromptCopied(false);
     setLoadingStatus(null);
     if (stats?.isDemo) {
       setStats(getDemoStats(next, lang, stats.year));
@@ -425,6 +430,25 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
     a.href = url;
     a.download = `${stats.platform}-wrapped-${stats.year}-${shareAspect}.png`;
     a.click();
+  };
+
+  const activePrompt = useMemo(() => getSelfRunPrompt(platform, lang), [platform, lang]);
+
+  const handleCopyPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(activePrompt);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = activePrompt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setPromptCopied(true);
+    window.setTimeout(() => setPromptCopied(false), 2200);
   };
 
   const guideSteps =
@@ -788,6 +812,65 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
                 <span>{t.scrollHint}</span>
                 <ArrowDown size={14} />
               </button>
+            </div>
+          </section>
+
+          {/* SELF-RUN PROMPT CARD (No Upload Needed) */}
+          <section className="wrapped-prompt-card" aria-label={t.promptSection.badge}>
+            <div className="wrapped-prompt-header">
+              <div>
+                <div className="wrapped-privacy-pill" style={{ marginBottom: 10 }}>
+                  <Sparkles size={14} />
+                  <span>{t.promptSection.badge}</span>
+                </div>
+                <h2 className="wrapped-guide-title" style={{ marginBottom: 6 }}>
+                  {platform === 'claude' ? t.promptSection.titleClaude : t.promptSection.titleChatGPT}
+                </h2>
+                <p className="wrapped-guide-intro" style={{ margin: 0 }}>
+                  {platform === 'claude' ? t.promptSection.descClaude : t.promptSection.descChatGPT}
+                </p>
+              </div>
+              <span className="wrapped-hero-logo-wrap">
+                <img
+                  src={PLATFORM_LOGOS[platform]}
+                  alt={platform === 'chatgpt' ? 'ChatGPT Logo' : 'Claude Logo'}
+                  className="wrapped-hero-logo"
+                />
+              </span>
+            </div>
+
+            <div className="wrapped-prompt-chips">
+              {(platform === 'claude'
+                ? t.promptSection.chipsClaude
+                : t.promptSection.chipsChatGPT
+              ).map((chip) => (
+                <span key={chip} className="wrapped-prompt-chip">
+                  {chip}
+                </span>
+              ))}
+            </div>
+
+            <div className="wrapped-prompt-actions">
+              <button
+                type="button"
+                className="wrapped-btn-primary"
+                onClick={handleCopyPrompt}
+              >
+                {promptCopied ? <Check size={16} /> : <Copy size={16} />}
+                <span>{promptCopied ? t.promptSection.copiedBtn : t.promptSection.copyBtn}</span>
+              </button>
+
+              <a
+                href={platform === 'claude' ? 'https://claude.ai/new' : 'https://chatgpt.com/'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="wrapped-btn-secondary"
+              >
+                <span>
+                  {platform === 'claude' ? t.promptSection.openClaude : t.promptSection.openChatGPT}
+                </span>
+                <ExternalLink size={14} />
+              </a>
             </div>
           </section>
 

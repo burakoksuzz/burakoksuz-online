@@ -33,6 +33,21 @@ export interface WrappedCopy {
   howToTitle: string;
   howToIntro: string;
   scrollHint: string;
+  promptSection: {
+    badge: string;
+    titleClaude: string;
+    titleChatGPT: string;
+    descClaude: string;
+    descChatGPT: string;
+    chipsClaude: [string, string, string];
+    chipsChatGPT: [string, string, string];
+    copyBtn: string;
+    copiedBtn: string;
+    openClaude: string;
+    openChatGPT: string;
+    expandBtn: string;
+    collapseBtn: string;
+  };
   faqTitle: string;
   faqs: Array<{ q: string; a: string }>;
   stepsChatGPT: [string, string, string];
@@ -264,6 +279,23 @@ export const WRAPPED_I18N: Record<WrappedLang, WrappedCopy> = {
     howToIntro:
       'Verilerini resmi dışa aktarma aracından indirip buraya bırakman yeterli. Tüm hesaplama kendi cihazında yapılır.',
     scrollHint: 'Nasıl yapılır & Sıkça sorulan sorular',
+    promptSection: {
+      badge: 'Dosya Yüklemeden · Tek Tık Prompt',
+      titleClaude: 'İstersen doğrudan Claude içinde oluştur',
+      titleChatGPT: 'İstersen doğrudan ChatGPT içinde oluştur',
+      descClaude:
+        'Hiçbir dosya indirmeden, aşağıdaki promptu kopyalayıp doğrudan Claude’a yapıştır; hafızan ve sohbet geçmişinden senin için PNG indirilebilir bir Artifact kartı üretsin.',
+      descChatGPT:
+        'Hiçbir dosya indirmeden, aşağıdaki promptu kopyalayıp doğrudan ChatGPT’ye yapıştır; hafıza ve sohbet geçmişinden senin için 1080×1920 özet kartını çizsin.',
+      chipsClaude: ['İnteraktif Artifact Kartı', '4 Spotify 2026 Paleti', 'PNG İndirme Butonu'],
+      chipsChatGPT: ['Hafıza & Geçmiş Analizi', '1080×1920 PNG Kart', 'Kişilik & Fişler'],
+      copyBtn: 'Promptu Kopyala',
+      copiedBtn: 'Kopyalandı!',
+      openClaude: 'Claude’da Aç',
+      openChatGPT: 'ChatGPT’de Aç',
+      expandBtn: 'Promptun tamamını gör',
+      collapseBtn: 'Daralt',
+    },
     faqTitle: 'Sıkça Sorulan Sorular',
     faqs: [
       {
@@ -600,6 +632,23 @@ export const WRAPPED_I18N: Record<WrappedLang, WrappedCopy> = {
     howToIntro:
       'Download your official data export and drop it here. All calculations run locally on your own device.',
     scrollHint: 'How it works & FAQ',
+    promptSection: {
+      badge: 'No Upload Needed · 1-Click Prompt',
+      titleClaude: 'Or generate it directly inside Claude',
+      titleChatGPT: 'Or generate it directly inside ChatGPT',
+      descClaude:
+        'Skip exporting files: copy this prompt and paste it straight into Claude to generate an interactive HTML Artifact card with a 1080×1920 PNG download button.',
+      descChatGPT:
+        'Skip exporting files: copy this prompt and paste it straight into ChatGPT to generate your 1080×1920 summary card from Memory and chat history.',
+      chipsClaude: ['Interactive Artifact Card', '4 Spotify 2026 Palettes', 'PNG Download Button'],
+      chipsChatGPT: ['Memory & History Scan', '1080×1920 PNG Card', 'Archetype & Receipts'],
+      copyBtn: 'Copy Prompt',
+      copiedBtn: 'Copied!',
+      openClaude: 'Open Claude',
+      openChatGPT: 'Open ChatGPT',
+      expandBtn: 'Show full prompt',
+      collapseBtn: 'Collapse',
+    },
     faqTitle: 'Frequently Asked Questions',
     faqs: [
       {
