@@ -451,6 +451,26 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
     window.setTimeout(() => setPromptCopied(false), 2200);
   };
 
+  const handleOpenPlatformApp = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const ua = navigator.userAgent || '';
+    const isAndroid = /android/i.test(ua);
+    const isIOS = /iphone|ipad|ipod/i.test(ua);
+    const webUrl = platform === 'claude' ? 'https://claude.ai/new' : 'https://chatgpt.com/';
+
+    if (isAndroid) {
+      e.preventDefault();
+      const pkg = platform === 'claude' ? 'com.anthropic.claude' : 'com.openai.chatgpt';
+      const path = platform === 'claude' ? 'claude.ai/new' : 'chatgpt.com/';
+      const fallback = encodeURIComponent(webUrl);
+      window.location.href = `intent://${path}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${fallback};end`;
+    } else if (isIOS) {
+      // Top-level navigation triggers Apple Universal Links to open the native app if installed,
+      // and opens the web page in Safari seamlessly if not installed.
+      e.preventDefault();
+      window.location.href = webUrl;
+    }
+  };
+
   const guideSteps =
     platform === 'chatgpt'
       ? t.stepsChatGPT
@@ -865,6 +885,7 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="wrapped-btn-secondary"
+                onClick={handleOpenPlatformApp}
               >
                 <span>
                   {platform === 'claude' ? t.promptSection.openClaude : t.promptSection.openChatGPT}
