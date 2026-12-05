@@ -468,10 +468,15 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
     window.setTimeout(() => setPromptCopied(false), 2200);
   };
 
+  const isIOSDevice = useMemo(() => {
+    if (typeof navigator === 'undefined') return false;
+    const ua = navigator.userAgent || '';
+    return /iphone|ipad|ipod/i.test(ua) || (ua.includes('Macintosh') && navigator.maxTouchPoints > 1);
+  }, []);
+
   const handleOpenPlatformApp = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const ua = navigator.userAgent || '';
     const isAndroid = /android/i.test(ua);
-    const isIOS = /iphone|ipad|ipod/i.test(ua);
     const webUrl = platform === 'claude' ? 'https://claude.ai/new' : 'https://chatgpt.com/';
 
     if (isAndroid) {
@@ -480,12 +485,9 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
       const path = platform === 'claude' ? 'claude.ai/new' : 'chatgpt.com/';
       const fallback = encodeURIComponent(webUrl);
       window.location.href = `intent://${path}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${fallback};end`;
-    } else if (isIOS) {
-      // Top-level navigation triggers Apple Universal Links to open the native app if installed,
-      // and opens the web page in Safari seamlessly if not installed.
-      e.preventDefault();
-      window.location.href = webUrl;
     }
+    // On iOS, native same-tab <a> navigation (no target="_blank" and no JS redirect)
+    // reliably triggers Apple Universal Links when the app is installed.
   };
 
   const guideSteps =
@@ -956,8 +958,8 @@ export default function WrappedPage({ onBackHome }: WrappedPageProps) {
 
               <a
                 href={platform === 'claude' ? 'https://claude.ai/new' : 'https://chatgpt.com/'}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={isIOSDevice ? undefined : '_blank'}
+                rel={isIOSDevice ? undefined : 'noopener noreferrer'}
                 className="wrapped-btn-secondary"
                 onClick={handleOpenPlatformApp}
               >
