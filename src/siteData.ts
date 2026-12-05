@@ -40,7 +40,7 @@ export const SITE_PROFILE = {
   bio: 'Yapay zekâ araçları, otomasyonlar ve pratik yazılım deneyleri üzerine kısa videolar üretiyorum. Videolara yorum yapanlar için tüm dosyalar burada.',
   location: 'İzmir, Türkiye',
   availabilityText: 'Yeni videolar yayında',
-  avatar: '/avatar/selam.webp',
+  avatar: '/avatar/profil.webp',
   avatarAlt: 'Burak Öksüz portre avatarı',
   instagramUrl: 'https://www.instagram.com/burakoksuz.tech/',
   tiktokUrl: 'https://www.tiktok.com/@burakoksuz.ai',

@@ -384,6 +384,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
 }
 
@@ -1560,6 +1561,7 @@ button {
   height: 56px;
   border-radius: 14px;
   object-fit: cover;
+  object-position: center top;
   background: var(--cobalt);
   border: 2px solid var(--cobalt);
 }

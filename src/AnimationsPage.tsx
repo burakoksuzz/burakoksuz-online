@@ -102,7 +102,7 @@ export default function AnimationsPage({ onBackHome }: AnimationsPageProps) {
       <section className="ec-hero">
         <div className="ec-hero-head">
           <div className="ec-avatar-row">
-            <img src="/avatar/selam.webp" alt="Burak Öksüz" className="ec-avatar" />
+            <img src="/avatar/profil.webp" alt="Burak Öksüz" className="ec-avatar" />
             <div className="ec-eyebrow-pill">
               <span className="ec-cobalt-dot" />
               <span>50 CLAUDE ANİMASYONU · CANLI GÖSTERİM &amp; PROMPTLAR</span>
