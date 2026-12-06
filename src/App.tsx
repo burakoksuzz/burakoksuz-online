@@ -133,6 +133,12 @@ export default function App() {
   useEffect(() => {
     const onHashChange = () => {
       setResourceId(parseResourceHash());
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtag === 'function') {
+        gtag('config', 'G-Z4C701S0ND', {
+          page_path: window.location.pathname + window.location.hash,
+        });
+      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
