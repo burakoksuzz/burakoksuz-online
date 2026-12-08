@@ -127,7 +127,7 @@ export const DOWNLOADS: DownloadResource[] = [
   },
   {
     id: 'caveman-testi',
-    keyword: 'CAVEMAN',
+    keyword: 'CAVEMAN · #TOKEN',
     title: 'Caveman Testi: Gerçek mi, Abartı mı?',
     category: 'Test',
     format: 'Markdown (.md)',

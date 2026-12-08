@@ -272,6 +272,7 @@ export default function CavemanPage({ onBackHome, onNavigate }: CavemanPageProps
         </button>
         <span>/</span>
         <span className="bento-keyword-pill">#CAVEMAN</span>
+        <span className="bento-keyword-pill">#TOKEN</span>
       </div>
 
       {/* 1. HERO */}
