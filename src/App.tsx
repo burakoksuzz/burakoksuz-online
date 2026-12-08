@@ -20,6 +20,8 @@ import {
 } from 'lucide-react';
 import AnimationsPage from './AnimationsPage';
 import CavemanPage from './CavemanPage';
+import OpenReplyFlowPage from './OpenReplyFlowPage';
+import OpenReplyPage from './OpenReplyPage';
 import TokenDirectivesPage from './TokenDirectivesPage';
 import TokenPage from './TokenPage';
 import WrappedPage from './wrapped/WrappedPage';
@@ -77,6 +79,12 @@ function parseResourceHash(): string | null {
   const hash = window.location.hash;
   if (hash === '#/wrapped' || hash === '#/kaynak/ai-wrapped') {
     return 'ai-wrapped';
+  }
+  if (hash === '#/openreply' || hash === '#/kurulum') {
+    return 'openreply';
+  }
+  if (hash === '#/openreply-akis') {
+    return 'openreply-akis';
   }
   if (hash.startsWith('#/kaynak/')) {
     return decodeURIComponent(hash.slice('#/kaynak/'.length));
@@ -281,7 +289,11 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === '50-claude-animasyonu' ? (
+      {resourceId === 'openreply' ? (
+        <OpenReplyPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
+      ) : resourceId === 'openreply-akis' ? (
+        <OpenReplyFlowPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
+      ) : resourceId === '50-claude-animasyonu' ? (
         <AnimationsPage onBackHome={() => navigateHome()} />
       ) : resourceId === 'caveman-testi' ? (
         <CavemanPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />

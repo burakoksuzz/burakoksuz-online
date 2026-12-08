@@ -90,6 +90,30 @@ export const VIDEOS: VideoItem[] = [
 
 export const DOWNLOADS: DownloadResource[] = [
   {
+    id: 'openreply',
+    keyword: 'KURULUM',
+    title: 'OpenReply Doküman Portalı ($0 Instagram DM Otomasyonu)',
+    category: 'Rehber',
+    format: 'Portal · ZIP · MD · PDF',
+    size: '215 KB',
+    desc: 'ManyChat’e açık kaynak alternatif OpenReply için $0 bulut mimarisi, 12 gerçek hata çözümü, AI Skill paketi ve kurulum rehberi.',
+    fileUrl: '/downloads/openreply-rehberi.md',
+    fileName: 'openreply-rehberi.md',
+    cover: '/kapaklar/yapay-zeka-rolleri.jpg',
+  },
+  {
+    id: 'openreply-akis',
+    keyword: 'KURULUM · AKIŞ',
+    title: 'OpenReply Animasyonlu İnteraktif Akış Şeması',
+    category: 'Rehber',
+    format: 'İnteraktif Akış Şeması',
+    size: 'Canlı',
+    desc: 'Instagram yorumundan Meta Webhook, Vercel, Redis, Oracle 7/24 Worker ve Follow Gate döngüsüne canlı simülasyonlu mimari şema.',
+    fileUrl: '/downloads/openreply/openreply-kurulum-akisi.pdf',
+    fileName: 'openreply-kurulum-akisi.pdf',
+    cover: '/kapaklar/yapay-zeka-rolleri.jpg',
+  },
+  {
     id: '50-claude-animasyonu',
     keyword: 'HARAKET · #ANIMASYON',
     title: '50 Claude Animasyonu Promptları',
