@@ -60,6 +60,20 @@ export const ABOUT_INFO = {
 
 export const VIDEOS: VideoItem[] = [
   {
+    id: 'fast',
+    code: 'FAST',
+    title: "Windows'ta AI ajanlarını hızlandırma: fastsh",
+    platform: 'Instagram & TikTok',
+    category: 'Rehber · Açık Kaynak',
+    duration: '01:08',
+    desc: "Windows'ta Claude Code, Antigravity, Codex CLI ve Cursor komutlarını 248x'e kadar hızlandıran açık kaynak Rust MCP aracı. Yorumlara FAST yazanlar için tüm kurulum rehberi ve gerçek test sonuçları burada.",
+    cover: '/kapaklar/fast.jpg',
+    videoUrl: '/video/fast.mp4',
+    socialUrl: 'https://www.instagram.com/burakoksuz.tech/',
+    downloadId: 'fast',
+    featured: true,
+  },
+  {
     id: '50-claude-animasyonu',
     code: 'HARAKET · #ANIMASYON',
     title: '50 Claude animasyonu',
@@ -89,6 +103,18 @@ export const VIDEOS: VideoItem[] = [
 ];
 
 export const DOWNLOADS: DownloadResource[] = [
+  {
+    id: 'fast',
+    keyword: 'FAST',
+    title: "Windows'ta AI Ajanlarını Hızlandırma: fastsh",
+    category: 'Rehber',
+    format: 'Rehber · Markdown · Video',
+    size: '13,5 KB',
+    desc: "Windows'ta Claude Code, Antigravity, Codex CLI ve Cursor komutlarını hızlandıran açık kaynak Rust MCP aracı. 3 tur gerçek test verileri ve adım adım kurulum rehberi.",
+    fileUrl: '/downloads/fastsh-kurulum-rehberi.md',
+    fileName: 'fastsh-kurulum-rehberi.md',
+    cover: '/kapaklar/fast.jpg',
+  },
   {
     id: 'openreply',
     keyword: 'KURULUM',

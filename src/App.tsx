@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import AnimationsPage from './AnimationsPage';
 import CavemanPage from './CavemanPage';
+import FastPage from './FastPage';
 import OpenReplyFlowPage from './OpenReplyFlowPage';
 import OpenReplyPage from './OpenReplyPage';
 import TokenDirectivesPage from './TokenDirectivesPage';
@@ -77,6 +78,9 @@ function formatTime(totalSeconds: number) {
 
 function parseResourceHash(): string | null {
   const hash = window.location.hash;
+  if (hash === '#/fast' || hash === '#/FAST') {
+    return 'fast';
+  }
   if (hash === '#/wrapped' || hash === '#/kaynak/ai-wrapped') {
     return 'ai-wrapped';
   }
@@ -289,7 +293,9 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'openreply' ? (
+      {resourceId === 'fast' ? (
+        <FastPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
+      ) : resourceId === 'openreply' ? (
         <OpenReplyPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
       ) : resourceId === 'openreply-akis' ? (
         <OpenReplyFlowPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
