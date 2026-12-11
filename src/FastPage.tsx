@@ -57,6 +57,7 @@ function CodeBlock({
 
 export default function FastPage({ onBackHome, onNavigate }: FastPageProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [benchTab, setBenchTab] = useState<'local' | 'agents'>('local');
 
   const handleCopy = async (id: string, text: string) => {
     let ok = false;
@@ -182,159 +183,312 @@ export default function FastPage({ onBackHome, onNavigate }: FastPageProps) {
       <section className="fast-kpi-grid" aria-label="Öne çıkan hız sonuçları">
         <article className="bento-card fast-kpi-card fast-kpi-card--cobalt">
           <span className="fast-kpi-label">Paralel Hız (15 Komut)</span>
-          <span className="fast-kpi-val fast-kpi-val--cobalt">248,4x</span>
-          <span className="fast-kpi-sub">2.966,44 ms → 11,94 ms (%99,6 azalma)</span>
+          <span className="fast-kpi-val fast-kpi-val--cobalt">248×</span>
+          <span className="fast-kpi-sub">3,0 sn yerine 0,01 sn</span>
         </article>
         <article className="bento-card fast-kpi-card">
           <span className="fast-kpi-label">Basit Komut (10× echo)</span>
-          <span className="fast-kpi-val">404,7x</span>
-          <span className="fast-kpi-sub">203,6 ms/komut → 0,50 ms/komut</span>
+          <span className="fast-kpi-val">405×</span>
+          <span className="fast-kpi-sub">2,0 sn yerine 5 ms</span>
         </article>
         <article className="bento-card fast-kpi-card">
-          <span className="fast-kpi-label">Pipe Kilidi Kesimi</span>
-          <span className="fast-kpi-val fast-kpi-val--green">%97,6</span>
-          <span className="fast-kpi-sub">4,23 sn kilit → 0,10 sn kesim</span>
+          <span className="fast-kpi-label">Kilit Kesme Süresi</span>
+          <span className="fast-kpi-val fast-kpi-val--green">0,1 sn</span>
+          <span className="fast-kpi-sub">4,2 sn pipe kilidini beklemeden</span>
         </article>
         <article className="bento-card fast-kpi-card">
           <span className="fast-kpi-label">Yerleşik Komut</span>
           <span className="fast-kpi-val">59</span>
-          <span className="fast-kpi-sub">Zero-spawn + 64 MB canlı RAM önbelleği</span>
+          <span className="fast-kpi-sub">Yeni PowerShell açmadan çalışır</span>
         </article>
       </section>
 
-      {/* SECTION 1: BENCHMARKS */}
+      {/* SECTION 1: VISUAL BENCHMARKS */}
       <section className="bento-card fast-section">
         <div className="fast-section-head">
           <div>
             <span className="bento-section-eyebrow">1 · GERÇEK ÖLÇÜMLER</span>
-            <h2>Kendi Windows makinemizdeki 3 tur medyan sonuçları</h2>
+            <h2>Ne kadar hızlanıyor?</h2>
           </div>
-          <span className="bento-keyword-pill">Windows 10 (10.0.19045) · v1.4.3</span>
+
+          <div className="fast-bench-tabs" role="tablist" aria-label="Test görünümü">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={benchTab === 'local'}
+              className={`fast-bench-tab ${benchTab === 'local' ? 'is-active' : ''}`}
+              onClick={() => setBenchTab('local')}
+            >
+              Kendi Windows Testimiz
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={benchTab === 'agents'}
+              className={`fast-bench-tab ${benchTab === 'agents' ? 'is-active' : ''}`}
+              onClick={() => setBenchTab('agents')}
+            >
+              Ajanlarda Toplam Süre
+            </button>
+          </div>
         </div>
 
         <p className="fast-section-desc">
-          Rakamlar simülasyon değil. <code className="fast-inline-code">fastsh v1.4.3</code> (
-          <code className="fast-inline-code">fastsh-windows-x86_64.exe</code>) sürümünü kendi Windows 10 bilgisayarımızda
-          izole bir klasöre indirip <code className="fast-inline-code">SHA256SUMS.txt</code> ile doğrulayarak, arka
-          plan uygulamaları kapalıyken 3 ayrı turda ölçtük ve medyanını aldık.
+          {benchTab === 'local'
+            ? 'Kendi Windows 10 bilgisayarımızda fastsh v1.4.3 ile 3 ayrı turda ölçüp medyanını aldığımız gerçek süre farkları (kısa çubuk = daha hızlı).'
+            : 'Aynı 22 adımlık görevde (repo taraması, 60 bin satır log ve doküman çekimi) geliştiricinin Windows 11 uçtan uca ajan testi.'}
         </p>
 
-        <div className="fast-table-wrap">
-          <table className="fast-table">
-            <thead>
-              <tr>
-                <th>Test Senaryosu</th>
-                <th>Standart PowerShell 5.1</th>
-                <th>fastsh MCP (Sıralı)</th>
-                <th>fastsh MCP (Paralel)</th>
-                <th>Fark</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <strong>15 gerçek ajan komutu</strong>
-                  <small>ls, cat, head, wc, grep, find, pwd, echo</small>
-                </td>
-                <td>2.966,44 ms (~3,0 sn)</td>
-                <td>41,28 ms</td>
-                <td>11,94 ms</td>
-                <td>
-                  Sıralıda <span className="fast-gain">71,9x</span> (%98,6)
-                  <br />
-                  Paralelde <span className="fast-gain">248,4x</span> (%99,6)
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>10× basit echo komutu</strong>
-                </td>
-                <td>2.035,82 ms (203,6 ms/komut)</td>
-                <td>5,03 ms (0,50 ms/komut)</td>
-                <td>—</td>
-                <td>
-                  <span className="fast-gain">404,7x</span> (%99,75)
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>4 sn arka plan pipe kilidi</strong>
-                  <small>stdout tutan Python çocuk süreci</small>
-                </td>
-                <td>4.229,82 ms (~4,23 sn kilit)</td>
-                <td>100,32 ms (~0,10 sn kesim)</td>
-                <td>—</td>
-                <td>
-                  <span className="fast-gain">%97,63</span> azalma
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        {benchTab === 'local' ? (
+          <div className="fast-visual-grid">
+            <article className="fast-bar-card">
+              <div className="fast-bar-card-top">
+                <div>
+                  <h3 className="fast-bar-card-title">15 Gerçek Ajan Komutu</h3>
+                  <span className="fast-bar-card-sub">ls, cat, grep, find, head, wc</span>
+                </div>
+                <span className="fast-speed-pill">248× hızlı</span>
+              </div>
 
-        <h3 className="fast-subheading">Geliştiricinin Windows 11 uçtan uca ajan testi (22 kontrol)</h3>
-        <div className="fast-table-wrap">
-          <table className="fast-table">
-            <thead>
-              <tr>
-                <th>Ajan</th>
-                <th>Toplam Süre</th>
-                <th>Araç Süresi</th>
-                <th>Çağrı / Tur</th>
-                <th>Ek Kazanım</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <strong>Antigravity IDE</strong>
-                </td>
-                <td>
-                  61,5 sn → <strong>20,9 sn</strong> (2,9x)
-                </td>
-                <td>
-                  38,0 sn → <strong>1,0 sn</strong> (38x)
-                </td>
-                <td>
-                  12 çağrı → <strong>1 paket</strong>
-                </td>
-                <td>4,1 KB satır içi çıktı</td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Claude Code CLI</strong>
-                </td>
-                <td>
-                  39,1 sn → <strong>21,3 sn</strong> (1,8x)
-                </td>
-                <td>
-                  25,2 sn → <strong>0,75 sn</strong> (34x)
-                </td>
-                <td>
-                  11 çağrı → <strong>2 çağrı</strong>
-                </td>
-                <td>
-                  API maliyeti $0,43 → <strong>$0,22</strong> (-%48)
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Claude Desktop</strong>
-                </td>
-                <td>
-                  31,6 sn → <strong>18,9 sn</strong> (1,7x)
-                </td>
-                <td>
-                  12,6 sn → <strong>0,72 sn</strong> (18x)
-                </td>
-                <td>
-                  5 tur → <strong>3 tur</strong>
-                </td>
-                <td>-%40 toplam süre</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+              <div className="fast-bars">
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">PowerShell 5.1</span>
+                    <span className="fast-bar-val">3,0 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--slow" style={{ width: '100%' }} />
+                  </div>
+                </div>
+
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">fastsh (Sıralı)</span>
+                    <span className="fast-bar-val fast-bar-val--fast">0,04 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--mid" style={{ width: '4%' }} />
+                  </div>
+                </div>
+
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">fastsh (Paralel paket)</span>
+                    <span className="fast-bar-val fast-bar-val--fast">0,01 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--fast" style={{ width: '2%' }} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="fast-bar-foot">
+                <span>Sıralı: 72× · Paralel: 248×</span>
+                <strong>-%99,6</strong>
+              </div>
+            </article>
+
+            <article className="fast-bar-card">
+              <div className="fast-bar-card-top">
+                <div>
+                  <h3 className="fast-bar-card-title">10× Basit Komut</h3>
+                  <span className="fast-bar-card-sub">Sadece süreç açma yükü (echo)</span>
+                </div>
+                <span className="fast-speed-pill">405× hızlı</span>
+              </div>
+
+              <div className="fast-bars">
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">PowerShell 5.1</span>
+                    <span className="fast-bar-val">2,04 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--slow" style={{ width: '100%' }} />
+                  </div>
+                </div>
+
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">fastsh MCP</span>
+                    <span className="fast-bar-val fast-bar-val--fast">0,005 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--fast" style={{ width: '2%' }} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="fast-bar-foot">
+                <span>Komut başı 204 ms → 0,5 ms</span>
+                <strong>-%99,7</strong>
+              </div>
+            </article>
+
+            <article className="fast-bar-card">
+              <div className="fast-bar-card-top">
+                <div>
+                  <h3 className="fast-bar-card-title">Arka Plan Pipe Kilidi</h3>
+                  <span className="fast-bar-card-sub">4 sn stdout tutan çocuk süreç</span>
+                </div>
+                <span className="fast-speed-pill fast-speed-pill--green">-%98 süre</span>
+              </div>
+
+              <div className="fast-bars">
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">PowerShell 5.1 (kilitli)</span>
+                    <span className="fast-bar-val">4,23 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--slow" style={{ width: '100%' }} />
+                  </div>
+                </div>
+
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">fastsh (dead-pipe kesim)</span>
+                    <span className="fast-bar-val fast-bar-val--fast">0,10 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--fast" style={{ width: '3%' }} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="fast-bar-foot">
+                <span>Süreci beklemeden çıktıyı döner</span>
+                <strong>100 ms</strong>
+              </div>
+            </article>
+          </div>
+        ) : (
+          <div className="fast-visual-grid">
+            <article className="fast-bar-card">
+              <div className="fast-bar-card-top">
+                <div>
+                  <h3 className="fast-bar-card-title">Antigravity IDE</h3>
+                  <span className="fast-bar-card-sub">Araç süresi: 38 sn → 1,0 sn (38×)</span>
+                </div>
+                <span className="fast-speed-pill">2,9× hızlı</span>
+              </div>
+
+              <div className="fast-bars">
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">Önce (PowerShell)</span>
+                    <span className="fast-bar-val">61,5 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--slow" style={{ width: '100%' }} />
+                  </div>
+                </div>
+
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">Sonra (fastsh)</span>
+                    <span className="fast-bar-val fast-bar-val--fast">20,9 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--fast" style={{ width: '34%' }} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="fast-bar-foot">
+                <span>12 çağrı → 1 paket</span>
+                <strong>4,1 KB çıktı</strong>
+              </div>
+            </article>
+
+            <article className="fast-bar-card">
+              <div className="fast-bar-card-top">
+                <div>
+                  <h3 className="fast-bar-card-title">Claude Code CLI</h3>
+                  <span className="fast-bar-card-sub">Araç süresi: 25,2 sn → 0,75 sn (34×)</span>
+                </div>
+                <span className="fast-speed-pill fast-speed-pill--green">-%48 maliyet</span>
+              </div>
+
+              <div className="fast-bars">
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">Önce (PowerShell)</span>
+                    <span className="fast-bar-val">39,1 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--slow" style={{ width: '100%' }} />
+                  </div>
+                </div>
+
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">Sonra (fastsh)</span>
+                    <span className="fast-bar-val fast-bar-val--fast">21,3 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--fast" style={{ width: '54%' }} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="fast-bar-foot">
+                <span>11 çağrı → 2 çağrı</span>
+                <strong>$0,43 → $0,22</strong>
+              </div>
+            </article>
+
+            <article className="fast-bar-card">
+              <div className="fast-bar-card-top">
+                <div>
+                  <h3 className="fast-bar-card-title">Claude Desktop</h3>
+                  <span className="fast-bar-card-sub">Araç süresi: 12,6 sn → 0,72 sn (18×)</span>
+                </div>
+                <span className="fast-speed-pill">-%40 süre</span>
+              </div>
+
+              <div className="fast-bars">
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">Önce (PowerShell)</span>
+                    <span className="fast-bar-val">31,6 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--slow" style={{ width: '100%' }} />
+                  </div>
+                </div>
+
+                <div className="fast-bar-row">
+                  <div className="fast-bar-meta">
+                    <span className="fast-bar-label">Sonra (fastsh)</span>
+                    <span className="fast-bar-val fast-bar-val--fast">18,9 sn</span>
+                  </div>
+                  <div className="fast-bar-track">
+                    <div className="fast-bar-fill fast-bar-fill--fast" style={{ width: '60%' }} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="fast-bar-foot">
+                <span>5 tur → 3 tur</span>
+                <strong>1,7× hızlı</strong>
+              </div>
+            </article>
+          </div>
+        )}
+
+        <details className="fast-raw-details">
+          <summary>
+            <span>Ölçüm ortamı ve milisaniye detayları (3 tur medyan)</span>
+            <span style={{ fontSize: 12, color: 'var(--cobalt-dark)' }}>Aç / Kapat</span>
+          </summary>
+          <p>
+            Windows 10 (10.0.19045), <code className="fast-inline-code">fastsh v1.4.3</code> (
+            <code className="fast-inline-code">SHA256SUMS.txt</code> doğrulamalı), arka plan uygulamaları kapalıyken 3
+            tur medyan: 15 komut <strong>2.966,44 ms → 41,28 ms (sıralı) / 11,94 ms (paralel)</strong> · 10× echo{' '}
+            <strong>2.035,82 ms → 5,03 ms</strong> · 4 sn pipe kilidi <strong>4.229,82 ms → 100,32 ms</strong>.
+          </p>
+        </details>
       </section>
 
       {/* SECTION 2: STEP-BY-STEP INSTALL */}
