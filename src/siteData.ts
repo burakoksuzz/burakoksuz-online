@@ -60,6 +60,20 @@ export const ABOUT_INFO = {
 
 export const VIDEOS: VideoItem[] = [
   {
+    id: 'bilge',
+    code: 'BİLGE',
+    title: "TÜBİTAK BİLGE: Türkiye'nin yerli ChatGPT'si mi?",
+    platform: 'Instagram & TikTok',
+    category: 'Haber · Açık Model',
+    duration: '01:03',
+    desc: "TÜBİTAK BİLGEM'in 1 trilyon kelimelik Türkçe veriyle geliştirdiği 5 açık ağırlıklı BİLGE modeli, kıyaslama sonuçları ve gerçekçi değerlendirme. Yorumlara BİLGE yazanlar için tüm teknik özet ve kaynakça burada.",
+    cover: '/kapaklar/bilge.jpg',
+    videoUrl: '/video/bilge.mp4',
+    socialUrl: 'https://www.instagram.com/burakoksuz.tech/',
+    downloadId: 'bilge',
+    featured: true,
+  },
+  {
     id: 'fast',
     code: 'FAST',
     title: "Windows'ta AI ajanlarını hızlandırma: fastsh",
@@ -103,6 +117,18 @@ export const VIDEOS: VideoItem[] = [
 ];
 
 export const DOWNLOADS: DownloadResource[] = [
+  {
+    id: 'bilge',
+    keyword: 'BİLGE',
+    title: "TÜBİTAK BİLGE: 5 Açık Türkçe Dil Modeli & Kıyaslamalar",
+    category: 'Rehber',
+    format: 'İnceleme · Markdown · Video',
+    size: '7,2 KB',
+    desc: "TÜBİTAK BİLGEM'in yayınladığı 5 BİLGE modeli (1B, 9B, 27B ve Embedding), VRAM gereksinimleri, kıyaslama tabloları, lisans kuralları ve resmî kaynakça.",
+    fileUrl: '/downloads/tubitak-bilge-rehberi.md',
+    fileName: 'tubitak-bilge-rehberi.md',
+    cover: '/kapaklar/bilge.jpg',
+  },
   {
     id: 'fast',
     keyword: 'FAST',

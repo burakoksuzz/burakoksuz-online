@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import AnimationsPage from './AnimationsPage';
+import BilgePage from './BilgePage';
 import CavemanPage from './CavemanPage';
 import FastPage from './FastPage';
 import OpenReplyFlowPage from './OpenReplyFlowPage';
@@ -78,6 +79,9 @@ function formatTime(totalSeconds: number) {
 
 function parseResourceHash(): string | null {
   const hash = window.location.hash;
+  if (hash === '#/bilge' || hash === '#/BILGE') {
+    return 'bilge';
+  }
   if (hash === '#/fast' || hash === '#/FAST') {
     return 'fast';
   }
@@ -293,7 +297,9 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'fast' ? (
+      {resourceId === 'bilge' ? (
+        <BilgePage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
+      ) : resourceId === 'fast' ? (
         <FastPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
       ) : resourceId === 'openreply' ? (
         <OpenReplyPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
