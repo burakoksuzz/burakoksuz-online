@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Film,
   Maximize2,
+  Play,
   SlidersHorizontal,
   Terminal,
   X,
@@ -373,36 +374,42 @@ export default function ColibriPage({ onBackHome, initialView = 'overview' }: Co
               </div>
             </section>
 
-            <aside className="bento-card colibri-video-card" aria-label="Colibri Reels paylaşım videosu">
-              <div className="colibri-video-wrap">
+            <aside className="bento-card colibri-video-card" aria-label="Colibri video önizlemesi">
+              <a
+                href={COLIBRI_LINKS.instagramPost}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="colibri-video-wrap colibri-video-link"
+                aria-label="Videonun tamamını Instagram'da izle"
+              >
                 <video
                   className="colibri-video-player"
-                  controls
-                  controlsList="nodownload"
+                  autoPlay
+                  muted
                   playsInline
                   preload="metadata"
                   poster="/kapaklar/colibri.jpg"
                   src="/video/colibri.mp4"
+                  onTimeUpdate={(e) => {
+                    if (e.currentTarget.currentTime >= 5) {
+                      e.currentTarget.currentTime = 0;
+                    }
+                  }}
                 />
-              </div>
+                <span className="colibri-video-overlay">
+                  <span className="colibri-play-circle">
+                    <Play size={20} fill="currentColor" />
+                  </span>
+                  <span className="colibri-play-pill">
+                    Instagram&apos;da İzle <ExternalLink size={12} />
+                  </span>
+                </span>
+              </a>
               <div className="colibri-video-caption">
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600 }}>
-                  <Film size={13} /> Paylaşım Videosu · #MODEL
+                  <Film size={13} /> 5 sn Önizleme
                 </span>
-                <a
-                  href={COLIBRI_LINKS.instagramPost}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 4,
-                    color: 'var(--cobalt-dark)',
-                    fontWeight: 600,
-                  }}
-                >
-                  Instagram <ExternalLink size={12} />
-                </a>
+                <span style={{ fontWeight: 700, color: 'var(--cobalt-dark)' }}>#MODEL</span>
               </div>
             </aside>
           </div>
