@@ -100,15 +100,35 @@ button {
 }
 
 .bento-nav {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 24px;
-  font-size: 14px;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 2px 10px rgba(11, 11, 12, 0.035);
+  font-size: 13.5px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
   color: var(--secondary);
 }
 
-.bento-nav a:hover {
-  color: var(--cobalt);
+.bento-nav a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease-out);
+}
+
+.bento-nav a:hover,
+.bento-nav a:focus-visible {
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.1);
+}
+
+.bento-nav a:active {
+  transform: scale(0.97);
 }
 
 .bento-topbar-actions {
@@ -447,6 +467,15 @@ button {
 
 .bento-voice-btn:hover {
   transform: scale(1.06);
+}
+
+.bento-voice-btn--static {
+  cursor: default;
+  pointer-events: none;
+}
+
+.bento-voice-btn--static:hover {
+  transform: none;
 }
 
 .bento-waveform {

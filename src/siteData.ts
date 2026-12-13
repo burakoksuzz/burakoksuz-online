@@ -60,6 +60,20 @@ export const ABOUT_INFO = {
 
 export const VIDEOS: VideoItem[] = [
   {
+    id: 'colibri',
+    code: 'MODEL',
+    title: "8 GB RAM'le Yerel Yapay Zeka: Colibri",
+    platform: 'Instagram & TikTok',
+    category: 'Rehber · Açık Kaynak',
+    duration: '01:00',
+    desc: "Pahalı ekran kartı olmadan kendi bilgisayarındaki RAM ve NVMe SSD ile açık kaynak MoE yapay zeka modellerini çalıştıran Colibri motoru. Yorumlara MODEL yazanlar için tüm RAM/SSD tablosu ve kurulum rehberi burada.",
+    cover: '/kapaklar/colibri.jpg',
+    videoUrl: '/video/colibri.mp4',
+    socialUrl: 'https://www.instagram.com/p/Dg5TSAPKS0S/',
+    downloadId: 'colibri',
+    featured: true,
+  },
+  {
     id: 'bilge',
     code: 'BİLGE',
     title: "TÜBİTAK BİLGE: Türkiye'nin yerli ChatGPT'si mi?",
@@ -117,6 +131,18 @@ export const VIDEOS: VideoItem[] = [
 ];
 
 export const DOWNLOADS: DownloadResource[] = [
+  {
+    id: 'colibri',
+    keyword: 'MODEL',
+    title: "8 GB RAM'le Yerel Yapay Zeka: Colibri Rehberi",
+    category: 'Rehber',
+    format: 'İnteraktif Rehber · Tablo · Kurulum',
+    size: '29 Model',
+    desc: "Pahalı sunucu ekran kartı olmadan kendi bilgisayarındaki RAM ve NVMe SSD ile büyük açık kaynak MoE yapay zeka modellerini çalıştıran Colibri motoru, interaktif RAM/SSD uyum tablosu ve Windows/macOS/Linux kurulum rehberi.",
+    fileUrl: '/downloads/colibri-kurulum-rehberi.md',
+    fileName: 'colibri-kurulum-rehberi.md',
+    cover: '/kapaklar/colibri.jpg',
+  },
   {
     id: 'bilge',
     keyword: 'BİLGE',

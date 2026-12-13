@@ -21,6 +21,7 @@ import {
 import AnimationsPage from './AnimationsPage';
 import BilgePage from './BilgePage';
 import CavemanPage from './CavemanPage';
+import ColibriPage from './ColibriPage';
 import FastPage from './FastPage';
 import OpenReplyFlowPage from './OpenReplyFlowPage';
 import OpenReplyPage from './OpenReplyPage';
@@ -79,6 +80,15 @@ function formatTime(totalSeconds: number) {
 
 function parseResourceHash(): string | null {
   const hash = window.location.hash;
+  if (hash === '#/colibri' || hash === '#/COLIBRI' || hash === '#/model' || hash === '#/MODEL') {
+    return 'colibri';
+  }
+  if (hash === '#/colibri/tablo' || hash === '#/model/tablo') {
+    return 'colibri-tablo';
+  }
+  if (hash === '#/colibri/kurulum' || hash === '#/model/kurulum') {
+    return 'colibri-kurulum';
+  }
   if (hash === '#/bilge' || hash === '#/BILGE') {
     return 'bilge';
   }
@@ -103,8 +113,7 @@ function parseResourceHash(): string | null {
 export default function App() {
   const [resourceId, setResourceId] = useState<string | null>(() => parseResourceHash());
 
-  // Voice note pill state
-  const [voicePlaying, setVoicePlaying] = useState(true);
+  // Voice note pill state (always playing ambient visual, silent, non-clickable)
   const [voiceTime, setVoiceTime] = useState(0);
   const voiceDuration = 28;
 
@@ -174,12 +183,11 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (!voicePlaying) return;
     const id = window.setInterval(() => {
       setVoiceTime((prev) => (prev >= voiceDuration ? 0 : prev + 0.2));
     }, 200);
     return () => window.clearInterval(id);
-  }, [voicePlaying]);
+  }, []);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -259,7 +267,12 @@ export default function App() {
           <span>{SITE_PROFILE.name}</span>
         </a>
 
-        {activeResource || resourceId === 'token' || resourceId === 'ai-wrapped' ? (
+        {activeResource ||
+        resourceId === 'token' ||
+        resourceId === 'ai-wrapped' ||
+        resourceId === 'colibri' ||
+        resourceId === 'colibri-tablo' ||
+        resourceId === 'colibri-kurulum' ? (
           <button
             type="button"
             className="bento-back-btn"
@@ -297,7 +310,13 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'bilge' ? (
+      {resourceId === 'colibri' ? (
+        <ColibriPage onBackHome={() => navigateHome()} initialView="overview" />
+      ) : resourceId === 'colibri-tablo' ? (
+        <ColibriPage onBackHome={() => navigateHome()} initialView="table" />
+      ) : resourceId === 'colibri-kurulum' ? (
+        <ColibriPage onBackHome={() => navigateHome()} initialView="setup" />
+      ) : resourceId === 'bilge' ? (
         <BilgePage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
       ) : resourceId === 'fast' ? (
         <FastPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
@@ -476,21 +495,16 @@ export default function App() {
               <p className="bento-bio">{SITE_PROFILE.bio}</p>
 
               <div className="bento-pills-row">
-                <div className="bento-voice-pill" role="region" aria-label="Kısa sesli özet">
-                  <button
-                    type="button"
-                    className="bento-voice-btn"
-                    onClick={() => setVoicePlaying((p) => !p)}
-                    aria-label={voicePlaying ? 'Duraklat' : 'Oynat'}
-                  >
-                    {voicePlaying ? <Pause size={13} fill="currentColor" /> : <Play size={13} fill="currentColor" />}
-                  </button>
+                <div className="bento-voice-pill" aria-hidden="true">
+                  <span className="bento-voice-btn bento-voice-btn--static">
+                    <Volume2 size={14} />
+                  </span>
 
-                  <div className="bento-waveform" aria-hidden="true">
+                  <div className="bento-waveform">
                     {WAVEFORM_BARS.map((height, idx) => {
                       const barRatio = idx / WAVEFORM_BARS.length;
                       const passed = barRatio <= voiceProgress;
-                      const nearHead = voicePlaying && Math.abs(barRatio - voiceProgress) < 0.06;
+                      const nearHead = Math.abs(barRatio - voiceProgress) < 0.06;
                       return (
                         <span
                           key={idx}
