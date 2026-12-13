@@ -7,7 +7,6 @@ import {
   Copy,
   Download,
   ExternalLink,
-  Film,
   Maximize2,
   Play,
   SlidersHorizontal,
@@ -405,12 +404,6 @@ export default function ColibriPage({ onBackHome, initialView = 'overview' }: Co
                   </span>
                 </span>
               </a>
-              <div className="colibri-video-caption">
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600 }}>
-                  <Film size={13} /> 5 sn Önizleme
-                </span>
-                <span style={{ fontWeight: 700, color: 'var(--cobalt-dark)' }}>#MODEL</span>
-              </div>
             </aside>
           </div>
 
