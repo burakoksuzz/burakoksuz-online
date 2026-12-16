@@ -60,6 +60,20 @@ export const ABOUT_INFO = {
 
 export const VIDEOS: VideoItem[] = [
   {
+    id: 'sinema',
+    code: 'SİNEMA',
+    title: 'Video Kredisi Yakmadan Kodla Sinematik Video (8 Repo)',
+    platform: 'Instagram & TikTok',
+    category: 'Rehber · Açık Kaynak',
+    duration: '00:48',
+    desc: 'Runway, Kling veya Veo kredisi yakmadan HTML5 Canvas, Three.js, Remotion ve headless Blender koduyla ürün reklamı ve 3D animasyon üretmenin 3 katmanlı açık kaynak haritası. Yorumlara SİNEMA yazanlar için tüm repolar, testler ve Evrensel AI rehberi burada.',
+    cover: '/kapaklar/sinema.jpg',
+    videoUrl: '/video/sinema.mp4',
+    socialUrl: 'https://www.instagram.com/burakoksuz.tech/',
+    downloadId: 'sinema',
+    featured: true,
+  },
+  {
     id: 'colibri',
     code: 'MODEL',
     title: "8 GB RAM'le Yerel Yapay Zeka: Colibri",
@@ -131,6 +145,18 @@ export const VIDEOS: VideoItem[] = [
 ];
 
 export const DOWNLOADS: DownloadResource[] = [
+  {
+    id: 'sinema',
+    keyword: 'SİNEMA',
+    title: 'Video Kredisi Yakmadan Kodla Sinematik Video (3 Katman · 8 Repo)',
+    category: 'Rehber',
+    format: 'İnteraktif Rehber · 8 Repo · .md',
+    size: '8,7 KB',
+    desc: 'Runway, Kling veya Veo kredisi harcamadan kodla ürün reklamı, 3D animasyon ve motion grafik üretmenin 3 katmanlı açık kaynak haritası, Windows test sonuçları, kurulum komutları ve Evrensel AI (.md) rehberi.',
+    fileUrl: '/downloads/kodla-sinematik-video-kurulum-rehberi.md',
+    fileName: 'kodla-sinematik-video-kurulum-rehberi.md',
+    cover: '/kapaklar/sinema.jpg',
+  },
   {
     id: 'colibri',
     keyword: 'MODEL',

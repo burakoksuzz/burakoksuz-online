@@ -25,6 +25,7 @@ import ColibriPage from './ColibriPage';
 import FastPage from './FastPage';
 import OpenReplyFlowPage from './OpenReplyFlowPage';
 import OpenReplyPage from './OpenReplyPage';
+import SinemaPage from './SinemaPage';
 import TokenDirectivesPage from './TokenDirectivesPage';
 import TokenPage from './TokenPage';
 import WrappedPage from './wrapped/WrappedPage';
@@ -80,6 +81,21 @@ function formatTime(totalSeconds: number) {
 
 function parseResourceHash(): string | null {
   const hash = window.location.hash;
+  let decodedHash = hash;
+  try {
+    decodedHash = decodeURIComponent(hash);
+  } catch {
+    decodedHash = hash;
+  }
+  const normalizedHash = decodedHash.replace(/\/+$/, '');
+  if (
+    normalizedHash === '#/sinema' ||
+    normalizedHash === '#/SINEMA' ||
+    normalizedHash === '#/SİNEMA' ||
+    normalizedHash === '#/sİnema'
+  ) {
+    return 'sinema';
+  }
   if (hash === '#/colibri' || hash === '#/COLIBRI' || hash === '#/model' || hash === '#/MODEL') {
     return 'colibri';
   }
@@ -310,7 +326,9 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'colibri' ? (
+      {resourceId === 'sinema' ? (
+        <SinemaPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
+      ) : resourceId === 'colibri' ? (
         <ColibriPage onBackHome={() => navigateHome()} initialView="overview" />
       ) : resourceId === 'colibri-tablo' ? (
         <ColibriPage onBackHome={() => navigateHome()} initialView="table" />
