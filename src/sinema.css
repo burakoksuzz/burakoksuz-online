@@ -599,6 +599,136 @@
   line-height: 1.55;
 }
 
+/* Örnek Çıktılar (Showcase Videos) */
+.sinema-showcase-featured {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff 0%, rgba(79, 124, 255, 0.06) 100%);
+  border: 1px solid rgba(79, 124, 255, 0.24);
+}
+
+.sinema-showcase-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sinema-showcase-title {
+  margin: 4px 0 0;
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sinema-showcase-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sinema-player-frame {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b0c;
+  border: 1px solid var(--hairline);
+}
+
+.sinema-player-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b0b0c;
+}
+
+.sinema-player-video--16x9 {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.sinema-player-video--scope {
+  aspect-ratio: 1280 / 540;
+  object-fit: contain;
+}
+
+.sinema-showcase-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--secondary);
+  line-height: 1.6;
+}
+
+.sinema-showcase-ref {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--hairline);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.sinema-showcase-ref strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.sinema-demos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sinema-demo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+}
+
+.sinema-demo-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sinema-demo-media-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b0b0c;
+  border: 1px solid var(--hairline);
+}
+
+.sinema-demo-title {
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.sinema-demo-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--secondary);
+  line-height: 1.55;
+}
+
 /* Code & Prompt Copy Blocks */
 .sinema-codebox {
   position: relative;
@@ -780,8 +910,13 @@
   .sinema-truth-grid,
   .sinema-repo-grid,
   .sinema-decision-grid,
+  .sinema-demos-grid,
   .sinema-download-list {
     grid-template-columns: 1fr;
+  }
+
+  .sinema-showcase-featured {
+    padding: 16px;
   }
 
   .sinema-codebox pre {

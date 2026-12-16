@@ -728,11 +728,168 @@ export default function SinemaPage({ onBackHome, onNavigate }: SinemaPageProps) 
         </div>
       </section>
 
-      {/* BÖLÜM 5: HIZLI KURULUM VE İLK YÖNETMEN PROMPT'U */}
+      {/* BÖLÜM 5: ÖRNEK ÇIKTILAR */}
+      <section id="sinema-ornekler" className="bento-card sinema-section">
+        <div className="sinema-section-head">
+          <div>
+            <span className="bento-section-eyebrow">4 · ÖRNEK ÇIKTILAR</span>
+            <h2>Kodla Üretilen Gerçek Videolar</h2>
+          </div>
+          <span className="sinema-badge sinema-badge--accent">
+            <Film size={12} /> Web &amp; Mobil Optimize
+          </span>
+        </div>
+
+        <p className="sinema-section-desc">
+          Aşağıda Katman 3&apos;te headless Blender ile üretilen 36 saniyelik ana sinematik kısa filmi ve kendi
+          Windows bilgisayarımızda (Intel UHD 620) Katman 1 &amp; Katman 2 ile çıkardığımız yerel test demolarını
+          doğrudan izleyebilirsin.
+        </p>
+
+        {/* Ana Sinematik Örnek: Escapement */}
+        <article className="sinema-showcase-featured">
+          <div className="sinema-showcase-head">
+            <div>
+              <span className="sinema-bench-layer">Ana Sinematik Örnek · Katman 3</span>
+              <h3 className="sinema-showcase-title">Escapement (36 sn 3D Kısa Film)</h3>
+            </div>
+            <div className="sinema-showcase-meta">
+              <span className="sinema-badge sinema-badge--accent">Headless Blender 5.2</span>
+              <span className="sinema-badge">16:9 · 24 fps</span>
+            </div>
+          </div>
+
+          <div className="sinema-player-frame">
+            <video
+              className="sinema-player-video sinema-player-video--16x9"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/video/sinema/escapement-poster.jpg"
+              src="/video/sinema/escapement.mp4"
+            />
+          </div>
+
+          <p className="sinema-showcase-desc">
+            Claude Code&apos;un Python yazarak Blender 5.2&apos;yi arka planda (headless) yönetip çıkardığı 36
+            saniyelik 3D kısa film.
+          </p>
+
+          <div className="sinema-showcase-ref">
+            <strong>Kaynak:</strong>
+            <a
+              href="https://github.com/Leonxlnx/escapement"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sinema-repo-link"
+            >
+              Leonxlnx/escapement <ExternalLink size={12} />
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://github.com/Leonxlnx/escapement/releases/tag/v1.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sinema-repo-link"
+            >
+              Video Release v1.0 <ExternalLink size={12} />
+            </a>
+          </div>
+        </article>
+
+        {/* Yerel Test Demoları (2'li Kart) */}
+        <h3 className="sinema-subheading">
+          <Cpu size={16} /> Kendi Bilgisayarımızdaki Yerel Test Demoları
+        </h3>
+
+        <div className="sinema-demos-grid">
+          <article className="sinema-demo-card">
+            <div className="sinema-demo-card-top">
+              <div className="sinema-bench-top">
+                <div>
+                  <span className="sinema-bench-layer">Katman 1 · CineCode</span>
+                  <h4 className="sinema-demo-title">5 sn 3D Ürün Reklamı</h4>
+                </div>
+                <span className="sinema-bench-pill sinema-bench-pill--green">1280×540</span>
+              </div>
+
+              <div className="sinema-demo-media-stage">
+                <video
+                  className="sinema-player-video sinema-player-video--scope"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/video/sinema/cinecode-poster.jpg"
+                  src="/video/sinema/cinecode-demo.mp4"
+                />
+              </div>
+
+              <p className="sinema-demo-sub">
+                Sıfır npm/pip paketiyle HTML5 Canvas + Three.js üzerinden sinemaskop oranında yerel olarak render
+                alınan 3D ürün reklamı demosu.
+              </p>
+            </div>
+
+            <div className="sinema-showcase-ref">
+              <strong>Repo:</strong>
+              <a
+                href="https://github.com/sarpstar/cinecode"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sinema-repo-link"
+              >
+                sarpstar/cinecode <ExternalLink size={12} />
+              </a>
+            </div>
+          </article>
+
+          <article className="sinema-demo-card">
+            <div className="sinema-demo-card-top">
+              <div className="sinema-bench-top">
+                <div>
+                  <span className="sinema-bench-layer">Katman 2 · Video-Shotcraft</span>
+                  <h4 className="sinema-demo-title">5 sn SaaS Reklamı</h4>
+                </div>
+                <span className="sinema-bench-pill">16:9 · 30 fps</span>
+              </div>
+
+              <div className="sinema-demo-media-stage">
+                <video
+                  className="sinema-player-video sinema-player-video--16x9"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/video/sinema/shotcraft-poster.jpg"
+                  src="/video/sinema/shotcraft-demo.mp4"
+                />
+              </div>
+
+              <p className="sinema-demo-sub">
+                Remotion tabanlı hazır çekim reçeteleri ve ses efektleriyle yerel Windows ortamında üretilen 5
+                saniyelik SaaS lansman demosu.
+              </p>
+            </div>
+
+            <div className="sinema-showcase-ref">
+              <strong>Repo:</strong>
+              <a
+                href="https://github.com/Vincentwei1021/video-shotcraft"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sinema-repo-link"
+              >
+                Vincentwei1021/video-shotcraft <ExternalLink size={12} />
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* BÖLÜM 6: HIZLI KURULUM VE İLK YÖNETMEN PROMPT'U */}
       <section id="sinema-kurulum" className="bento-card sinema-section">
         <div className="sinema-section-head">
           <div>
-            <span className="bento-section-eyebrow">4 · HIZLI KURULUM &amp; İLK PROMPT</span>
+            <span className="bento-section-eyebrow">5 · HIZLI KURULUM &amp; İLK PROMPT</span>
             <h2>Tek Tıkla Kopyala, Ajanına Ver</h2>
           </div>
 
@@ -825,11 +982,11 @@ export default function SinemaPage({ onBackHome, onNavigate }: SinemaPageProps) 
         </div>
       </section>
 
-      {/* BÖLÜM 6: İNDİRİLEBİLİR EVRENSEL AI REHBERİ & ALT BİLGİ */}
+      {/* BÖLÜM 7: İNDİRİLEBİLİR EVRENSEL AI REHBERİ & ALT BİLGİ */}
       <section className="bento-card sinema-section">
         <div className="sinema-section-head">
           <div>
-            <span className="bento-section-eyebrow">5 · EVRENSEL AI REHBERİ (.MD) &amp; KAYNAKLAR</span>
+            <span className="bento-section-eyebrow">6 · EVRENSEL AI REHBERİ (.MD) &amp; KAYNAKLAR</span>
             <h2>Dosyayı İndir, Doğrudan Ajanına Ver</h2>
           </div>
         </div>
