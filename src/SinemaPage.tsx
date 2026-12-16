@@ -1065,7 +1065,7 @@ export default function SinemaPage({ onBackHome, onNavigate }: SinemaPageProps) 
           >
             <div>
               <strong>kodla-sinematik-video-kurulum-rehberi.md</strong>
-              <span>Evrensel AI Kurulum ve 3 Katmanlı Rehber · Markdown (8,7 KB)</span>
+              <span>Evrensel AI Kurulum ve 3 Katmanlı Rehber · Markdown (15 KB)</span>
             </div>
             <Download size={18} style={{ color: 'var(--cobalt)', flexShrink: 0 }} />
           </a>

@@ -151,7 +151,7 @@ export const DOWNLOADS: DownloadResource[] = [
     title: 'Video Kredisi Yakmadan Kodla Sinematik Video (3 Katman · 8 Repo)',
     category: 'Rehber',
     format: 'İnteraktif Rehber · 8 Repo · .md',
-    size: '8,7 KB',
+    size: '15 KB',
     desc: 'Runway, Kling veya Veo kredisi harcamadan kodla ürün reklamı, 3D animasyon ve motion grafik üretmenin 3 katmanlı açık kaynak haritası, Windows test sonuçları, kurulum komutları ve Evrensel AI (.md) rehberi.',
     fileUrl: '/downloads/kodla-sinematik-video-kurulum-rehberi.md',
     fileName: 'kodla-sinematik-video-kurulum-rehberi.md',
