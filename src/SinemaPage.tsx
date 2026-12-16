@@ -11,6 +11,7 @@ import {
   ExternalLink,
   Film,
   Layers,
+  Play,
   Sparkles,
   Star,
   Terminal,
@@ -38,6 +39,8 @@ interface RepoItem {
   when: string;
   featured?: boolean;
 }
+
+const INSTAGRAM_REELS_URL = 'https://www.instagram.com/p/DhBMqx7Bqvn/';
 
 const REPOS: RepoItem[] = [
   // Katman 1
@@ -302,6 +305,13 @@ export default function SinemaPage({ onBackHome, onNavigate }: SinemaPageProps) 
               <button
                 type="button"
                 className="ec-btn-ghost"
+                onClick={() => scrollToSection('sinema-escapement')}
+              >
+                <Play size={14} /> Örnek Video İzle
+              </button>
+              <button
+                type="button"
+                className="ec-btn-ghost"
                 onClick={() => scrollToSection('sinema-kurulum')}
               >
                 <Terminal size={14} /> Kurulum ve İlk Prompt
@@ -314,26 +324,76 @@ export default function SinemaPage({ onBackHome, onNavigate }: SinemaPageProps) 
                 <Download size={14} /> AI Rehberi (.md) İndir
               </a>
             </div>
+
+            <button
+              type="button"
+              className="sinema-hero-teaser"
+              onClick={() => scrollToSection('sinema-escapement')}
+              aria-label="Escapement ana sinematik örnek videosuna git"
+            >
+              <span className="sinema-hero-teaser-thumb">
+                <video
+                  className="sinema-hero-teaser-video"
+                  autoPlay
+                  muted
+                  playsInline
+                  preload="metadata"
+                  poster="/video/sinema/escapement-poster.jpg"
+                  src="/video/sinema/escapement.mp4"
+                  onLoadedMetadata={(e) => {
+                    e.currentTarget.currentTime = 10;
+                  }}
+                  onTimeUpdate={(e) => {
+                    if (e.currentTarget.currentTime >= 15 || e.currentTarget.currentTime < 10) {
+                      e.currentTarget.currentTime = 10;
+                    }
+                  }}
+                />
+                <span className="sinema-hero-teaser-play" aria-hidden="true">
+                  <Play size={14} fill="currentColor" />
+                </span>
+              </span>
+              <span className="sinema-hero-teaser-info">
+                <span className="sinema-hero-teaser-eyebrow">ANA ÖRNEK ÇIKTI · KATMAN 3</span>
+                <strong>Escapement — 36 sn 3D Kısa Film (Headless Blender)</strong>
+                <span className="sinema-hero-teaser-cta">
+                  Tamamını aşağıda izle <ArrowRight size={13} />
+                </span>
+              </span>
+            </button>
           </div>
 
-          <aside className="bento-card sinema-video-card" aria-label="Kodla sinematik video Reels paylaşımı">
-            <div className="sinema-video-wrap">
+          <aside className="bento-card sinema-video-card" aria-label="Kodla sinematik video önizlemesi">
+            <a
+              href={INSTAGRAM_REELS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sinema-video-wrap sinema-video-link"
+              aria-label="Videonun tamamını Instagram'da izle"
+            >
               <video
                 className="sinema-video-player"
-                controls
-                controlsList="nodownload"
+                autoPlay
+                muted
                 playsInline
                 preload="metadata"
                 poster="/kapaklar/sinema.jpg"
                 src="/video/sinema.mp4"
+                onTimeUpdate={(e) => {
+                  if (e.currentTarget.currentTime >= 5) {
+                    e.currentTarget.currentTime = 0;
+                  }
+                }}
               />
-            </div>
-            <div className="sinema-video-caption">
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600 }}>
-                <Film size={13} /> Paylaşım Videosu
+              <span className="sinema-video-overlay">
+                <span className="sinema-play-circle">
+                  <Play size={20} fill="currentColor" />
+                </span>
+                <span className="sinema-play-pill">
+                  Instagram&apos;da İzle <ExternalLink size={12} />
+                </span>
               </span>
-              <span>#SİNEMA</span>
-            </div>
+            </a>
           </aside>
         </div>
       </section>
@@ -747,7 +807,7 @@ export default function SinemaPage({ onBackHome, onNavigate }: SinemaPageProps) 
         </p>
 
         {/* Ana Sinematik Örnek: Escapement */}
-        <article className="sinema-showcase-featured">
+        <article id="sinema-escapement" className="sinema-showcase-featured">
           <div className="sinema-showcase-head">
             <div>
               <span className="sinema-bench-layer">Ana Sinematik Örnek · Katman 3</span>

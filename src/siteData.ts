@@ -69,7 +69,7 @@ export const VIDEOS: VideoItem[] = [
     desc: 'Runway, Kling veya Veo kredisi yakmadan HTML5 Canvas, Three.js, Remotion ve headless Blender koduyla ürün reklamı ve 3D animasyon üretmenin 3 katmanlı açık kaynak haritası. Yorumlara SİNEMA yazanlar için tüm repolar, testler ve Evrensel AI rehberi burada.',
     cover: '/kapaklar/sinema.jpg',
     videoUrl: '/video/sinema.mp4',
-    socialUrl: 'https://www.instagram.com/burakoksuz.tech/',
+    socialUrl: 'https://www.instagram.com/p/DhBMqx7Bqvn/',
     downloadId: 'sinema',
     featured: true,
   },

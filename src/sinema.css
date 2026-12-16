@@ -50,11 +50,17 @@
 }
 
 .sinema-video-wrap {
+  position: relative;
+  display: block;
   width: 100%;
   border-radius: 14px;
   overflow: hidden;
   background: #0b0b0c;
   border: 1px solid var(--hairline);
+}
+
+.sinema-video-link {
+  cursor: pointer;
 }
 
 .sinema-video-player {
@@ -63,6 +69,165 @@
   aspect-ratio: 9 / 16;
   object-fit: cover;
   background: #0b0b0c;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.sinema-video-link:hover .sinema-video-player {
+  transform: scale(1.03);
+}
+
+.sinema-video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(11, 11, 12, 0.08) 0%, rgba(11, 11, 12, 0.52) 100%);
+  transition: background 0.22s var(--ease-out);
+}
+
+.sinema-video-link:hover .sinema-video-overlay {
+  background: linear-gradient(180deg, rgba(11, 11, 12, 0.14) 0%, rgba(220, 39, 67, 0.34) 100%);
+}
+
+.sinema-play-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 11, 12, 0.68);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: transform 0.22s var(--ease-out), background 0.22s ease, border-color 0.22s ease;
+}
+
+.sinema-video-link:hover .sinema-play-circle {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+}
+
+.sinema-play-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 650;
+  border: 0;
+  box-shadow: 0 6px 18px rgba(220, 39, 67, 0.35);
+  transition: transform 0.2s var(--ease-out), filter 0.2s ease;
+}
+
+.sinema-video-link:hover .sinema-play-pill {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Hero Escapement Preview Teaser */
+.sinema-hero-teaser {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid rgba(79, 124, 255, 0.24);
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+  transition: transform 0.2s var(--ease-out), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sinema-hero-teaser:hover {
+  transform: translateY(-2px);
+  border-color: var(--cobalt);
+  box-shadow: 0 10px 24px rgba(79, 124, 255, 0.14);
+}
+
+.sinema-hero-teaser-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 132px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b0b0c;
+  border: 1px solid var(--hairline);
+}
+
+.sinema-hero-teaser-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sinema-hero-teaser-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 11, 12, 0.68);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px);
+  transition: transform 0.2s var(--ease-out), background 0.2s ease;
+}
+
+.sinema-hero-teaser:hover .sinema-hero-teaser-play {
+  transform: scale(1.08);
+  background: var(--cobalt);
+  border-color: transparent;
+}
+
+.sinema-hero-teaser-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sinema-hero-teaser-eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--cobalt-dark);
+}
+
+.sinema-hero-teaser-info strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.sinema-hero-teaser-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.sinema-hero-teaser:hover .sinema-hero-teaser-cta {
+  color: var(--cobalt-dark);
 }
 
 .sinema-video-caption {
@@ -608,6 +773,7 @@
   border-radius: 18px;
   background: linear-gradient(145deg, #ffffff 0%, rgba(79, 124, 255, 0.06) 100%);
   border: 1px solid rgba(79, 124, 255, 0.24);
+  scroll-margin-top: 24px;
 }
 
 .sinema-showcase-head {
@@ -917,6 +1083,10 @@
 
   .sinema-showcase-featured {
     padding: 16px;
+  }
+
+  .sinema-hero-teaser-thumb {
+    width: 108px;
   }
 
   .sinema-codebox pre {
