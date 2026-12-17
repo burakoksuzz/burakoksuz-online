@@ -25,6 +25,7 @@ import ColibriPage from './ColibriPage';
 import FastPage from './FastPage';
 import OpenReplyFlowPage from './OpenReplyFlowPage';
 import OpenReplyPage from './OpenReplyPage';
+import ScultaPage from './ScultaPage';
 import SinemaPage from './SinemaPage';
 import TokenDirectivesPage from './TokenDirectivesPage';
 import TokenPage from './TokenPage';
@@ -88,6 +89,12 @@ function parseResourceHash(): string | null {
     decodedHash = hash;
   }
   const normalizedHash = decodedHash.replace(/\/+$/, '');
+  if (
+    normalizedHash === '#/sculta' ||
+    normalizedHash === '#/SCULTA'
+  ) {
+    return 'sculta';
+  }
   if (
     normalizedHash === '#/sinema' ||
     normalizedHash === '#/SINEMA' ||
@@ -286,6 +293,7 @@ export default function App() {
         {activeResource ||
         resourceId === 'token' ||
         resourceId === 'ai-wrapped' ||
+        resourceId === 'sculta' ||
         resourceId === 'colibri' ||
         resourceId === 'colibri-tablo' ||
         resourceId === 'colibri-kurulum' ? (
@@ -326,7 +334,9 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'sinema' ? (
+      {resourceId === 'sculta' ? (
+        <ScultaPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'sinema' ? (
         <SinemaPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />
       ) : resourceId === 'colibri' ? (
         <ColibriPage onBackHome={() => navigateHome()} initialView="overview" />

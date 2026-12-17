@@ -146,6 +146,18 @@ export const VIDEOS: VideoItem[] = [
 
 export const DOWNLOADS: DownloadResource[] = [
   {
+    id: 'sculta',
+    keyword: 'SCULTA',
+    title: "1 GB'lık Blender'a Rakip 1,7 MB Rust 3D Motoru: Sculta",
+    category: 'Rehber',
+    format: 'İnteraktif Rehber · MCP · .md',
+    size: '4 KB',
+    desc: 'Yapay zeka ajanlarının tek satır komutla ve sıfır GPU ile hatasız 3D model ve CAD parçası üretmesi için yazılmış açık kaynaklı Sculta motoru, 6 gerçek model örneği, MCP kurulum komutları ve Kurulum MD dokümanı.',
+    fileUrl: '/downloads/sculta-kurulum-rehberi.md',
+    fileName: 'sculta-kurulum-rehberi.md',
+    cover: '/images/sculta/readme_hero.png',
+  },
+  {
     id: 'sinema',
     keyword: 'SİNEMA',
     title: 'Video Kredisi Yakmadan Kodla Sinematik Video (3 Katman · 8 Repo)',

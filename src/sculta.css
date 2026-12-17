@@ -1,0 +1,1086 @@
+/* =========================================================
+   Sculta 3D Engine Guide (#SCULTA) — Mobile-First Styles
+   Aligned with Electric Cobalt / Bone Bento Design System
+   ========================================================= */
+
+.sculta-page {
+  padding-bottom: 68px;
+}
+
+.sculta-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Section spacing */
+.sculta-section {
+  margin-top: 34px;
+}
+
+.sculta-section-head {
+  margin-bottom: 16px;
+  max-width: 780px;
+}
+
+.sculta-section-title {
+  margin: 6px 0 8px;
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.sculta-section-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--secondary);
+}
+
+.sculta-section-desc code,
+.sculta-figcaption code,
+.sculta-prereq-note code,
+.sculta-footer-meta code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--chip);
+  color: var(--ink);
+}
+
+/* HERO */
+.sculta-hero {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sculta-hero-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.sculta-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sculta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.12);
+  border: 1px solid rgba(79, 124, 255, 0.24);
+}
+
+.sculta-hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.65rem, 4.4vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+  color: var(--ink);
+}
+
+.sculta-hero-sub {
+  margin: 0 0 20px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+.sculta-cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sculta-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  font-weight: 650;
+  width: 100%;
+}
+
+.sculta-btn-outline {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid rgba(11, 11, 12, 0.14);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-out);
+}
+
+.sculta-btn-outline:hover {
+  background: #e9ecf5;
+  border-color: rgba(79, 124, 255, 0.42);
+  transform: translateY(-1px);
+}
+
+.sculta-btn-md {
+  background: rgba(79, 124, 255, 0.1);
+  color: var(--cobalt-dark);
+  border: 1px solid rgba(79, 124, 255, 0.34);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-out);
+}
+
+.sculta-btn-md:hover {
+  background: rgba(79, 124, 255, 0.18);
+  border-color: var(--cobalt-dark);
+  transform: translateY(-1px);
+}
+
+.sculta-md-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.sculta-md-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--cobalt-dark);
+}
+
+.sculta-md-note strong {
+  color: var(--ink);
+}
+
+.sculta-ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.sculta-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--secondary);
+  padding: 5px 0;
+  transition: color 0.18s ease;
+}
+
+.sculta-ext-link:hover {
+  color: var(--cobalt-dark);
+}
+
+.sculta-ext-link--md {
+  color: var(--cobalt-dark);
+}
+
+/* Hero & Quad Figure */
+.sculta-hero-visual,
+.sculta-quad-figure {
+  margin: 0;
+}
+
+.sculta-figure-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: #101218;
+  cursor: zoom-in;
+}
+
+.sculta-hero-img,
+.sculta-quad-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.sculta-figure-btn:hover .sculta-hero-img,
+.sculta-figure-btn:hover .sculta-quad-img {
+  transform: scale(1.015);
+}
+
+.sculta-zoom-pill {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(11, 11, 12, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.sculta-figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Trust Cards (4 compact cards) */
+.sculta-trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.sculta-trust-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sculta-trust-value {
+  font-size: 14.5px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sculta-trust-sub {
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+/* Benchmark Card + Responsive Table (Container Query Stacked Cards) */
+.sculta-bench-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sculta-bench-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sculta-bench-hint {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sculta-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 14px;
+}
+
+.sculta-bench-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  text-align: left;
+  --label-blender: "Headless Blender";
+  --label-sculta: "Sculta";
+  --label-diff: "Fark";
+}
+
+.sculta-bench-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+.sculta-bench-table thead th {
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sculta-bench-table tbody th,
+.sculta-bench-table tbody td {
+  padding: 14px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+
+.sculta-bench-table tbody tr:last-child th,
+.sculta-bench-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sculta-bench-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--card);
+}
+
+.sculta-td-muted {
+  color: var(--secondary);
+}
+
+.sculta-td-strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.sculta-diff-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.12);
+  white-space: nowrap;
+}
+
+@container (width < 600px) {
+  .sculta-bench-table,
+  .sculta-bench-table thead,
+  .sculta-bench-table tbody,
+  .sculta-bench-table tr,
+  .sculta-bench-table th,
+  .sculta-bench-table td {
+    display: block;
+  }
+
+  .sculta-bench-table thead {
+    display: none;
+  }
+
+  .sculta-bench-table tr {
+    margin-block-end: 12px;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--card);
+  }
+
+  .sculta-bench-table tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .sculta-bench-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    padding: 10px 14px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--hairline);
+    font-size: 13.5px;
+  }
+
+  .sculta-bench-table tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .sculta-bench-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .sculta-bench-table tbody td::before {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .sculta-bench-table tbody td:nth-child(2)::before {
+    content: var(--label-blender);
+  }
+
+  .sculta-bench-table tbody td:nth-child(3)::before {
+    content: var(--label-sculta);
+  }
+
+  .sculta-bench-table tbody td:nth-child(4)::before {
+    content: var(--label-diff);
+  }
+
+  .sculta-diff-pill {
+    align-self: flex-start;
+  }
+}
+
+/* Sculta-Pipe inline code showcase */
+.sculta-pipe-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sculta-pipe-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sculta-pipe-meta strong {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.sculta-pipe-meta span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Code Block */
+.sculta-codebox {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #101218;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #edf1f8;
+}
+
+.sculta-codebox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sculta-codebox-lang {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9aa3b2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.sculta-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #edf1f8;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.sculta-copy-btn:hover {
+  background: rgba(79, 124, 255, 0.28);
+  border-color: rgba(153, 180, 255, 0.5);
+}
+
+.sculta-copy-btn.is-copied {
+  background: rgba(59, 196, 94, 0.22);
+  border-color: rgba(59, 196, 94, 0.55);
+  color: #9bf3b0;
+}
+
+.sculta-codebox pre {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sculta-codebox code {
+  white-space: pre;
+}
+
+/* Gallery (6 models) */
+.sculta-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.sculta-gallery-card {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+}
+
+.sculta-gallery-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.sculta-gallery-thumb-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: #101218;
+  aspect-ratio: 4 / 3;
+  cursor: zoom-in;
+}
+
+.sculta-gallery-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.sculta-gallery-thumb-btn:hover .sculta-gallery-img {
+  transform: scale(1.03);
+}
+
+.sculta-gallery-body {
+  padding: 0 4px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sculta-gallery-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sculta-gallery-top h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.sculta-gallery-tag {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.12);
+}
+
+.sculta-gallery-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--secondary);
+}
+
+/* Prereq Note + Setup Tabs */
+.sculta-prereq-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(79, 124, 255, 0.08);
+  border: 1px solid rgba(79, 124, 255, 0.22);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.sculta-prereq-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--cobalt-dark);
+}
+
+.sculta-setup-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Single-row horizontally scrollable accessible tablist */
+.sculta-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--bg);
+  padding: 0 12px;
+  gap: 4px;
+}
+
+.sculta-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.sculta-tab-btn {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  padding: 14px 14px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--secondary);
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.sculta-tab-btn:hover {
+  color: var(--ink);
+}
+
+.sculta-tab-btn:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+.sculta-tab-btn[aria-selected='true'] {
+  color: var(--cobalt-dark);
+}
+
+.sculta-tab-btn[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 8px 0;
+  border-block-end: 3px solid var(--cobalt-dark);
+  border-radius: 3px 3px 0 0;
+}
+
+.sculta-tabpanel-inner {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sculta-tabpanel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sculta-tabpanel-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.sculta-file-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--ink);
+  background: var(--chip);
+}
+
+/* First 3D Model Prompt Card */
+.sculta-prompt-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sculta-prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sculta-prompt-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.sculta-prompt-copy-btn.is-copied {
+  background: #1f8a4c;
+}
+
+.sculta-prompt-text {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #101218;
+  color: #edf1f8;
+  font-size: 14.5px;
+  line-height: 1.65;
+  border-left: 3px solid var(--cobalt);
+}
+
+/* Honest Limits Grid */
+.sculta-limits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.sculta-limit-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sculta-limit-card--good {
+  border-top: 3px solid var(--green);
+}
+
+.sculta-limit-card--not {
+  border-top: 3px solid #e05252;
+}
+
+.sculta-limit-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sculta-limit-head h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.sculta-icon-good {
+  color: #1f8a4c;
+  flex-shrink: 0;
+}
+
+.sculta-icon-not {
+  color: #d64545;
+  flex-shrink: 0;
+}
+
+.sculta-limit-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+/* Footer & Resources Card */
+.sculta-footer-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sculta-footer-download {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sculta-footer-meta h2 {
+  margin: 10px 0 6px;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sculta-footer-meta p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.sculta-download-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sculta-footer-links-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sculta-footer-author {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sculta-footer-author span {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.sculta-author-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sculta-author-link:hover {
+  color: var(--cobalt-dark);
+}
+
+.sculta-footer-ext {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+/* Native <dialog> Lightbox */
+.sculta-lightbox {
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: #101218;
+  color: #edf1f8;
+  max-width: min(94vw, 1020px);
+  max-height: 92vh;
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.sculta-lightbox::backdrop {
+  background: rgba(11, 11, 12, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.sculta-lightbox-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+}
+
+.sculta-lightbox-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sculta-lightbox-bar h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sculta-lightbox-bar p {
+  margin: 0;
+  font-size: 13px;
+  color: #aeb6c5;
+}
+
+.sculta-lightbox-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transition: background 0.16s ease;
+}
+
+.sculta-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sculta-lightbox-stage {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  background: #0b0c10;
+}
+
+.sculta-lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 68vh;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+}
+
+.sculta-lightbox-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #101218;
+}
+
+.sculta-lightbox-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #edf1f8;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sculta-lightbox-nav-btn:hover {
+  background: rgba(79, 124, 255, 0.3);
+}
+
+.sculta-lightbox-counter {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9aa3b2;
+}
+
+/* =========================================================
+   Responsive Breakpoints (Mobile-First -> Tablet -> Desktop)
+   ========================================================= */
+
+@media (min-width: 560px) {
+  .sculta-cta-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sculta-cta-btn {
+    width: auto;
+  }
+
+  .sculta-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sculta-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 820px) {
+  .sculta-hero {
+    padding: 28px;
+  }
+
+  .sculta-hero-top {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 28px;
+  }
+
+  .sculta-trust-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sculta-limits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sculta-footer-download {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sculta-download-btn {
+    flex-shrink: 0;
+  }
+
+  .sculta-footer-links-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1020px) {
+  .sculta-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
