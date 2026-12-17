@@ -152,6 +152,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
 const SETUP_TABS: Array<{
   id: SetupTabId;
   label: string;
+  logos: string[];
   fileHint: string;
   lang: string;
   note: string;
@@ -160,6 +161,7 @@ const SETUP_TABS: Array<{
   {
     id: 'claude',
     label: 'Claude Code',
+    logos: ['/logos/claude.webp'],
     fileHint: 'Terminal komutu',
     lang: 'bash',
     note: 'Tek komutla Sculta MCP sunucusunu Claude Code ortamına ekler.',
@@ -168,6 +170,7 @@ const SETUP_TABS: Array<{
   {
     id: 'codex',
     label: 'Codex CLI',
+    logos: ['/logos/chatgpt.png'],
     fileHint: '~/.codex/config.toml',
     lang: 'toml',
     note: 'OpenAI Codex CLI yapılandırma dosyasına aşağıdaki bloğu ekle.',
@@ -178,6 +181,7 @@ args = ["-y", "-p", "sculta-3d", "sculta-mcp"]`,
   {
     id: 'antigravity',
     label: 'Antigravity / Cursor',
+    logos: ['/logos/antigravity.png', '/logos/cursor.svg'],
     fileHint: 'mcp_config.json / .cursor/mcp.json',
     lang: 'json',
     note: 'Google Antigravity veya Cursor MCP ayar dosyasına bu JSON bloğunu ekle.',
@@ -193,6 +197,7 @@ args = ["-y", "-p", "sculta-3d", "sculta-mcp"]`,
   {
     id: 'rust',
     label: 'Saf Rust Derleme',
+    logos: ['/logos/rust.svg'],
     fileHint: 'İsteğe bağlı · Native binary',
     lang: 'bash',
     note: 'Node.js yerine yerel Rust ikili dosyasını kendin derlemek istersen:',
@@ -703,7 +708,19 @@ export default function ScultaPage({ onBackHome }: ScultaPageProps) {
                   onClick={() => selectTab(tab.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 >
-                  {tab.label}
+                  <span className="sculta-tab-logos" aria-hidden="true">
+                    {tab.logos.map((logoSrc) => (
+                      <img
+                        key={logoSrc}
+                        src={logoSrc}
+                        alt=""
+                        width={18}
+                        height={18}
+                        className="sculta-tab-logo"
+                      />
+                    ))}
+                  </span>
+                  <span>{tab.label}</span>
                 </button>
               );
             })}
