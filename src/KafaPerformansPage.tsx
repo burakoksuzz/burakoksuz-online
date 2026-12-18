@@ -948,7 +948,6 @@ export default function KafaPerformansPage(_props: KafaPerformansPageProps) {
                 <p className="kp-card-text">
                   ARKit uyumlu, dişli ve dilli 3B kafa. Rehberdeki komutlar bu dosyayla doğrudan çalışır.
                 </p>
-                <p className="kp-dl-credit">Rig: [YAPIMCI ADI VE LİNKİ]</p>
               </div>
               <div className="kp-dl-actions">
                 <a
