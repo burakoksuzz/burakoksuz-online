@@ -23,6 +23,7 @@ import BilgePage from './BilgePage';
 import CavemanPage from './CavemanPage';
 import ColibriPage from './ColibriPage';
 import FastPage from './FastPage';
+import KafaPerformansPage from './KafaPerformansPage';
 import OpenReplyFlowPage from './OpenReplyFlowPage';
 import OpenReplyPage from './OpenReplyPage';
 import ScultaPage from './ScultaPage';
@@ -89,6 +90,14 @@ function parseResourceHash(): string | null {
     decodedHash = hash;
   }
   const normalizedHash = decodedHash.replace(/\/+$/, '');
+  if (
+    normalizedHash === '#/kafa' ||
+    normalizedHash === '#/KAFA' ||
+    normalizedHash === '#/kafa-performans' ||
+    normalizedHash === '#/KAFA-PERFORMANS'
+  ) {
+    return 'kafa-performans';
+  }
   if (
     normalizedHash === '#/sculta' ||
     normalizedHash === '#/SCULTA'
@@ -294,6 +303,7 @@ export default function App() {
         resourceId === 'token' ||
         resourceId === 'ai-wrapped' ||
         resourceId === 'sculta' ||
+        resourceId === 'kafa-performans' ||
         resourceId === 'colibri' ||
         resourceId === 'colibri-tablo' ||
         resourceId === 'colibri-kurulum' ? (
@@ -334,7 +344,9 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'sculta' ? (
+      {resourceId === 'kafa-performans' ? (
+        <KafaPerformansPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'sculta' ? (
         <ScultaPage onBackHome={() => navigateHome()} />
       ) : resourceId === 'sinema' ? (
         <SinemaPage onBackHome={() => navigateHome()} onNavigate={navigateToResource} />

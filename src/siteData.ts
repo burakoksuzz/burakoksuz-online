@@ -146,6 +146,18 @@ export const VIDEOS: VideoItem[] = [
 
 export const DOWNLOADS: DownloadResource[] = [
   {
+    id: 'kafa-performans',
+    keyword: 'KAFA',
+    title: 'Kafa Performans: Blender kuklasını gerçek yüze çevir',
+    category: 'Rehber',
+    format: 'Koreografi Aracı · .blend · .py',
+    size: '17 MB',
+    desc: "Blender'da 3B bir kafayı müziğe göre oynat, video modeliyle gerçekçi bir yüze çevir. Hazır kafa.blend rig'i, kafa_oynat.py betiği, koreografi oluşturucu ve adım adım rehber.",
+    fileUrl: '/downloads/kafa-performans/REHBER.md',
+    fileName: 'kafa-performans-rehberi.md',
+    cover: '/kapaklar/sinema.jpg',
+  },
+  {
     id: 'sculta',
     keyword: 'SCULTA',
     title: "1 GB'lık Blender'a Rakip 1,7 MB Rust 3D Motoru: Sculta",

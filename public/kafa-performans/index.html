@@ -1,0 +1,2312 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0B0B0C" />
+    <title>Kafa Performans: Blender kuklasını gerçek yüze çevir</title>
+    <meta
+      name="description"
+      content="Blender'da 3B bir kafayı müziğe göre oynat, video modeliyle gerçekçi bir yüze çevir. Adım adım rehber, hazır promptlar ve koreografi aracı."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0b0c;
+        --surface: #131418;
+        --surface-2: #191b22;
+        --code-bg: #15171d;
+        --border: #262934;
+        --border-strong: #353948;
+        --text: #f5f6f8;
+        --text-muted: #a6acb8;
+        --text-soft: #7f8694;
+        --accent: #2f5bff;
+        --accent-hover: #466eff;
+        --accent-ink: #ffffff;
+        --warn-bg: #221d0f;
+        --warn-border: #7a5f17;
+        --warn-text: #f6d57a;
+        --radius: 12px;
+        --radius-sm: 8px;
+        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        min-height: 100dvh;
+      }
+
+      a {
+        color: #7ea0ff;
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        color: #a9c1ff;
+      }
+
+      :where(a, button, input, select, summary):focus-visible {
+        outline: 2px solid var(--accent-hover);
+        outline-offset: 2px;
+      }
+
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 100;
+        background: var(--accent);
+        color: var(--accent-ink);
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 28px 18px 64px;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding: 44px 24px 84px;
+        }
+      }
+
+      section {
+        margin-top: 48px;
+      }
+
+      section:first-of-type {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 7vw, 3rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: var(--text);
+      }
+
+      h2 {
+        margin: 0 0 16px;
+        font-size: clamp(1.375rem, 4.5vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+
+      h3 {
+        margin: 20px 0 10px;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--text);
+      }
+
+      p {
+        margin: 0 0 14px;
+        color: var(--text-muted);
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.875em;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 1px 6px;
+        color: var(--text);
+      }
+
+      /* 1. Hero */
+      .hero-lead {
+        margin-top: 14px;
+        font-size: 1.0625rem;
+        color: var(--text-muted);
+        max-width: 60ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        font-family: inherit;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        color: var(--accent-ink);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .btn-secondary:hover {
+        background: var(--surface-2);
+        border-color: #4d5368;
+        color: var(--text);
+      }
+
+      .btn-sm {
+        min-height: 36px;
+        padding: 6px 12px;
+        font-size: 0.875rem;
+      }
+
+      .video-wrap {
+        margin: 26px auto 0;
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .video-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        cursor: pointer;
+      }
+
+      .video-frame video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .video-placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 18px;
+      }
+
+      .video-split {
+        flex: 1;
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 10px;
+        margin: 12px 0;
+      }
+
+      .video-half {
+        border: 1px dashed var(--border-strong);
+        border-radius: 10px;
+        background: var(--surface-2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 14px;
+      }
+
+      .video-half-label {
+        font-size: 0.8125rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-soft);
+      }
+
+      .video-half-text {
+        margin-top: 4px;
+        font-size: 0.9375rem;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .video-badge-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .video-ratio-tag {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-soft);
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+
+      .sound-toggle {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        z-index: 3;
+        min-height: 36px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: rgba(11, 11, 12, 0.86);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .video-caption {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--text-soft);
+      }
+
+      /* 2. How it works */
+      .steps-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      @media (min-width: 640px) {
+        .steps-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+
+      .step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: rgba(47, 91, 255, 0.16);
+        color: #88a7ff;
+        font-size: 0.875rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .card-title {
+        margin: 0 0 6px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .card-text {
+        margin: 0;
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+      }
+
+      .director-callout {
+        margin-top: 14px;
+        padding: 16px 18px;
+        border-radius: var(--radius);
+        background: var(--surface-2);
+        border-left: 3px solid var(--accent);
+        color: var(--text);
+        font-weight: 700;
+        font-size: 1.0625rem;
+      }
+
+      /* 3. Requirements */
+      .req-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .req-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .req-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .req-name {
+        font-weight: 700;
+        color: var(--text);
+        font-size: 1rem;
+      }
+
+      .req-why {
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+      }
+
+      .req-note {
+        color: var(--text-soft);
+        font-size: 0.875rem;
+      }
+
+      .inline-jump {
+        display: inline-block;
+        margin-top: 6px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        color: #7ea0ff;
+        text-decoration: underline;
+      }
+
+      /* 4. Step-by-step Accordion */
+      .accordion {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      details.acc-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      details.acc-item[open] {
+        border-color: var(--border-strong);
+      }
+
+      details.acc-item > summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 18px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 1.0625rem;
+        color: var(--text);
+        min-height: 56px;
+        user-select: none;
+      }
+
+      details.acc-item > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.acc-item > summary::before {
+        content: "";
+        inline-size: 10px;
+        block-size: 10px;
+        flex-shrink: 0;
+        border-right: 2px solid var(--text-muted);
+        border-bottom: 2px solid var(--text-muted);
+        transform: rotate(-45deg);
+        margin-right: 2px;
+      }
+
+      details.acc-item[open] > summary::before {
+        transform: rotate(45deg);
+        border-color: var(--accent-hover);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        details.acc-item > summary::before {
+          transition: transform 0.2s ease;
+        }
+      }
+
+      .acc-step-tag {
+        flex-shrink: 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #88a7ff;
+        background: rgba(47, 91, 255, 0.16);
+        padding: 3px 8px;
+        border-radius: 6px;
+      }
+
+      .acc-body {
+        padding: 0 18px 18px;
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+      }
+
+      .acc-body ul {
+        margin: 8px 0 14px;
+        padding-left: 20px;
+        color: var(--text-muted);
+      }
+
+      .acc-body li {
+        margin-bottom: 6px;
+      }
+
+      /* Code blocks */
+      .code-block {
+        margin: 14px 0;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+
+      .code-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+        background: #111318;
+      }
+
+      .code-label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--text-soft);
+      }
+
+      .copy-btn {
+        min-height: 32px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-2);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover {
+        border-color: var(--accent);
+      }
+
+      .copy-btn[data-copied="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .code-block pre {
+        margin: 0;
+        padding: 14px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .code-block pre code {
+        display: block;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        font-size: 0.84375rem;
+        line-height: 1.55;
+        white-space: pre;
+        color: #e6e9f0;
+      }
+
+      /* OS Tabs */
+      .tabs-bar {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        background: #111318;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        margin-top: 8px;
+      }
+
+      .tab-btn {
+        min-height: 36px;
+        padding: 6px 14px;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tab-btn[aria-selected="true"] {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      /* Simple tables inside steps */
+      .table-wrap {
+        overflow-x: auto;
+        margin: 14px 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9375rem;
+        text-align: left;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      th {
+        background: #111318;
+        color: var(--text);
+        font-weight: 600;
+        font-size: 0.875rem;
+      }
+
+      td {
+        color: var(--text-muted);
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      /* 5. Choreography Builder */
+      .tool-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+
+      .tool-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      @media (min-width: 540px) {
+        .form-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .field label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .field input,
+      .field select,
+      .row-input,
+      .row-select {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: #0f1014;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.9375rem;
+      }
+
+      .field input:disabled,
+      .row-input:disabled,
+      .row-select:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .rows-list {
+        margin-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .choreo-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px;
+        border-radius: var(--radius-sm);
+        background: #101116;
+        border: 1px solid var(--border);
+      }
+
+      @media (min-width: 640px) {
+        .choreo-row {
+          grid-template-columns: 96px 1fr 1fr auto;
+          align-items: end;
+        }
+      }
+
+      .light-select-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .swatch {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+      }
+
+      .del-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface-2);
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .del-btn:hover:not(:disabled) {
+        color: var(--text);
+        border-color: #626980;
+      }
+
+      .del-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .row-actions {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .warnings-box {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: var(--radius-sm);
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        color: var(--warn-text);
+        font-size: 0.9375rem;
+      }
+
+      .warnings-box[hidden] {
+        display: none;
+      }
+
+      .warnings-title {
+        font-weight: 700;
+        margin: 0 0 6px;
+        color: var(--warn-text);
+      }
+
+      .warnings-box ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .warnings-box li {
+        margin-bottom: 4px;
+      }
+
+      /* Timeline bar */
+      .timeline-section {
+        margin-top: 18px;
+      }
+
+      .timeline-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8125rem;
+        color: var(--text-soft);
+        margin-bottom: 6px;
+      }
+
+      .timeline-bar {
+        display: flex;
+        width: 100%;
+        height: 40px;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        border: 1px solid var(--border-strong);
+        background: #080809;
+      }
+
+      .timeline-seg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 6px;
+        min-width: 14px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        border-right: 1px solid rgba(11, 11, 12, 0.7);
+      }
+
+      .timeline-seg:last-child {
+        border-right: 0;
+      }
+
+      .timeline-legend {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        flex-shrink: 0;
+      }
+
+      .json-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      /* 6. Downloads */
+      .download-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      @media (min-width: 640px) {
+        .download-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .dl-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .dl-meta {
+        display: inline-block;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: #88a7ff;
+        background: rgba(47, 91, 255, 0.14);
+        padding: 3px 8px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+      }
+
+      .dl-credit {
+        margin-top: 10px;
+        font-size: 0.8125rem;
+        color: var(--text-soft);
+      }
+
+      .dl-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .script-viewer {
+        margin-top: 14px;
+      }
+
+      .script-viewer[hidden] {
+        display: none;
+      }
+
+      .script-viewer pre {
+        max-height: 420px;
+      }
+
+      /* 7. FFmpeg builder */
+      .merge-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .ss-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .ss-row .field {
+        width: 220px;
+        max-width: 100%;
+      }
+
+      /* 8. Tips */
+      .tips-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 28px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .tips-list li {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        color: var(--text-muted);
+      }
+
+      /* 9. Rules */
+      .rules-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+      }
+
+      .rules-box ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--text-muted);
+      }
+
+      .rules-box li {
+        margin-bottom: 10px;
+      }
+
+      .rules-box li:last-child {
+        margin-bottom: 0;
+      }
+
+      /* 10. Footer */
+      footer {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .footer-note {
+        margin: 0;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .note-box {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        background: #101218;
+        border: 1px solid var(--border);
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#ana-icerik">İçeriğe geç</a>
+    <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <main id="ana-icerik" class="container" tabindex="-1">
+      <!-- 1. GİRİŞ -->
+      <section aria-labelledby="hero-heading">
+        <h1 id="hero-heading">Kafayı sen oynat, yüzü yapay zekâ</h1>
+        <p class="hero-lead">
+          Üstte Blender'da müziğe göre mimik yapan 3B kafa, altta aynı ifadeleri aynı saniyede yapan gerçekçi bir insan yüzü. Blender bilmen gerekmiyor: animasyonu yazıyla tarif ediyorsun, betik arka planda videoyu kendisi çıkarıyor.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#koreografi">Koreografi oluştur</a>
+          <a class="btn btn-secondary" href="#indirme">Dosyaları indir</a>
+        </div>
+
+        <div class="video-wrap">
+          <div
+            class="video-frame"
+            id="demo-video-frame"
+            role="button"
+            tabindex="0"
+            aria-label="Örnek video sesi aç veya kapat"
+          >
+            <!-- Kendi videonu yüklediğinde src değerini /video/kafa-performans.mp4 olarak güncelle -->
+            <video
+              id="demo-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              hidden
+            >
+              <source src="/video/kafa-performans.mp4" type="video/mp4" />
+            </video>
+            <div class="video-placeholder" id="demo-placeholder">
+              <div class="video-badge-row">
+                <span class="video-ratio-tag">9:16 Örnek Video</span>
+                <span class="video-ratio-tag">Otomatik döngü</span>
+              </div>
+              <div class="video-split">
+                <div class="video-half">
+                  <span class="video-half-label">Üst kare</span>
+                  <span class="video-half-text">Blender 3B kafa rig'i</span>
+                </div>
+                <div class="video-half">
+                  <span class="video-half-label">Alt kare</span>
+                  <span class="video-half-text">Yapay zekâ gerçekçi yüz</span>
+                </div>
+              </div>
+              <span class="video-ratio-tag" style="align-self: flex-start;">Dokununca ses açılır</span>
+            </div>
+            <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false">
+              Ses kapalı
+            </button>
+          </div>
+          <p class="video-caption">Sessiz döngüde oynar. Sesi açmak için videoya dokun.</p>
+        </div>
+      </section>
+
+      <!-- 2. NASIL ÇALIŞIYOR -->
+      <section aria-labelledby="nasil-heading">
+        <h2 id="nasil-heading">Nasıl çalışıyor?</h2>
+        <p>
+          Video modeline sadece yazıyla "gülsün, sonra kaşını kaldırsın, sonra dilini çıkarsın" dersen zamanlamayı model seçer. İfadeler müziğe oturmaz, sırası karışır, bazılarını hiç yapmaz. Bu yöntemde sıra şöyle işler:
+        </p>
+        <div class="steps-3">
+          <article class="card">
+            <span class="step-num">1</span>
+            <h3 class="card-title">Blender'da kuklayı oynat</h3>
+            <p class="card-text">Hangi ifade hangi saniyede, ışık ne zaman hangi renge dönecek, hepsini sen belirlersin.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">2</span>
+            <h3 class="card-title">Yüz fotoğrafını üret</h3>
+            <p class="card-text">Kuklanın ilk karesini poz referansı olarak verip kurgusal karakterin portresini çıkarırsın.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">3</span>
+            <h3 class="card-title">Video modeli kuklayı gerçek yüze çevirsin</h3>
+            <p class="card-text">Zamanlama, ifadeler ve ışık Blender'dan gelir; modelin işi sadece yüzü gerçekçi yapmak.</p>
+          </article>
+        </div>
+        <div class="director-callout">Yönetmen sensin, yapay zekâ oyuncu.</div>
+      </section>
+
+      <!-- 3. NELER LAZIM -->
+      <section aria-labelledby="lazim-heading">
+        <h2 id="lazim-heading">Neler lazım?</h2>
+        <ul class="req-list" role="list">
+          <li class="req-item">
+            <div class="req-head">
+              <span class="req-name">Blender</span>
+              <span class="req-note">Ücretsiz, blender.org</span>
+            </div>
+            <span class="req-why">Kuklayı oynatıp videosunu almak için. Arayüzünü açman gerekmiyor. Betik Blender 5.3 ile denendi.</span>
+          </li>
+          <li class="req-item">
+            <div class="req-head">
+              <span class="req-name">ARKit uyumlu bir kafa rig'i (.blend)</span>
+              <span class="req-note">Oynatılacak kukla</span>
+            </div>
+            <span class="req-why">Dişli ve dilli hazır kafa dosyası bu sayfada hazır duruyor.</span>
+            <a class="inline-jump" href="#indirme">Hazır rig'i aşağıdan indir</a>
+          </li>
+          <li class="req-item">
+            <div class="req-head">
+              <span class="req-name">kafa_oynat.py</span>
+              <span class="req-note">Python betiği</span>
+            </div>
+            <span class="req-why">Blender'ı arka planda çalıştırıp animasyonu kuran betik. Aşağıdaki indirme alanında hazır.</span>
+          </li>
+          <li class="req-item">
+            <div class="req-head">
+              <span class="req-name">Bir yapay zekâ sohbet aracı</span>
+              <span class="req-note">ChatGPT, Claude, Gemini fark etmez</span>
+            </div>
+            <span class="req-why">Tarifini koreografi dosyasına çevirmek için. İstersen aşağıdaki araçla doğrudan kendin de kurabilirsin.</span>
+          </li>
+          <li class="req-item">
+            <div class="req-head">
+              <span class="req-name">Görsel üretim modeli</span>
+              <span class="req-note">Fotoğraf düzenleme destekli</span>
+            </div>
+            <span class="req-why">Karakterin yüz fotoğrafı için. Fotoğraf düzenleme yapabilen herhangi bir model olur.</span>
+          </li>
+          <li class="req-item">
+            <div class="req-head">
+              <span class="req-name">Reference to Video modeli</span>
+              <span class="req-note">Meta Muse Video 2 ile denendi</span>
+            </div>
+            <span class="req-why">Kuklayı gerçek yüze çevirmek için. Hareket referansı alan başka modeller de denenebilir.</span>
+          </li>
+          <li class="req-item">
+            <div class="req-head">
+              <span class="req-name">Telifsiz bir müzik</span>
+              <span class="req-note">BPM bilmen işi kolaylaştırır</span>
+            </div>
+            <span class="req-why">Videonun temposu için kendi ürettiğin ya da kullanım izni olan bir parça.</span>
+          </li>
+          <li class="req-item">
+            <div class="req-head">
+              <span class="req-name">FFmpeg ya da CapCut</span>
+              <span class="req-note">İkisi de ücretsiz</span>
+            </div>
+            <span class="req-why">İki videoyu üst üste koyup müziği eklemek için.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. ADIM ADIM REHBER -->
+      <section aria-labelledby="adimlar-heading">
+        <h2 id="adimlar-heading">Adım adım rehber</h2>
+        <div class="accordion">
+          <!-- ADIM 1 -->
+          <details class="acc-item" open>
+            <summary>
+              <span class="acc-step-tag">Adım 1</span>
+              <span>Koreografiyi yazıyla tarif et</span>
+            </summary>
+            <div class="acc-body">
+              <p>
+                Koreografi, hangi saniyede hangi ifadenin ve hangi ışığın olacağını söyleyen küçük bir JSON dosyası. Elle yazmana gerek yok. Aşağıdaki promptu bir yapay zekâ sohbet aracına yapıştır, en alttaki "Tarifim" kısmını kendi isteğinle değiştir. Çıkan JSON'u <code>koreografi.json</code> adıyla kaydet.
+              </p>
+
+              <h3>Koreografi promptu</h3>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-label">Prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="code-choreo-prompt">Kopyala</button>
+                </div>
+                <pre><code id="code-choreo-prompt">Aşağıdaki tarifi, kafa_oynat.py adlı Blender betiğinin okuduğu koreografi JSON'una çevir. Sadece JSON ver, açıklama yazma.
+
+Biçim:
+{
+  "sure": &lt;toplam saniye&gt;,
+  "bpm": &lt;şarkının temposu, bilinmiyorsa bu alanı hiç yazma&gt;,
+  "ilk_vurus": &lt;seçilen müzik parçasında ilk vuruşun saniyesi, bilinmiyorsa 0&gt;,
+  "bolumler": [
+    {"t": &lt;başlangıç saniyesi&gt;, "ifade": "&lt;ifade adı&gt;", "isik": "&lt;ışık adı&gt;"}
+  ]
+}
+bpm varsa "t" yerine "olcu" da kullanılabilir (1'den başlar, 4/4 ölçü). O zaman her ifade müzikte bir ölçü başına oturur.
+
+Hazır ifadeler:
+notr, gulumseme, disli_gulumseme, kahkaha, kas_oynat (kaşlar sırayla oynar), dil_cikar (dil sallanır, göz kırpar),
+goz_kirp_dil, opucuk, saskin, sinsi, burun_kivir, dusunceli, sarki, kizgin (burun kıvırıp diş gösterir)
+
+Hazır ışıklar:
+beyaz, kobalt, mor_cyan, magenta_yesil, turkuaz_pembe, kirmizi_mor, sari, turuncu_mavi
+
+Kurallar:
+- İlk bölüm her zaman {"t": 0, "ifade": "notr", "isik": "beyaz"} olsun ve en az 1.5 saniye sürsün. Video modeli ilk kareyi yüz fotoğrafıyla eşleştirir.
+- Her ifade en az 1.5 saniye sürsün. 20 saniyelik bir videoya 4-6 ifade yeter.
+- Ağız ifadelerini (dil_cikar, disli_gulumseme, kahkaha, kizgin) arka arkaya koyma. Araya ağzı kapalı bir ifade (kas_oynat, sinsi, gulumseme) koy, yoksa video modeli ikisini birbirine karıştırabilir.
+- Işığı ifadeyle birlikte değiştir. Aynı ışığı arka arkaya iki bölümde kullanma.
+- Listede olmayan bir ifade istenirse "ifadeler" anahtarı altında yenisini tanımla:
+  "ifadeler": {"yeni_ad": {"ifade": {"&lt;ARKit adı&gt;": 0-1 arası değer, ...}, "kafa": [eğilme, dönme, yatma derece cinsinden, -15 ile 15 arası]}}
+  İstersen "alterne": {...} ekle: bölüm içinde her vuruşta bu değerlerle ana ifade arasında gidip gelir (kaş oynatma, dil sallama gibi).
+  Gözler kapalı bir ifadeyse "goz_kapali": true yaz.
+  ARKit adları: browDownLeft/Right, browInnerUp, browOuterUpLeft/Right, cheekPuff, cheekSquintLeft/Right,
+  eyeBlinkLeft/Right, eyeLookDown/In/Out/Up + Left/Right, eyeSquintLeft/Right, eyeWideLeft/Right, jawForward,
+  jawLeft, jawRight, jawOpen, mouthClose, mouthDimpleLeft/Right, mouthFrownLeft/Right, mouthFunnel, mouthLeft,
+  mouthRight, mouthLowerDownLeft/Right, mouthPressLeft/Right, mouthPucker, mouthRollLower, mouthRollUpper,
+  mouthShrugLower, mouthShrugUpper, mouthSmileLeft/Right, mouthStretchLeft/Right, mouthUpperUpLeft/Right,
+  noseSneerLeft/Right, tongueOut
+- Yeni bir renk istenirse "paletler" altında tanımla:
+  "paletler": {"yeni_renk": {"fon": [r, g, b], "sol": [r, g, b], "sag": [r, g, b], "on": 0-1}}
+  fon arka plan, sol ve sag yüzün iki yanındaki renkli ışık, on beyaz ön ışığın gücü. Renkler 0-1 arası.
+
+Tarifim:
+20 saniye, tempo 104 BPM. Nötr başlasın, sonra dişlerini göstererek gülsün, sonra kaşlarını sırayla oynatsın,
+sonra dilini çıkarsın, en sonda kızsın ve gülümseyerek bitirsin. Renkler canlı olsun.</code></pre>
+              </div>
+
+              <h3>Örnek çıktı</h3>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-label">koreografi.json</span>
+                  <button type="button" class="copy-btn" data-copy-target="code-choreo-example">Kopyala</button>
+                </div>
+                <pre><code id="code-choreo-example">{
+  "sure": 20,
+  "bpm": 104,
+  "ilk_vurus": 0,
+  "bolumler": [
+    {"olcu": 1, "ifade": "notr", "isik": "beyaz"},
+    {"olcu": 2, "ifade": "disli_gulumseme", "isik": "kobalt"},
+    {"olcu": 4, "ifade": "kas_oynat", "isik": "mor_cyan"},
+    {"olcu": 5, "ifade": "dil_cikar", "isik": "turkuaz_pembe"},
+    {"olcu": 6, "ifade": "sinsi", "isik": "magenta_yesil"},
+    {"olcu": 7, "ifade": "kizgin", "isik": "kirmizi_mor"},
+    {"olcu": 8, "ifade": "gulumseme", "isik": "sari"}
+  ]
+}</code></pre>
+              </div>
+
+              <h3>Betiğin kendiliğinden eklediği hareketler</h3>
+              <ul>
+                <li>2-4 saniyede bir göz kırpma (gözleri kapalı ifadelerde yapılmaz)</li>
+                <li><code>bpm</code> verdiysen her vuruşta hafif baş sallama</li>
+                <li>İfade geçişlerinde yumuşak geçiş, ışıkta ise vuruşa denk gelen keskin renk değişimi</li>
+                <li><code>alterne</code> tanımlı ifadelerde vuruştan vuruşa gidip gelme (kaş oynatma, dil sallama)</li>
+              </ul>
+
+              <h3>Rig'e özel ayarlar (gerekirse)</h3>
+              <p>Çoğu rig'de gerekmez. Betik rig'i bulamazsa ya da kadraj kötü çıkarsa koreografiye bir <code>rig</code> anahtarı ekle:</p>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-label">rig bloğu</span>
+                  <button type="button" class="copy-btn" data-copy-target="code-rig-config">Kopyala</button>
+                </div>
+                <pre><code id="code-rig-config">"rig": {
+  "armatur": "HeadRig",
+  "kemik": "Face",
+  "kafa_kemigi": "head",
+  "kadraj": 2.0,
+  "kamera": "otomatik",
+  "isik": "renkli",
+  "gizle": ["Stage_", "Grid"]
+}</code></pre>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Anahtar</th>
+                      <th scope="col">Ne işe yarar</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>armatur</code>, <code>kemik</code></td><td>Sahnede birden çok kafa varsa hangisinin oynatılacağı. İfadeler bir kemikteyse o kemiğin adı.</td></tr>
+                    <tr><td><code>kafa_kemigi</code></td><td>Kafayı çeviren kemik. Verilmezse adında "head" geçen kemik aranır.</td></tr>
+                    <tr><td><code>kadraj</code></td><td>Kafa boyunun kaç katı görünsün. 2.0 baş ve omuz, 1.5 daha yakın.</td></tr>
+                    <tr><td><code>kamera</code></td><td><code>otomatik</code> betik önden yakın plan kurar, <code>sahne</code> dosyadaki kendi kameranı kullanır.</td></tr>
+                    <tr><td><code>isik</code></td><td><code>renkli</code> betik kendi fonunu ve renkli ışıklarını kurar, <code>sahne</code> dosyadaki ışıklara dokunmaz.</td></tr>
+                    <tr><td><code>gizle</code></td><td>Adı bu kelimelerle başlayan nesneler render'da görünmez.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <!-- ADIM 2 -->
+          <details class="acc-item">
+            <summary>
+              <span class="acc-step-tag">Adım 2</span>
+              <span>Blender videosunu tek komutla al</span>
+            </summary>
+            <div class="acc-body">
+              <p>
+                <code>kafa.blend</code> (rig dosyan), <code>kafa_oynat.py</code> ve <code>koreografi.json</code> aynı klasörde olsun. O klasörde bir terminal aç.
+              </p>
+
+              <div class="tabs-bar" role="tablist" aria-label="İşletim sistemi seçimi">
+                <button
+                  type="button"
+                  class="tab-btn"
+                  role="tab"
+                  id="tab-win"
+                  aria-selected="true"
+                  aria-controls="panel-win"
+                >
+                  Windows (PowerShell)
+                </button>
+                <button
+                  type="button"
+                  class="tab-btn"
+                  role="tab"
+                  id="tab-mac"
+                  aria-selected="false"
+                  aria-controls="panel-mac"
+                >
+                  macOS (Terminal)
+                </button>
+              </div>
+
+              <div id="panel-win" role="tabpanel" aria-labelledby="tab-win">
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-label">Windows (PowerShell)</span>
+                    <button type="button" class="copy-btn" data-copy-target="code-blender-win">Kopyala</button>
+                  </div>
+                  <pre><code id="code-blender-win">&amp; "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -Y kafa.blend --python kafa_oynat.py -- koreografi.json cikti</code></pre>
+                </div>
+              </div>
+
+              <div id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-label">macOS (Terminal)</span>
+                    <button type="button" class="copy-btn" data-copy-target="code-blender-mac">Kopyala</button>
+                  </div>
+                  <pre><code id="code-blender-mac">/Applications/Blender.app/Contents/MacOS/Blender -b -Y kafa.blend --python kafa_oynat.py -- koreografi.json cikti</code></pre>
+                </div>
+              </div>
+
+              <p>Blender sürüm numarası sende farklıysa yolu ona göre düzelt.</p>
+              <ul>
+                <li><code>-b</code>: Blender pencere açmadan arka planda çalışır.</li>
+                <li><code>-Y</code>: İndirdiğin <code>.blend</code> dosyasının içindeki gömülü betikler çalışmaz, güvenlik için açık tut. Yüz hiç oynamıyorsa rig'in driver'ları betiğe muhtaç olabilir. O zaman ve sadece dosyaya güveniyorsan <code>-Y</code>'yi kaldır.</li>
+              </ul>
+
+              <h3>Önce birkaç kareye bak</h3>
+              <p>Tam render dakikalar sürer. Önce şu komutla 5 kareyi resim olarak al, ifadeler ve kadraj doğru mu kontrol et:</p>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-label">Kontrol kareleri (PowerShell)</span>
+                  <button type="button" class="copy-btn" data-copy-target="code-blender-frames">Kopyala</button>
+                </div>
+                <pre><code id="code-blender-frames">&amp; "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -Y kafa.blend --python kafa_oynat.py -- koreografi.json cikti --kareler 1,60,150,300,450</code></pre>
+              </div>
+              <p>Kare numarası = saniye x 24 + 1. Örneğin 6. saniye 145. kare.</p>
+
+              <h3>cikti klasöründe oluşan dosyalar</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Dosya</th>
+                      <th scope="col">Ne için</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>rig_ilk_kare.png</code></td><td>Adım 3'te yüz fotoğrafını üretirken kullanacaksın</td></tr>
+                    <tr><td><code>rig.mp4</code></td><td>Adım 4'te video modeline vereceğin hareket videosu. 720x720, 24 fps, sessiz.</td></tr>
+                    <tr><td><code>sahne.blend</code></td><td>Oluşan sahne. Merak edersen Blender'da açıp bakabilirsin, şart değil.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Hızlı bir deneme için komutun sonuna <code>--onizleme</code> ekle: yarı çözünürlükte çabuk çıkar. Video modeline göndereceğin son sürümü <code>--onizleme</code> olmadan al.
+              </p>
+            </div>
+          </details>
+
+          <!-- ADIM 3 -->
+          <details class="acc-item">
+            <summary>
+              <span class="acc-step-tag">Adım 3</span>
+              <span>Karakterin yüz fotoğrafını üret</span>
+            </summary>
+            <div class="acc-body">
+              <p>
+                Video modeli iki şey ister: hareket (Blender videosu) ve kimlik (yüz fotoğrafı). Yüz fotoğrafının duruşu kuklanın ilk karesiyle aynı olmalı. Bu yüzden <code>rig_ilk_kare.png</code> dosyasını, fotoğraf düzenleyebilen bir görsel modele ver ve şu promptu kullan:
+              </p>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-label">Yüz fotoğrafı promptu</span>
+                  <button type="button" class="copy-btn" data-copy-target="code-face-prompt">Kopyala</button>
+                </div>
+                <pre><code id="code-face-prompt">Use the image only as a composition and pose reference: a 3D head, front-facing, centered, head and upper
+shoulders, neutral closed-mouth expression, eyes looking straight into the lens. Replace the 3D head with a
+photoreal fictional {KİŞİ} in exactly the same pose, framing, head size, eye line and camera distance.
+Look: {GÖRÜNÜŞ}.
+Photoreal skin with natural pores and creasing, natural human eyes, 85mm lens look, plain dark backdrop,
+soft white light from above. Square 1:1, no text, no watermark, no wireframe, no clay, no 3D render look.</code></pre>
+              </div>
+              <p>
+                <code>{KİŞİ}</code> yerine <code>woman</code>, <code>man</code>, <code>elderly man</code> gibi; <code>{GÖRÜNÜŞ}</code> yerine saç, göz, ten, kıyafet tarifini yaz. Örnek:
+              </p>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-label">Örnek görünüş</span>
+                  <button type="button" class="copy-btn" data-copy-target="code-face-look">Kopyala</button>
+                </div>
+                <pre><code id="code-face-look">long wavy honey-blonde hair, light blue eyes, soft natural makeup, a few light freckles, small gold stud
+earrings, white ribbed tank top</code></pre>
+              </div>
+              <p>
+                İki üç seçenek üret, en doğal olanı seç. <strong>Karakter kurgusal olsun.</strong> Gerçek bir kişinin (ünlü, tanıdık, kendin dahil) fotoğrafını kullanma.
+              </p>
+            </div>
+          </details>
+
+          <!-- ADIM 4 -->
+          <details class="acc-item">
+            <summary>
+              <span class="acc-step-tag">Adım 4</span>
+              <span>Video modeline gönder</span>
+            </summary>
+            <div class="acc-body">
+              <p>Reference to Video modeline iki girdi ver:</p>
+              <ul>
+                <li><strong>Görsel 1 (<code>@Image1</code>):</strong> Adım 3'teki yüz fotoğrafı</li>
+                <li><strong>Video 1 (<code>@Video1</code>):</strong> Adım 2'deki <code>rig.mp4</code></li>
+              </ul>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Ayar</th>
+                      <th scope="col">Değer</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>En boy oranı</td><td>1:1</td></tr>
+                    <tr><td>Çözünürlük</td><td>720p</td></tr>
+                    <tr><td>Süre</td><td>Blender videosunun süresiyle aynı</td></tr>
+                    <tr><td>Ses</td><td>Kapalı. Müziği son adımda kendin ekleyeceksin.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Ana prompt (kopyala, yapıştır)</h3>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-label">Reference to Video promptu</span>
+                  <button type="button" class="copy-btn" data-copy-target="code-video-prompt">Kopyala</button>
+                </div>
+                <pre><code id="code-video-prompt">Use @Image1 as the first frame and as the person's identity and entire look.
+Treat @Video1 as a motion capture reference only. Copy every facial expression exactly, frame for frame:
+eyebrows, eyelids, blinks, eye direction, cheeks, mouth shape, teeth, tongue, jaw and head rotation,
+with the same timing, the same intensity and the same order. Do not add, skip, soften or reorder any expression.
+Also copy the lighting from @Video1: the background colour and the coloured light on the face change
+at exactly the same moments and to the same colours.
+Never copy the 3D head itself: no white or clay skin, no wireframe lines, no control dots, no bald scalp,
+no grid floor.
+1:1, single continuous take, locked camera, same framing as @Image1. Photoreal skin with natural creasing,
+real teeth and tongue, natural human eyes, hair moving naturally with the head. No text, no subtitles,
+no other people.</code></pre>
+              </div>
+              <p>
+                Modelin kullandığı adlar farklı olabilir. Bazı modeller <code>@Image1</code> yerine <code>Image 1</code>, <code>@Video1</code> yerine <code>Video 1</code> ya da "reference video" der. Promptu modelin kendi adlandırmasına göre düzelt.
+              </p>
+              <div class="note-box">
+                <strong>Video modelleri saniye başına ücretlidir ve çoğu, girdi videonun saniyesini de sayar.</strong> İlk denemeyi 5-8 saniyelik kısa bir koreografiyle yap, sonuç hoşuna giderse tam süreyi üret.
+              </div>
+            </div>
+          </details>
+
+          <!-- ADIM 5 -->
+          <details class="acc-item">
+            <summary>
+              <span class="acc-step-tag">Adım 5</span>
+              <span>Üst üste koy, müziği ekle</span>
+            </summary>
+            <div class="acc-body">
+              <p>
+                Üstte Blender kafası, altta gerçek yüz, arkada müzik. Dikey (9:16) video için FFmpeg komutu:
+              </p>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-label">FFmpeg</span>
+                  <button type="button" class="copy-btn" data-copy-target="code-ffmpeg-step5">Kopyala</button>
+                </div>
+                <pre><code id="code-ffmpeg-step5">ffmpeg -i rig.mp4 -i ai.mp4 -ss 0 -i muzik.mp3 -filter_complex "[0:v]scale=960:960,setsar=1[ust];[1:v]scale=960:960,setsar=1[alt];[ust][alt]vstack=inputs=2,pad=1080:1920:60:0:black[v]" -map "[v]" -map 2:a -shortest -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k final.mp4</code></pre>
+              </div>
+              <ul>
+                <li><code>ai.mp4</code>: video modelinden inen dosya.</li>
+                <li><code>-ss 0</code>: müziğin kaçıncı saniyesinden başlayacağı. Koreografiyi şarkının 45. saniyesinden itibaren kurduysan <code>-ss 45</code> yaz.</li>
+              </ul>
+              <p>
+                FFmpeg kullanmak istemiyorsan CapCut'ta dikey bir proje aç. İki videoyu üst üste yerleştir, müziği ekle, ikisini de 0. saniyeden başlat.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 5. KOREOGRAFİ OLUŞTURUCU -->
+      <section id="koreografi" aria-labelledby="koreografi-heading">
+        <h2 id="koreografi-heading">Koreografi oluşturucu</h2>
+        <p>
+          Hangi saniyede hangi ifade ve ışık olacağını aşağıdan seç. JSON anında oluşur, tarayıcında çalışır, hesap gerekmez.
+        </p>
+
+        <div class="tool-box">
+          <div class="tool-top">
+            <strong style="font-size: 1rem;">Zamanlama ayarları</strong>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-preset-20">
+              Örnek 20 saniye
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="input-sure">Toplam süre (saniye)</label>
+              <input id="input-sure" type="number" min="2" max="60" step="0.5" value="20" />
+            </div>
+            <div class="field">
+              <label for="input-bpm">BPM (isteğe bağlı)</label>
+              <input id="input-bpm" type="number" min="40" max="240" step="1" placeholder="Örn. 104" />
+            </div>
+            <div class="field">
+              <label for="input-ilk-vurus">İlk vuruş saniyesi</label>
+              <input id="input-ilk-vurus" type="number" min="0" max="30" step="0.1" value="0" />
+            </div>
+          </div>
+
+          <div class="rows-list" id="choreo-rows" aria-label="Koreografi bölümleri"></div>
+
+          <div class="row-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-row">Bölüm ekle</button>
+          </div>
+
+          <div class="warnings-box" id="choreo-warnings" hidden role="status" aria-live="polite">
+            <p class="warnings-title">Dikkat edilmesi gerekenler</p>
+            <ul id="choreo-warnings-list"></ul>
+          </div>
+
+          <div class="timeline-section">
+            <div class="timeline-header">
+              <span>Saniye çizelgesi</span>
+              <span id="timeline-total-label">0 sn / 20 sn</span>
+            </div>
+            <div class="timeline-bar" id="timeline-bar" aria-label="Işık renkli saniye çizelgesi"></div>
+            <div class="timeline-legend" id="timeline-legend"></div>
+          </div>
+
+          <div class="code-block" style="margin-top: 18px;">
+            <div class="code-header">
+              <span class="code-label">koreografi.json</span>
+              <button type="button" class="copy-btn" data-copy-target="choreo-json-output">Kopyala</button>
+            </div>
+            <pre><code id="choreo-json-output"></code></pre>
+          </div>
+
+          <div class="json-actions">
+            <button type="button" class="btn btn-primary" id="btn-download-json">
+              koreografi.json olarak indir
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. İNDİRME ALANI -->
+      <section id="indirme" aria-labelledby="indirme-heading">
+        <h2 id="indirme-heading">Gerekli dosyalar</h2>
+        <div class="download-grid">
+          <article class="dl-card">
+            <div>
+              <span class="dl-meta">17 MB · .blend</span>
+              <h3 class="card-title" style="margin-top: 0;">Hazır Blender rig'i</h3>
+              <p class="card-text">
+                ARKit uyumlu, dişli ve dilli 3B kafa. Rehberdeki komutlar bu dosyayla doğrudan çalışır.
+              </p>
+              <p class="dl-credit">Rig: [YAPIMCI ADI VE LİNKİ]</p>
+            </div>
+            <div class="dl-actions">
+              <a
+                class="btn btn-primary"
+                href="/downloads/kafa-performans/kafa.blend"
+                download="kafa.blend"
+              >
+                kafa.blend indir (17 MB)
+              </a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <span class="dl-meta">29 KB · Python (UTF-8)</span>
+              <h3 class="card-title" style="margin-top: 0;">kafa_oynat.py</h3>
+              <p class="card-text">
+                Blender'ı arka planda çalıştırıp koreografiye göre animasyonu ve ışıkları kuran betik.
+              </p>
+            </div>
+            <div class="dl-actions">
+              <a
+                class="btn btn-primary"
+                href="/downloads/kafa-performans/kafa_oynat.py"
+                download="kafa_oynat.py"
+              >
+                Betiği indir
+              </a>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="btn-toggle-script"
+                aria-expanded="false"
+                aria-controls="script-viewer"
+              >
+                Kodu göster
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="script-viewer" id="script-viewer" hidden>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-label">kafa_oynat.py</span>
+              <button type="button" class="copy-btn" data-copy-target="script-code-content">Kopyala</button>
+            </div>
+            <pre><code id="script-code-content">Yükleniyor...</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. BİRLEŞTİRME KOMUTU OLUŞTURUCU -->
+      <section id="birlestirme" aria-labelledby="birlestirme-heading">
+        <h2 id="birlestirme-heading">Birleştirme komutu oluşturucu</h2>
+        <div class="merge-grid">
+          <div class="tool-box">
+            <div class="ss-row">
+              <div class="field">
+                <label for="input-ss">Müzik kaçıncı saniyeden başlasın?</label>
+                <input id="input-ss" type="number" min="0" step="0.5" value="0" />
+              </div>
+            </div>
+            <div class="code-block" style="margin-bottom: 0;">
+              <div class="code-header">
+                <span class="code-label">FFmpeg 9:16 birleştirme komutu</span>
+                <button type="button" class="copy-btn" data-copy-target="code-ffmpeg-dynamic">Kopyala</button>
+              </div>
+              <pre><code id="code-ffmpeg-dynamic">ffmpeg -i rig.mp4 -i ai.mp4 -ss 0 -i muzik.mp3 -filter_complex "[0:v]scale=960:960,setsar=1[ust];[1:v]scale=960:960,setsar=1[alt];[ust][alt]vstack=inputs=2,pad=1080:1920:60:0:black[v]" -map "[v]" -map 2:a -shortest -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k final.mp4</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-top: 0;">CapCut alternatifi</h3>
+            <p class="card-text">
+              Terminal kullanmak istemiyorsan CapCut'ta 9:16 dikey bir proje aç. Üste <code>rig.mp4</code>, alta <code>ai.mp4</code> videosunu yerleştir. Müziği seçtiğin saniyeden kesip ekle ve iki videoyu da 0. saniyeden başlat.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. DAHA İYİ SONUÇ VE SORUNLAR -->
+      <section aria-labelledby="ipuclari-heading">
+        <h2 id="ipuclari-heading">Daha iyi sonuç için</h2>
+        <ul class="tips-list" role="list">
+          <li><strong>İfadeleri abart.</strong> Kuklada hafif duran bir gülümseme gerçek yüzde neredeyse görünmez. Hazır ifadeler bu yüzden güçlü ayarlı.</li>
+          <li><strong>Işığı sade ve doygun tut.</strong> Video modeli renkleri bazen kendi yorumlar. Tek renk fon ve iki yanda net renkler en iyi aktarılır.</li>
+          <li><strong>Ağız ifadelerini ayır.</strong> Dil çıkarma hemen ardından dişli kızgınlık gelirse model ikisini tek ifadede birleştirebilir.</li>
+          <li><strong>İlk saniyeyi nötr ve beyaz ışıkta tut.</strong> Model ilk kareyi yüz fotoğrafıyla eşleştirir. Kukla da o anda düz bakıyorsa geçiş temiz olur.</li>
+          <li><strong>20 saniyeyi geçme.</strong> Uzadıkça model ifadeleri kaçırmaya başlar, maliyet de artar.</li>
+          <li><strong>Önce önizleme kareleri, sonra tam render.</strong> Yanlış koreografiyle 20 dakikalık render beklemek yerine 5 kareye bakmak bir dakika sürer.</li>
+        </ul>
+
+        <h2 id="sorunlar-heading">Sık karşılaşılan sorunlar</h2>
+        <div class="accordion">
+          <details class="acc-item">
+            <summary>"ARKit adlı ifade kanalı bulunamadı"</summary>
+            <div class="acc-body">
+              <p>Rig'in ifadeleri ARKit adlı değil. Başka bir rig seç ya da sayfadaki hazır <code>kafa.blend</code> dosyasını kullan.</p>
+            </div>
+          </details>
+          <details class="acc-item">
+            <summary>Yüz hiç oynamıyor</summary>
+            <div class="acc-body">
+              <p>Rig'in driver'ları gömülü betiğe ihtiyaç duyuyor olabilir. Dosyaya güveniyorsan komuttan <code>-Y</code>'yi kaldır.</p>
+            </div>
+          </details>
+          <details class="acc-item">
+            <summary>Kadrajda yanlış kafa var</summary>
+            <div class="acc-body">
+              <p>Sahnede birden çok kafa var. <code>rig</code> ayarına <code>armatur</code> yaz.</p>
+            </div>
+          </details>
+          <details class="acc-item">
+            <summary>Kafa kadrajda çok küçük ya da kesik</summary>
+            <div class="acc-body">
+              <p><code>kadraj</code> değerini değiştir ya da <code>"kamera": "sahne"</code> ile kendi kameranı kullan.</p>
+            </div>
+          </details>
+          <details class="acc-item">
+            <summary>Arka planda istemediğin nesneler var</summary>
+            <div class="acc-body">
+              <p>Adlarını <code>gizle</code> listesine ekle.</p>
+            </div>
+          </details>
+          <details class="acc-item">
+            <summary>Gerçek yüz ifadeleri kaçırıyor</summary>
+            <div class="acc-body">
+              <p>İfadeleri uzat (en az 1.5 sn), değerleri yükselt, ağız ifadelerini ayır.</p>
+            </div>
+          </details>
+          <details class="acc-item">
+            <summary>Gerçek yüzde renkler farklı</summary>
+            <div class="acc-body">
+              <p>Daha doygun, birbirinden çok farklı renkler seç.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 9. KURALLAR -->
+      <section aria-labelledby="kurallar-heading">
+        <h2 id="kurallar-heading">Kurallar</h2>
+        <div class="rules-box">
+          <ul>
+            <li><strong>Yüz kurgusal olsun.</strong> Gerçek bir kişinin yüzünü izni olmadan kullanmak hem platform kurallarına hem kişilik haklarına aykırı.</li>
+            <li><strong>Yapay zekâ etiketini aç.</strong> Instagram'da "Yapay zekâ ile oluşturuldu" etiketini, TikTok'ta "Yapay zekâ ile üretilen içerik" anahtarını aç.</li>
+            <li><strong>Rig'in lisansına uy.</strong> Paylaşan kişi kredi istiyorsa açıklamada adını geç.</li>
+            <li><strong>Müzik telifsiz olsun.</strong> Ya kendi ürettiğin ya da kullanım izni olan bir parça.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 10. ALT BİLGİ -->
+      <footer>
+        <p class="footer-note">Bu formatın yenileri için takipte kal.</p>
+        <a
+          class="btn btn-secondary btn-sm"
+          href="https://www.instagram.com/burakoksuz.tech/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram (@burakoksuz.tech)
+        </a>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const liveStatus = document.getElementById("live-status");
+        function announce(msg) {
+          if (!liveStatus) return;
+          liveStatus.textContent = "";
+          window.setTimeout(function () {
+            liveStatus.textContent = msg;
+          }, 20);
+        }
+
+        // --- Copy helper (Clipboard API + selection fallback) ---
+        function selectElementText(el) {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const sel = window.getSelection();
+          if (sel) {
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        }
+
+        function copyFromElement(el, btn) {
+          const text = el.textContent || "";
+          function markCopied() {
+            const orig = btn.getAttribute("data-orig-label") || btn.textContent;
+            btn.setAttribute("data-orig-label", orig);
+            btn.textContent = "Kopyalandı";
+            btn.setAttribute("data-copied", "true");
+            announce("Metin panoya kopyalandı.");
+            window.setTimeout(function () {
+              btn.textContent = orig;
+              btn.removeAttribute("data-copied");
+            }, 1800);
+          }
+
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+              selectElementText(el);
+              announce("Kopyalamak için seçili metni kullan.");
+            });
+          } else {
+            selectElementText(el);
+            try {
+              if (document.execCommand("copy")) {
+                markCopied();
+              } else {
+                announce("Kopyalamak için seçili metni kullan.");
+              }
+            } catch (_e) {
+              announce("Kopyalamak için seçili metni kullan.");
+            }
+          }
+        }
+
+        document.addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-copy-target]");
+          if (!btn) return;
+          const targetId = btn.getAttribute("data-copy-target");
+          const el = document.getElementById(targetId);
+          if (el) copyFromElement(el, btn);
+        });
+
+        // --- Demo video sound toggle ---
+        const demoFrame = document.getElementById("demo-video-frame");
+        const demoVideo = document.getElementById("demo-video");
+        const demoPlaceholder = document.getElementById("demo-placeholder");
+        const soundToggle = document.getElementById("sound-toggle");
+        let soundOn = false;
+
+        if (demoVideo) {
+          demoVideo.addEventListener("loadeddata", function () {
+            demoVideo.hidden = false;
+            if (demoPlaceholder) demoPlaceholder.hidden = true;
+          });
+        }
+
+        function toggleSound() {
+          soundOn = !soundOn;
+          if (demoVideo && !demoVideo.hidden) {
+            demoVideo.muted = !soundOn;
+            if (soundOn) demoVideo.play().catch(function () {});
+          }
+          if (soundToggle) {
+            soundToggle.textContent = soundOn ? "Ses açık" : "Ses kapalı";
+            soundToggle.setAttribute("aria-pressed", String(soundOn));
+          }
+        }
+
+        if (demoFrame) {
+          demoFrame.addEventListener("click", function (e) {
+            if (e.target === soundToggle) return;
+            toggleSound();
+          });
+          demoFrame.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") toggleSound();
+            if (e.key === " ") e.preventDefault();
+          });
+          demoFrame.addEventListener("keyup", function (e) {
+            if (e.key === " ") toggleSound();
+          });
+        }
+        if (soundToggle) {
+          soundToggle.addEventListener("click", toggleSound);
+        }
+
+        // --- Windows / macOS tabs ---
+        const tabWin = document.getElementById("tab-win");
+        const tabMac = document.getElementById("tab-mac");
+        const panelWin = document.getElementById("panel-win");
+        const panelMac = document.getElementById("panel-mac");
+
+        function activateTab(os) {
+          const isWin = os === "win";
+          tabWin.setAttribute("aria-selected", String(isWin));
+          tabMac.setAttribute("aria-selected", String(!isWin));
+          panelWin.hidden = !isWin;
+          panelMac.hidden = isWin;
+        }
+
+        if (tabWin && tabMac) {
+          tabWin.addEventListener("click", function () { activateTab("win"); });
+          tabMac.addEventListener("click", function () { activateTab("mac"); });
+        }
+
+        // --- Choreography Builder ---
+        const EXPRESSIONS = [
+          { id: "notr", label: "Nötr" },
+          { id: "gulumseme", label: "Gülümseme" },
+          { id: "disli_gulumseme", label: "Dişli gülümseme" },
+          { id: "kahkaha", label: "Kahkaha" },
+          { id: "kas_oynat", label: "Kaş oynat" },
+          { id: "dil_cikar", label: "Dil çıkar" },
+          { id: "goz_kirp_dil", label: "Göz kırp ve dil" },
+          { id: "opucuk", label: "Öpücük" },
+          { id: "saskin", label: "Şaşkın" },
+          { id: "sinsi", label: "Sinsi" },
+          { id: "burun_kivir", label: "Burun kıvır" },
+          { id: "dusunceli", label: "Düşünceli" },
+          { id: "sarki", label: "Şarkı" },
+          { id: "kizgin", label: "Kızgın" }
+        ];
+
+        const LIGHTS = [
+          { id: "beyaz", label: "Beyaz", hex: "#080809", text: "#F5F6F8" },
+          { id: "kobalt", label: "Kobalt", hex: "#0F1FFF", text: "#FFFFFF" },
+          { id: "mor_cyan", label: "Mor / Cyan", hex: "#7314FF", text: "#FFFFFF" },
+          { id: "magenta_yesil", label: "Magenta / Yeşil", hex: "#FF0AB3", text: "#FFFFFF" },
+          { id: "turkuaz_pembe", label: "Turkuaz / Pembe", hex: "#00A6B3", text: "#0B0B0C" },
+          { id: "kirmizi_mor", label: "Kırmızı / Mor", hex: "#FF080D", text: "#FFFFFF" },
+          { id: "sari", label: "Sarı", hex: "#FFC70D", text: "#0B0B0C" },
+          { id: "turuncu_mavi", label: "Turuncu / Mavi", hex: "#0A8C59", text: "#FFFFFF" }
+        ];
+
+        const MOUTH_EXPRESSIONS = new Set(["dil_cikar", "disli_gulumseme", "kahkaha", "kizgin"]);
+
+        const inputSure = document.getElementById("input-sure");
+        const inputBpm = document.getElementById("input-bpm");
+        const inputIlkVurus = document.getElementById("input-ilk-vurus");
+        const rowsContainer = document.getElementById("choreo-rows");
+        const warningsBox = document.getElementById("choreo-warnings");
+        const warningsList = document.getElementById("choreo-warnings-list");
+        const timelineBar = document.getElementById("timeline-bar");
+        const timelineLegend = document.getElementById("timeline-legend");
+        const timelineTotalLabel = document.getElementById("timeline-total-label");
+        const jsonOutput = document.getElementById("choreo-json-output");
+        const btnAddRow = document.getElementById("btn-add-row");
+        const btnPreset20 = document.getElementById("btn-preset-20");
+        const btnDownloadJson = document.getElementById("btn-download-json");
+
+        let rows = [
+          { t: 0, ifade: "notr", isik: "beyaz" },
+          { t: 3, ifade: "disli_gulumseme", isik: "kobalt" },
+          { t: 7, ifade: "kas_oynat", isik: "mor_cyan" },
+          { t: 11, ifade: "dil_cikar", isik: "turkuaz_pembe" },
+          { t: 15, ifade: "gulumseme", isik: "sari" }
+        ];
+
+        function getLight(id) {
+          return LIGHTS.find(function (l) { return l.id === id; }) || LIGHTS[0];
+        }
+
+        function getExprLabel(id) {
+          const found = EXPRESSIONS.find(function (e) { return e.id === id; });
+          return found ? found.label : id;
+        }
+
+        function buildJsonObject() {
+          const sure = Math.max(1, Number(inputSure.value) || 20);
+          const bpmRaw = inputBpm.value.trim();
+          const bpm = bpmRaw === "" ? null : Number(bpmRaw);
+          const ilkVurus = Math.max(0, Number(inputIlkVurus.value) || 0);
+
+          const sorted = rows.map(function (r, i) {
+            return {
+              t: i === 0 ? 0 : Math.max(0, Number(r.t) || 0),
+              ifade: i === 0 ? "notr" : r.ifade,
+              isik: i === 0 ? "beyaz" : r.isik
+            };
+          });
+
+          const obj = { sure: sure };
+          if (bpm !== null && !Number.isNaN(bpm) && bpm > 0) {
+            obj.bpm = bpm;
+          }
+          obj.ilk_vurus = ilkVurus;
+          obj.bolumler = sorted;
+          return obj;
+        }
+
+        function formatChoreoJson(obj) {
+          const lines = ["{"];
+          lines.push('  "sure": ' + obj.sure + ",");
+          if (typeof obj.bpm === "number") {
+            lines.push('  "bpm": ' + obj.bpm + ",");
+          }
+          lines.push('  "ilk_vurus": ' + obj.ilk_vurus + ",");
+          lines.push('  "bolumler": [');
+          obj.bolumler.forEach(function (b, idx) {
+            const comma = idx < obj.bolumler.length - 1 ? "," : "";
+            lines.push('    {"t": ' + b.t + ', "ifade": "' + b.ifade + '", "isik": "' + b.isik + '"}' + comma);
+          });
+          lines.push("  ]");
+          lines.push("}");
+          return lines.join("\n");
+        }
+
+        function renderOutputs() {
+          const obj = buildJsonObject();
+          const sure = obj.sure;
+          const items = obj.bolumler;
+          const warnings = [];
+
+          if (sure > 20) {
+            warnings.push("Toplam süre 20 saniyeyi geçti. Uzadıkça model ifadeleri kaçırmaya başlayabilir.");
+          }
+
+          for (let i = 0; i < items.length; i++) {
+            const cur = items[i];
+            const nextT = i + 1 < items.length ? items[i + 1].t : sure;
+            const dur = nextT - cur.t;
+
+            if (dur < 1.5) {
+              warnings.push(
+                (i + 1) + ". bölüm (" + getExprLabel(cur.ifade) + ") 1.5 saniyeden kısa (" + Math.max(0, dur).toFixed(1) + " sn)."
+              );
+            }
+
+            if (i > 0) {
+              const prev = items[i - 1];
+              if (MOUTH_EXPRESSIONS.has(prev.ifade) && MOUTH_EXPRESSIONS.has(cur.ifade)) {
+                warnings.push(
+                  i + ". ve " + (i + 1) + ". bölümde iki ağız ifadesi (" + getExprLabel(prev.ifade) + " ve " + getExprLabel(cur.ifade) + ") arka arkaya geldi. Araya ağzı kapalı bir ifade koy."
+                );
+              }
+              if (prev.isik === cur.isik) {
+                warnings.push(
+                  i + ". ve " + (i + 1) + ". bölümde aynı ışık (" + getLight(cur.isik).label + ") arka arkaya kullanıldı."
+                );
+              }
+            }
+          }
+
+          warningsList.innerHTML = "";
+          if (warnings.length > 0) {
+            warnings.forEach(function (w) {
+              const li = document.createElement("li");
+              li.textContent = w;
+              warningsList.appendChild(li);
+            });
+            warningsBox.hidden = false;
+          } else {
+            warningsBox.hidden = true;
+          }
+
+          // Timeline
+          timelineTotalLabel.textContent = "0 sn / " + sure + " sn";
+          timelineBar.innerHTML = "";
+          timelineLegend.innerHTML = "";
+
+          items.forEach(function (item, idx) {
+            const start = Math.min(sure, Math.max(0, item.t));
+            const end = idx + 1 < items.length ? Math.min(sure, Math.max(start, items[idx + 1].t)) : sure;
+            const dur = Math.max(0.1, end - start);
+            const pct = (dur / sure) * 100;
+            const light = getLight(item.isik);
+
+            const seg = document.createElement("div");
+            seg.className = "timeline-seg";
+            seg.style.width = pct + "%";
+            seg.style.backgroundColor = light.hex;
+            seg.style.color = light.text;
+            seg.title = start + "sn - " + end + "sn: " + getExprLabel(item.ifade) + " (" + light.label + ")";
+            seg.textContent = pct >= 12 ? getExprLabel(item.ifade) : "";
+            timelineBar.appendChild(seg);
+
+            const leg = document.createElement("span");
+            leg.className = "legend-item";
+            const dot = document.createElement("span");
+            dot.className = "legend-dot";
+            dot.style.backgroundColor = light.hex;
+            leg.appendChild(dot);
+            leg.appendChild(document.createTextNode(start + "sn " + getExprLabel(item.ifade)));
+            timelineLegend.appendChild(leg);
+          });
+
+          jsonOutput.textContent = formatChoreoJson(obj);
+        }
+
+        function renderRows() {
+          rowsContainer.innerHTML = "";
+          rows.forEach(function (row, idx) {
+            const isFirst = idx === 0;
+            const wrap = document.createElement("div");
+            wrap.className = "choreo-row";
+
+            // Start second
+            const fTime = document.createElement("div");
+            fTime.className = "field";
+            const lTime = document.createElement("label");
+            lTime.setAttribute("for", "row-t-" + idx);
+            lTime.textContent = "Saniye";
+            const inpTime = document.createElement("input");
+            inpTime.id = "row-t-" + idx;
+            inpTime.className = "row-input";
+            inpTime.type = "number";
+            inpTime.min = "0";
+            inpTime.step = "0.1";
+            inpTime.value = isFirst ? 0 : row.t;
+            inpTime.disabled = isFirst;
+            inpTime.addEventListener("input", function () {
+              rows[idx].t = Number(inpTime.value) || 0;
+              renderOutputs();
+            });
+            fTime.appendChild(lTime);
+            fTime.appendChild(inpTime);
+
+            // Expression
+            const fExpr = document.createElement("div");
+            fExpr.className = "field";
+            const lExpr = document.createElement("label");
+            lExpr.setAttribute("for", "row-expr-" + idx);
+            lExpr.textContent = "İfade";
+            const selExpr = document.createElement("select");
+            selExpr.id = "row-expr-" + idx;
+            selExpr.className = "row-select";
+            selExpr.disabled = isFirst;
+            EXPRESSIONS.forEach(function (ex) {
+              const opt = document.createElement("option");
+              opt.value = ex.id;
+              opt.textContent = ex.label;
+              if (ex.id === (isFirst ? "notr" : row.ifade)) opt.selected = true;
+              selExpr.appendChild(opt);
+            });
+            selExpr.addEventListener("change", function () {
+              rows[idx].ifade = selExpr.value;
+              renderOutputs();
+            });
+            fExpr.appendChild(lExpr);
+            fExpr.appendChild(selExpr);
+
+            // Light + swatch
+            const fLight = document.createElement("div");
+            fLight.className = "field";
+            const lLight = document.createElement("label");
+            lLight.setAttribute("for", "row-light-" + idx);
+            lLight.textContent = "Işık";
+            const lightWrap = document.createElement("div");
+            lightWrap.className = "light-select-wrap";
+            const swatch = document.createElement("span");
+            swatch.className = "swatch";
+            swatch.style.backgroundColor = getLight(isFirst ? "beyaz" : row.isik).hex;
+            swatch.setAttribute("aria-hidden", "true");
+            const selLight = document.createElement("select");
+            selLight.id = "row-light-" + idx;
+            selLight.className = "row-select";
+            selLight.disabled = isFirst;
+            LIGHTS.forEach(function (lt) {
+              const opt = document.createElement("option");
+              opt.value = lt.id;
+              opt.textContent = lt.label;
+              if (lt.id === (isFirst ? "beyaz" : row.isik)) opt.selected = true;
+              selLight.appendChild(opt);
+            });
+            selLight.addEventListener("change", function () {
+              rows[idx].isik = selLight.value;
+              swatch.style.backgroundColor = getLight(selLight.value).hex;
+              renderOutputs();
+            });
+            lightWrap.appendChild(swatch);
+            lightWrap.appendChild(selLight);
+            fLight.appendChild(lLight);
+            fLight.appendChild(lightWrap);
+
+            // Delete button
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "del-btn";
+            delBtn.textContent = "Sil";
+            delBtn.setAttribute("aria-label", (idx + 1) + ". bölümü sil");
+            delBtn.disabled = isFirst;
+            delBtn.addEventListener("click", function () {
+              if (isFirst) return;
+              rows.splice(idx, 1);
+              renderRows();
+              renderOutputs();
+            });
+
+            wrap.appendChild(fTime);
+            wrap.appendChild(fExpr);
+            wrap.appendChild(fLight);
+            wrap.appendChild(delBtn);
+            rowsContainer.appendChild(wrap);
+          });
+        }
+
+        btnAddRow.addEventListener("click", function () {
+          const last = rows[rows.length - 1];
+          const sure = Number(inputSure.value) || 20;
+          const nextT = Math.min(Math.max(0, sure - 1.5), Number((last.t + 2.5).toFixed(1)));
+          const nextLight = LIGHTS.find(function (l) { return l.id !== last.isik && l.id !== "beyaz"; }) || LIGHTS[1];
+          const nextExpr = MOUTH_EXPRESSIONS.has(last.ifade) ? "kas_oynat" : "gulumseme";
+          rows.push({ t: nextT, ifade: nextExpr, isik: nextLight.id });
+          renderRows();
+          renderOutputs();
+        });
+
+        btnPreset20.addEventListener("click", function () {
+          inputSure.value = "20";
+          inputBpm.value = "104";
+          inputIlkVurus.value = "0";
+          rows = [
+            { t: 0, ifade: "notr", isik: "beyaz" },
+            { t: 2.3, ifade: "disli_gulumseme", isik: "kobalt" },
+            { t: 6.9, ifade: "kas_oynat", isik: "mor_cyan" },
+            { t: 9.2, ifade: "dil_cikar", isik: "turkuaz_pembe" },
+            { t: 11.5, ifade: "sinsi", isik: "magenta_yesil" },
+            { t: 13.8, ifade: "kizgin", isik: "kirmizi_mor" },
+            { t: 16.2, ifade: "gulumseme", isik: "sari" }
+          ];
+          renderRows();
+          renderOutputs();
+          announce("Örnek 20 saniye şablonu yüklendi.");
+        });
+
+        [inputSure, inputBpm, inputIlkVurus].forEach(function (inp) {
+          inp.addEventListener("input", renderOutputs);
+        });
+
+        btnDownloadJson.addEventListener("click", function () {
+          const content = jsonOutput.textContent || "";
+          const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "koreografi.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        renderRows();
+        renderOutputs();
+
+        // --- Script viewer (lazy fetch kafa_oynat.py) ---
+        const btnToggleScript = document.getElementById("btn-toggle-script");
+        const scriptViewer = document.getElementById("script-viewer");
+        const scriptCodeContent = document.getElementById("script-code-content");
+        let scriptLoaded = false;
+
+        btnToggleScript.addEventListener("click", function () {
+          const opening = scriptViewer.hidden;
+          scriptViewer.hidden = !opening;
+          btnToggleScript.setAttribute("aria-expanded", String(opening));
+          btnToggleScript.textContent = opening ? "Kodu gizle" : "Kodu göster";
+          if (opening && !scriptLoaded) {
+            fetch("/downloads/kafa-performans/kafa_oynat.py")
+              .then(function (r) { return r.text(); })
+              .then(function (txt) {
+                scriptCodeContent.textContent = txt;
+                scriptLoaded = true;
+              })
+              .catch(function () {
+                scriptCodeContent.textContent = "Dosya yüklenemedi. Betiği indir düğmesini kullanabilirsin.";
+              });
+          }
+        });
+
+        // --- FFmpeg -ss dynamic command ---
+        const inputSs = document.getElementById("input-ss");
+        const ffmpegDynamic = document.getElementById("code-ffmpeg-dynamic");
+
+        function updateFfmpeg() {
+          const raw = inputSs.value.trim();
+          const val = raw === "" || Number.isNaN(Number(raw)) || Number(raw) < 0 ? 0 : Number(raw);
+          ffmpegDynamic.textContent =
+            'ffmpeg -i rig.mp4 -i ai.mp4 -ss ' +
+            val +
+            ' -i muzik.mp3 -filter_complex "[0:v]scale=960:960,setsar=1[ust];[1:v]scale=960:960,setsar=1[alt];[ust][alt]vstack=inputs=2,pad=1080:1920:60:0:black[v]" -map "[v]" -map 2:a -shortest -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k final.mp4';
+        }
+
+        inputSs.addEventListener("input", updateFfmpeg);
+        updateFfmpeg();
+      })();
+    </script>
+  </body>
+</html>
