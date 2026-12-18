@@ -31,22 +31,14 @@
         --card: #ffffff;
         --ink: #0b0b0c;
         --secondary: #4c4f57;
-        --muted: #6f7480;
-        --cobalt: #2f5bff;
-        --cobalt-hover: #244ae0;
-        --cobalt-soft: rgba(47, 91, 255, 0.1);
-        --cobalt-border: rgba(47, 91, 255, 0.22);
+        --muted: #7f838d;
+        --cobalt: #4f7cff;
+        --cobalt-dark: #3461eb;
         --chip: #e9ecf5;
-        --hairline: rgba(11, 11, 12, 0.09);
-        --code-bg: #12141a;
-        --code-head: #191c24;
-        --code-border: #262a36;
-        --code-text: #eef1f7;
-        --shadow-soft: 0 2px 14px rgba(11, 11, 12, 0.045);
-        --radius: 20px;
-        --radius-sm: 12px;
-        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        --hairline: rgba(11, 11, 12, 0.08);
+        --shadow-soft: 0 2px 12px rgba(11, 11, 12, 0.04);
+        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       }
 
       *,
@@ -57,132 +49,154 @@
 
       html {
         scroll-behavior: smooth;
-        background-color: var(--bg);
+        background: var(--bg);
         color: var(--ink);
         font-family: var(--font-sans);
         font-size: 16px;
-        line-height: 1.6;
-        -webkit-text-size-adjust: 100%;
+        line-height: 1.55;
       }
 
       body {
         margin: 0;
-        background-color: var(--bg);
+        background: var(--bg);
         color: var(--ink);
-        min-height: 100dvh;
         -webkit-font-smoothing: antialiased;
       }
 
-      a {
-        color: var(--cobalt);
-        text-underline-offset: 3px;
-      }
-
       :where(a, button):focus-visible {
-        outline: 2px solid var(--cobalt);
+        outline: 2px solid var(--cobalt-dark);
         outline-offset: 2px;
       }
 
-      .visually-hidden:where(:not(:focus-within, :active)) {
-        position: absolute !important;
-        clip-path: inset(50%) !important;
-        overflow: hidden !important;
-        width: 1px !important;
-        height: 1px !important;
-        margin: -1px !important;
-        padding: 0 !important;
-        border: 0 !important;
-        white-space: nowrap !important;
-      }
-
-      .skip-link {
-        position: fixed;
-        top: 12px;
-        left: 12px;
-        z-index: 100;
-        background: var(--cobalt);
-        color: #ffffff;
-        padding: 10px 14px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: 600;
-      }
-
-      .container {
-        width: 100%;
-        max-width: 760px;
+      .topbar {
+        max-width: 1060px;
         margin: 0 auto;
-        padding: 24px 16px 64px;
+        padding: 16px 18px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 15px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--cobalt);
+      }
+
+      .keyword-pill {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--chip);
+        color: var(--cobalt-dark);
+      }
+
+      .shell {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 8px 16px 64px;
       }
 
       @media (min-width: 640px) {
-        .container {
-          padding: 40px 24px 84px;
+        .topbar,
+        .shell {
+          padding-left: 24px;
+          padding-right: 24px;
         }
-      }
-
-      section {
-        margin-top: 36px;
-      }
-
-      section:first-of-type {
-        margin-top: 0;
       }
 
       .bento-card {
         background: var(--card);
         border: 1px solid var(--hairline);
-        border-radius: var(--radius);
+        border-radius: 20px;
         box-shadow: var(--shadow-soft);
       }
 
-      h1 {
-        margin: 0;
-        font-size: clamp(1.9rem, 7vw, 2.85rem);
-        font-weight: 800;
-        line-height: 1.1;
-        letter-spacing: -0.035em;
-        color: var(--ink);
+      .section {
+        margin-top: 28px;
       }
 
-      h2 {
-        margin: 0 0 14px;
-        font-size: clamp(1.35rem, 4.5vw, 1.7rem);
-        font-weight: 800;
-        line-height: 1.22;
-        letter-spacing: -0.025em;
-        color: var(--ink);
-      }
-
-      h3 {
-        margin: 0 0 8px;
-        font-size: 1.0625rem;
-        font-weight: 700;
-        line-height: 1.3;
-        color: var(--ink);
-      }
-
-      p {
+      .section-title {
         margin: 0 0 12px;
+        font-size: clamp(1.25rem, 3vw, 1.55rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+
+      .section-desc {
+        margin: 0 0 14px;
+        font-size: 15px;
         color: var(--secondary);
       }
 
-      p:last-child {
-        margin-bottom: 0;
+      .hero {
+        padding: 22px;
       }
 
-      strong {
-        color: var(--ink);
-        font-weight: 700;
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        align-items: center;
       }
 
-      code {
-        font-family: var(--font-mono);
-        font-size: 0.875em;
-        background: var(--chip);
-        color: var(--ink);
-        border-radius: 6px;
-        padding: 2px 6px;
+      @media (min-width: 820px) {
+        .hero {
+          padding: 30px;
+        }
+        .hero-grid {
+          grid-template-columns: 1.25fr 290px;
+          gap: 32px;
+        }
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--cobalt-dark);
+        background: rgba(79, 124, 255, 0.12);
+        border: 1px solid rgba(79, 124, 255, 0.24);
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.7rem, 4.4vw, 2.45rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.12;
+      }
+
+      .hero-sub {
+        margin: 0 0 18px;
+        font-size: 15.5px;
+        color: var(--secondary);
+        max-width: 54ch;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
       }
 
       .btn {
@@ -190,82 +204,76 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        min-height: 46px;
+        min-height: 44px;
         padding: 10px 18px;
         border-radius: 999px;
-        border: 1px solid transparent;
         font-family: inherit;
-        font-size: 0.9375rem;
+        font-size: 14.5px;
         font-weight: 700;
-        line-height: 1.2;
         text-decoration: none;
         cursor: pointer;
-        transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+        border: 1px solid transparent;
       }
 
       .btn-primary {
-        background: var(--cobalt);
+        background: var(--cobalt-dark);
         color: #ffffff;
       }
 
       .btn-primary:hover {
-        background: var(--cobalt-hover);
-        color: #ffffff;
+        background: #2851d8;
       }
 
-      .btn-secondary {
+      .btn-outline {
         background: var(--card);
         color: var(--ink);
         border-color: var(--hairline);
       }
 
-      .btn-secondary:hover {
+      .btn-outline:hover {
         background: var(--chip);
+      }
+
+      .mini-steps {
+        display: grid;
+        gap: 8px;
+        padding-top: 16px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .mini-step {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 14.5px;
+        color: var(--secondary);
+      }
+
+      .mini-num {
+        flex-shrink: 0;
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: var(--chip);
+        color: var(--cobalt-dark);
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .director {
+        margin: 12px 0 0;
+        font-size: 14.5px;
+        font-weight: 700;
         color: var(--ink);
       }
 
-      /* 1. Hero */
-      .hero-card {
-        padding: 22px;
-      }
-
-      @media (min-width: 640px) {
-        .hero-card {
-          padding: 28px;
-        }
-      }
-
-      .pill-tag {
-        display: inline-flex;
-        align-items: center;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: var(--cobalt-soft);
-        border: 1px solid var(--cobalt-border);
-        color: var(--cobalt);
-        font-size: 0.8125rem;
-        font-weight: 700;
-        margin-bottom: 14px;
-      }
-
-      .hero-lead {
-        margin-top: 12px;
-        font-size: 1.03125rem;
-        color: var(--secondary);
-        max-width: 58ch;
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 18px;
-      }
-
-      .video-wrap {
-        margin: 24px auto 0;
+      .video-col {
         width: 100%;
-        max-width: 340px;
+        max-width: 290px;
+        margin: 0 auto;
       }
 
       .video-frame {
@@ -288,74 +296,30 @@
         display: block;
       }
 
-      .sound-toggle {
+      .sound-pill {
         position: absolute;
-        right: 12px;
-        bottom: 12px;
-        z-index: 3;
-        min-height: 36px;
-        padding: 6px 13px;
+        right: 10px;
+        bottom: 10px;
+        z-index: 2;
+        min-height: 34px;
+        padding: 5px 11px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.25);
         background: rgba(11, 11, 12, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.22);
         color: #ffffff;
         font-family: inherit;
-        font-size: 0.8125rem;
+        font-size: 12.5px;
         font-weight: 600;
         cursor: pointer;
       }
 
-      .video-caption {
-        margin-top: 10px;
+      .video-hint {
+        margin: 8px 0 0;
         text-align: center;
-        font-size: 0.875rem;
+        font-size: 12.5px;
         color: var(--muted);
       }
 
-      /* 2. How it works */
-      .steps-3 {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      @media (min-width: 640px) {
-        .steps-3 {
-          grid-template-columns: repeat(3, 1fr);
-        }
-      }
-
-      .step-card {
-        padding: 18px;
-      }
-
-      .step-num {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 999px;
-        background: var(--cobalt-soft);
-        color: var(--cobalt);
-        font-size: 0.875rem;
-        font-weight: 800;
-        margin-bottom: 10px;
-      }
-
-      .director-callout {
-        margin-top: 12px;
-        padding: 15px 18px;
-        border-radius: var(--radius-sm);
-        background: var(--card);
-        border: 1px solid var(--hairline);
-        border-left: 4px solid var(--cobalt);
-        color: var(--ink);
-        font-weight: 700;
-        font-size: 1.03125rem;
-      }
-
-      /* 3. Rig Download Card + Preview */
       .rig-card {
         padding: 20px;
         display: grid;
@@ -364,14 +328,14 @@
         align-items: center;
       }
 
-      @media (min-width: 600px) {
+      @media (min-width: 640px) {
         .rig-card {
-          grid-template-columns: 220px 1fr;
-          padding: 24px;
+          grid-template-columns: 180px 1fr;
+          padding: 22px;
         }
       }
 
-      .rig-preview {
+      .rig-thumb {
         width: 100%;
         aspect-ratio: 1 / 1;
         border-radius: 14px;
@@ -380,7 +344,7 @@
         border: 1px solid var(--hairline);
       }
 
-      .rig-preview img {
+      .rig-thumb img {
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -388,213 +352,273 @@
       }
 
       .rig-meta {
-        display: inline-flex;
-        align-items: center;
-        padding: 4px 10px;
+        display: inline-block;
+        padding: 3px 10px;
         border-radius: 999px;
         background: var(--chip);
-        color: var(--ink);
-        font-size: 0.8125rem;
+        font-size: 12.5px;
         font-weight: 700;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
       }
 
-      .rig-actions {
-        margin-top: 16px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
+      .rig-title {
+        margin: 0 0 6px;
+        font-size: 1.15rem;
+        font-weight: 800;
       }
 
-      /* 4. Prompts */
+      .rig-desc {
+        margin: 0 0 14px;
+        font-size: 14.5px;
+        color: var(--secondary);
+      }
+
+      .prompts-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      @media (min-width: 860px) {
+        .prompts-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
       .prompt-card {
-        padding: 20px;
-        margin-bottom: 14px;
+        padding: 18px;
       }
 
-      .prompt-card:last-child {
-        margin-bottom: 0;
+      .prompt-title {
+        margin: 0 0 4px;
+        font-size: 1rem;
+        font-weight: 800;
       }
 
-      .code-block {
-        margin: 12px 0;
-        background: var(--code-bg);
-        border: 1px solid var(--code-border);
-        border-radius: var(--radius-sm);
+      .prompt-sub {
+        margin: 0 0 10px;
+        font-size: 13.5px;
+        color: var(--secondary);
+      }
+
+      .codebox {
+        border-radius: 12px;
         overflow: hidden;
+        background: #12141a;
+        border: 1px solid #262a36;
+        margin: 6px 0 10px;
       }
 
-      .code-header {
+      .codebox-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        padding: 8px 12px;
-        background: var(--code-head);
-        border-bottom: 1px solid var(--code-border);
+        padding: 7px 12px;
+        background: #191c24;
+        border-bottom: 1px solid #262a36;
       }
 
-      .code-label {
-        font-size: 0.8125rem;
+      .codebox-lang {
+        font-size: 12px;
         font-weight: 600;
         color: #9ca3b5;
       }
 
       .copy-btn {
-        min-height: 32px;
-        padding: 4px 12px;
-        border-radius: 8px;
-        border: 1px solid #383e4f;
-        background: #222633;
+        min-height: 30px;
+        padding: 4px 10px;
+        border-radius: 7px;
+        background: #232734;
+        border: 1px solid #363c4d;
         color: #ffffff;
         font-family: inherit;
-        font-size: 0.8125rem;
+        font-size: 12px;
         font-weight: 600;
         cursor: pointer;
       }
 
-      .copy-btn:hover {
-        border-color: var(--cobalt);
-      }
-
       .copy-btn[data-copied="true"] {
-        background: var(--cobalt);
-        border-color: var(--cobalt);
-        color: #ffffff;
+        background: var(--cobalt-dark);
+        border-color: var(--cobalt-dark);
       }
 
-      .code-block pre {
+      .codebox pre {
         margin: 0;
-        padding: 14px;
+        padding: 12px;
         overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
       }
 
-      .code-block pre code {
+      .codebox code {
         display: block;
-        background: transparent;
-        padding: 0;
-        border-radius: 0;
-        font-size: 0.84375rem;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
         line-height: 1.55;
         white-space: pre;
-        color: var(--code-text);
+        color: #eef1f7;
       }
 
-      .prompt-note {
-        font-size: 0.9375rem;
+      .note {
+        margin: 0;
+        font-size: 13.5px;
         color: var(--muted);
       }
 
-      /* 5. Model Recommendations */
-      .model-list {
+      .note code,
+      .model-desc code {
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+        background: var(--chip);
+        color: var(--ink);
+        padding: 1px 5px;
+        border-radius: 5px;
+      }
+
+      .models-grid {
         display: grid;
         grid-template-columns: 1fr;
         gap: 12px;
-        margin-top: 14px;
+      }
+
+      @media (min-width: 720px) {
+        .models-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
       }
 
       .model-card {
-        padding: 18px 20px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
       }
 
       .model-head {
         display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
-        gap: 6px;
-        margin-bottom: 6px;
+        gap: 8px;
       }
 
-      .model-type {
-        font-size: 0.8125rem;
-        font-weight: 600;
-        color: var(--cobalt);
-        background: var(--cobalt-soft);
-        padding: 3px 9px;
-        border-radius: 999px;
-      }
-
-      .model-settings {
-        margin-top: 10px;
-        padding-top: 10px;
-        border-top: 1px solid var(--hairline);
-        font-size: 0.875rem;
-        color: var(--muted);
-      }
-
-      .model-settings strong {
-        color: var(--ink);
-      }
-
-      .cost-note {
-        margin-top: 14px;
-        padding: 15px 18px;
-        border-radius: var(--radius-sm);
-        background: #fff9e8;
-        border: 1px solid #ead28a;
-        color: #5b450c;
-        font-size: 0.9375rem;
-      }
-
-      /* 6. Rules */
-      .rules-box {
-        padding: 20px 22px;
-      }
-
-      .rules-box ul {
+      .model-name {
         margin: 0;
-        padding-left: 20px;
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      .model-pill {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--cobalt-dark);
+        background: rgba(79, 124, 255, 0.1);
+        padding: 2px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .model-desc {
+        margin: 0;
+        font-size: 14px;
         color: var(--secondary);
       }
 
-      .rules-box li {
-        margin-bottom: 8px;
+      .model-set {
+        margin: 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--hairline);
+        font-size: 13px;
+        color: var(--muted);
       }
 
-      .rules-box li:last-child {
-        margin-bottom: 0;
+      .model-set strong {
+        color: var(--ink);
       }
 
-      /* 7. Footer */
-      footer {
-        margin-top: 44px;
-        padding-top: 22px;
+      .tip-bar {
+        margin-top: 12px;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: #fff9e8;
+        border: 1px solid #ead28a;
+        color: #5b450c;
+        font-size: 14px;
+      }
+
+      .bottom-card {
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .rules-inline {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+        color: var(--secondary);
+      }
+
+      .rules-inline li {
+        margin-bottom: 4px;
+      }
+
+      .footer-row {
+        padding-top: 14px;
         border-top: 1px solid var(--hairline);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-      }
-
-      .footer-note {
-        margin: 0;
-        color: var(--secondary);
+        gap: 10px;
+        font-size: 14.5px;
         font-weight: 600;
+        color: var(--secondary);
       }
     </style>
   </head>
   <body>
-    <a class="skip-link visually-hidden" href="#ana-icerik">İçeriğe geç</a>
-    <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Burak Öksüz</span>
+      </a>
+      <span class="keyword-pill">#KAFA</span>
+    </header>
 
-    <main id="ana-icerik" class="container" tabindex="-1">
-      <!-- 1. GİRİŞ -->
-      <section aria-labelledby="hero-heading">
-        <div class="bento-card hero-card">
-          <span class="pill-tag">Kafa Performans</span>
-          <h1 id="hero-heading">Kafayı sen oynat, yüzü yapay zekâ</h1>
-          <p class="hero-lead">
-            Blender'da 3B kuklayı müziğine göre oynat, Reference to Video modeli aynı mimikleri gerçekçi bir yüze çevirsin.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#indirme">Hazır rig'i indir (17 MB)</a>
-            <a class="btn btn-secondary" href="#promptlar">Promptlara geç</a>
+    <main class="shell">
+      <section class="bento-card hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div>
+            <span class="badge">Kafa Performans · Hazır Rig + Promptlar</span>
+            <h1 id="hero-title">Kafayı sen oynat, yüzü yapay zekâ</h1>
+            <p class="hero-sub">
+              Blender'da 3B kuklayı müziğine göre oynat, Reference to Video modeli aynı mimikleri gerçekçi bir yüze çevirsin.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/downloads/kafa-performans/kafa.blend" download="kafa.blend">
+                kafa.blend İndir (17 MB)
+              </a>
+              <a class="btn btn-outline" href="#promptlar">Promptlara geç</a>
+            </div>
+
+            <div class="mini-steps">
+              <div class="mini-step">
+                <span class="mini-num">1</span>
+                <span>Blender kafasını indir, müziğine göre oynat ve videosunu al (720x720, 24 fps, sessiz).</span>
+              </div>
+              <div class="mini-step">
+                <span class="mini-num">2</span>
+                <span>Karakterin yüz fotoğrafını üret. Kurgusal bir yüz olsun.</span>
+              </div>
+              <div class="mini-step">
+                <span class="mini-num">3</span>
+                <span>Yüz fotoğrafını ve Blender videosunu bir Reference to Video modeline aşağıdaki promptla gönder.</span>
+              </div>
+            </div>
+            <p class="director">Yönetmen sensin, yapay zekâ oyuncu.</p>
           </div>
 
-          <div class="video-wrap">
+          <div class="video-col">
             <div
               class="video-frame"
               id="demo-video-frame"
@@ -614,81 +638,51 @@
               >
                 <source src="/video/kafa-performans.mp4" type="video/mp4" />
               </video>
-              <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false">
+              <button type="button" class="sound-pill" id="sound-toggle" aria-pressed="false">
                 Ses kapalı
               </button>
             </div>
-            <p class="video-caption">Sessiz döngüde oynar. Sesi açmak için videoya dokun.</p>
+            <p class="video-hint">Sessiz döngüde oynar. Sesi açmak için dokun.</p>
           </div>
         </div>
       </section>
 
-      <!-- 2. NASIL ÇALIŞIYOR -->
-      <section aria-labelledby="nasil-heading">
-        <h2 id="nasil-heading">Nasıl çalışıyor?</h2>
-        <div class="steps-3">
-          <article class="bento-card step-card">
-            <span class="step-num">1</span>
-            <h3>Blender kafasını oynat</h3>
-            <p>Blender kafasını indir, müziğine göre oynat ve videosunu al (720x720, 24 fps, sessiz).</p>
-          </article>
-          <article class="bento-card step-card">
-            <span class="step-num">2</span>
-            <h3>Yüz fotoğrafını üret</h3>
-            <p>Karakterin yüz fotoğrafını üret. Kurgusal bir yüz olsun.</p>
-          </article>
-          <article class="bento-card step-card">
-            <span class="step-num">3</span>
-            <h3>Video modeline gönder</h3>
-            <p>Yüz fotoğrafını ve Blender videosunu bir Reference to Video modeline, aşağıdaki promptla gönder.</p>
-          </article>
-        </div>
-        <div class="director-callout">Yönetmen sensin, yapay zekâ oyuncu.</div>
-      </section>
-
-      <!-- 3. İNDİRME KARTI -->
-      <section id="indirme" aria-labelledby="indirme-heading">
-        <h2 id="indirme-heading">Hazır Blender rig'i</h2>
+      <section id="indirme" class="section" aria-labelledby="rig-heading">
+        <h2 id="rig-heading" class="section-title">Hazır Blender rig'i</h2>
         <article class="bento-card rig-card">
-          <div class="rig-preview">
+          <div class="rig-thumb">
             <img
               src="/images/kafa-performans-rig.png"
-              alt="Blender ARKit uyumlu 3B kafa rig önizlemesi"
+              alt="ARKit uyumlu 3B kafa rig önizlemesi"
               loading="lazy"
               decoding="async"
             />
           </div>
           <div>
             <span class="rig-meta">kafa.blend · 17 MB</span>
-            <h3>ARKit uyumlu 3B kafa</h3>
-            <p>
-              ARKit uyumlu, dişli ve dilli 3B kafa. Blender'da açıp yüz ifadelerini istediğin gibi oynat.
+            <h3 class="rig-title">ARKit uyumlu, dişli ve dilli 3B kafa</h3>
+            <p class="rig-desc">
+              Blender'da açıp yüz ifadelerini istediğin gibi oynat. Sayfa açılırken yüklenmez, sadece düğmeye basınca iner.
             </p>
-            <div class="rig-actions">
-              <a
-                class="btn btn-primary"
-                href="/downloads/kafa-performans/kafa.blend"
-                download="kafa.blend"
-              >
-                kafa.blend indir (17 MB)
-              </a>
-            </div>
+            <a class="btn btn-primary" href="/downloads/kafa-performans/kafa.blend" download="kafa.blend">
+              kafa.blend İndir (17 MB)
+            </a>
           </div>
         </article>
       </section>
 
-      <!-- 4. PROMPT BÖLÜMÜ -->
-      <section id="promptlar" aria-labelledby="promptlar-heading">
-        <h2 id="promptlar-heading">Promptlar</h2>
-
-        <article class="bento-card prompt-card">
-          <h3>Video modeli promptu</h3>
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-label">Reference to Video</span>
-              <button type="button" class="copy-btn" data-copy-target="code-video-prompt">Kopyala</button>
-            </div>
-            <pre><code id="code-video-prompt">Use @Image1 as the first frame and as the person's identity and entire look.
+      <section id="promptlar" class="section" aria-labelledby="promptlar-heading">
+        <h2 id="promptlar-heading" class="section-title">Promptlar</h2>
+        <div class="prompts-grid">
+          <article class="bento-card prompt-card">
+            <h3 class="prompt-title">Video modeli promptu</h3>
+            <p class="prompt-sub">Reference to Video modeline yüz fotoğrafı ve Blender videosuyla ver.</p>
+            <div class="codebox">
+              <div class="codebox-bar">
+                <span class="codebox-lang">Reference to Video</span>
+                <button type="button" class="copy-btn" data-copy-target="code-video-prompt">Kopyala</button>
+              </div>
+              <pre><code id="code-video-prompt">Use @Image1 as the first frame and as the person's identity and entire look.
 Treat @Video1 as a motion capture reference only. Copy every facial expression exactly, frame for frame:
 eyebrows, eyelids, blinks, eye direction, cheeks, mouth shape, teeth, tongue, jaw and head rotation,
 with the same timing, the same intensity and the same order. Do not add, skip, soften or reorder any expression.
@@ -699,144 +693,134 @@ no grid floor.
 1:1, single continuous take, locked camera, same framing as @Image1. Photoreal skin with natural creasing,
 real teeth and tongue, natural human eyes, hair moving naturally with the head. No text, no subtitles,
 no other people.</code></pre>
-          </div>
-          <p class="prompt-note">
-            Model girdileri <code>@Image1</code> ve <code>@Video1</code> diye anmıyorsa bu adları modelin kullandığı adla değiştir (<code>Image 1</code>, <code>Video 1</code> ya da <code>the reference image</code>, <code>the reference video</code>).
-          </p>
-        </article>
-
-        <article class="bento-card prompt-card">
-          <h3>Yüz fotoğrafı promptu</h3>
-          <p>Blender videosunun ilk karesini görsel modele verip kullanılır.</p>
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-label">Görsel üretim</span>
-              <button type="button" class="copy-btn" data-copy-target="code-face-prompt">Kopyala</button>
             </div>
-            <pre><code id="code-face-prompt">Use the image only as a composition and pose reference: a 3D head, front-facing, centered, head and upper
+            <p class="note">
+              Model girdileri <code>@Image1</code> ve <code>@Video1</code> diye anmıyorsa bu adları modelin kullandığı adla değiştir (<code>Image 1</code>, <code>Video 1</code> ya da <code>the reference image</code>, <code>the reference video</code>).
+            </p>
+          </article>
+
+          <article class="bento-card prompt-card">
+            <h3 class="prompt-title">Yüz fotoğrafı promptu</h3>
+            <p class="prompt-sub">Blender videosunun ilk karesini görsel modele verip kullanılır.</p>
+            <div class="codebox">
+              <div class="codebox-bar">
+                <span class="codebox-lang">Görsel üretim</span>
+                <button type="button" class="copy-btn" data-copy-target="code-face-prompt">Kopyala</button>
+              </div>
+              <pre><code id="code-face-prompt">Use the image only as a composition and pose reference: a 3D head, front-facing, centered, head and upper
 shoulders, neutral closed-mouth expression, eyes looking straight into the lens. Replace the 3D head with a
 photoreal fictional {KİŞİ} in exactly the same pose, framing, head size, eye line and camera distance.
 Look: {GÖRÜNÜŞ}.
 Photoreal skin with natural pores and creasing, natural human eyes, 85mm lens look, plain dark backdrop,
 soft white light from above. Square 1:1, no text, no watermark, no wireframe, no clay, no 3D render look.</code></pre>
-          </div>
-          <p class="prompt-note">
-            <code>{KİŞİ}</code> yerine <code>woman</code>, <code>man</code> gibi; <code>{GÖRÜNÜŞ}</code> yerine saç, göz, ten ve kıyafet tarifini yaz. Gerçek bir kişinin fotoğrafını kullanma.
-          </p>
-        </article>
+            </div>
+            <p class="note">
+              <code>{KİŞİ}</code> yerine <code>woman</code>, <code>man</code> gibi; <code>{GÖRÜNÜŞ}</code> yerine saç, göz, ten ve kıyafet tarifini yaz. Gerçek bir kişinin fotoğrafını kullanma.
+            </p>
+          </article>
+        </div>
       </section>
 
-      <!-- 5. MODEL ÖNERİLERİ -->
-      <section id="modeller" aria-labelledby="modeller-heading">
-        <h2 id="modeller-heading">Model önerileri</h2>
-        <p>
+      <section id="modeller" class="section" aria-labelledby="modeller-heading">
+        <h2 id="modeller-heading" class="section-title">Model önerileri</h2>
+        <p class="section-desc">
           Hepsi bir yüz fotoğrafı ve bir hareket videosunu birlikte alan Reference to Video modelleri. Ses üretimini kapat, müziği sonra kendin ekle.
         </p>
 
-        <div class="model-list">
+        <div class="models-grid">
           <article class="bento-card model-card">
-            <div class="model-head">
-              <h3>Meta Muse Video 2</h3>
-              <span class="model-type">Reference to Video</span>
+            <div>
+              <div class="model-head">
+                <h3 class="model-name">Meta Muse Video 2</h3>
+                <span class="model-pill">Reference to Video</span>
+              </div>
+              <p class="model-desc">Bu format için denenmiş model. Zamanlamayı ve ifade sırasını iyi koruyor.</p>
             </div>
-            <p>Bu format için denenmiş model. Zamanlamayı ve ifade sırasını iyi koruyor.</p>
-            <div class="model-settings">
-              <strong>Ayar:</strong> 1:1, 720p, süre Blender videosuyla aynı. Girdi videosu 720x720 ve 24 fps olmalı.
-            </div>
+            <p class="model-set"><strong>Ayar:</strong> 1:1, 720p, süre Blender videosuyla aynı. Girdi videosu 720x720 ve 24 fps olmalı.</p>
           </article>
 
           <article class="bento-card model-card">
-            <div class="model-head">
-              <h3>Seedance 2.5</h3>
-              <span class="model-type">Reference to Video</span>
+            <div>
+              <div class="model-head">
+                <h3 class="model-name">Seedance 2.5</h3>
+                <span class="model-pill">Reference to Video</span>
+              </div>
+              <p class="model-desc">
+                ByteDance'in modeli. Tek seferde 30 saniyeye kadar video. Gerçek insan yüzü kabul etmez, yapay zekâ ile üretilmiş yüz kullan. Aynı ailenin daha yeni 2.6 sürümü de var.
+              </p>
             </div>
-            <p>
-              ByteDance'in modeli. Tek seferde 30 saniyeye kadar video. Gerçek insan yüzü kabul etmez, yapay zekâ ile üretilmiş yüz kullan. Aynı ailenin daha yeni 2.6 sürümü de var.
-            </p>
-            <div class="model-settings">
-              <strong>Ayar:</strong> 1:1, 720p, generate audio kapalı, süre 4-30 sn.
-            </div>
+            <p class="model-set"><strong>Ayar:</strong> 1:1, 720p, generate audio kapalı, süre 4-30 sn.</p>
           </article>
 
           <article class="bento-card model-card">
-            <div class="model-head">
-              <h3>MAGI-2</h3>
-              <span class="model-type">Reference to Video</span>
+            <div>
+              <div class="model-head">
+                <h3 class="model-name">MAGI-2</h3>
+                <span class="model-pill">Reference to Video</span>
+              </div>
+              <p class="model-desc">
+                1080p çıktı veriyor. Promptta <code>@Image1</code> ve <code>@Video1</code> yerine <code>the reference image</code> ve <code>the reference video</code> yaz.
+              </p>
             </div>
-            <p>
-              1080p çıktı veriyor. Promptta <code>@Image1</code> ve <code>@Video1</code> yerine <code>the reference image</code> ve <code>the reference video</code> yaz.
-            </p>
-            <div class="model-settings">
-              <strong>Ayar:</strong> 1:1, generate audio kapalı, süre 4-30 sn.
-            </div>
+            <p class="model-set"><strong>Ayar:</strong> 1:1, generate audio kapalı, süre 4-30 sn.</p>
           </article>
 
           <article class="bento-card model-card">
-            <div class="model-head">
-              <h3>Kling O3 Pro</h3>
-              <span class="model-type">Video to Video Reference</span>
+            <div>
+              <div class="model-head">
+                <h3 class="model-name">Kling O3 Pro</h3>
+                <span class="model-pill">Video to Video Reference</span>
+              </div>
+              <p class="model-desc">Hareket videosu en fazla 10 saniye olabiliyor. Kısa denemeler için uygun.</p>
             </div>
-            <p>Hareket videosu en fazla 10 saniye olabiliyor. Kısa denemeler için uygun.</p>
-            <div class="model-settings">
-              <strong>Ayar:</strong> 1:1, süre 3-15 sn.
-            </div>
+            <p class="model-set"><strong>Ayar:</strong> 1:1, süre 3-15 sn.</p>
           </article>
 
           <article class="bento-card model-card">
-            <div class="model-head">
-              <h3>Wan 3.0</h3>
-              <span class="model-type">Reference to Video</span>
+            <div>
+              <div class="model-head">
+                <h3 class="model-name">Wan 3.0</h3>
+                <span class="model-pill">Reference to Video</span>
+              </div>
+              <p class="model-desc">Referans videosu toplamda en fazla 15 saniye. Promptta <code>Image1</code> ve <code>Video1</code> diye an.</p>
             </div>
-            <p>Referans videosu toplamda en fazla 15 saniye. Promptta <code>Image1</code> ve <code>Video1</code> diye an.</p>
-            <div class="model-settings">
-              <strong>Ayar:</strong> 1:1, 720P, audio kapalı.
-            </div>
+            <p class="model-set"><strong>Ayar:</strong> 1:1, 720P, audio kapalı.</p>
           </article>
         </div>
 
-        <div class="cost-note">
+        <div class="tip-bar">
           Video modelleri saniye başına ücretli. İlk denemeyi 5-8 saniyelik kısa bir parçayla yap, sonuç hoşuna giderse tam süreyi üret.
         </div>
       </section>
 
-      <!-- 6. KURALLAR -->
-      <section aria-labelledby="kurallar-heading">
-        <h2 id="kurallar-heading">Kurallar</h2>
-        <div class="bento-card rules-box">
-          <ul>
-            <li><strong>Kurgusal yüz kullan.</strong> Gerçek bir kişinin fotoğrafını kullanma.</li>
-            <li><strong>Yapay zekâ etiketini aç.</strong> Instagram'da "Yapay zekâ ile oluşturuldu", TikTok'ta "Yapay zekâ ile üretilen içerik" etiketini aç.</li>
-            <li><strong>Müzik telifsiz olsun.</strong> Kendi ürettiğin ya da kullanım izni olan bir parça seç.</li>
-          </ul>
+      <section class="section" aria-labelledby="kurallar-heading">
+        <div class="bento-card bottom-card">
+          <div>
+            <h2 id="kurallar-heading" class="section-title" style="margin-bottom: 8px;">Kurallar</h2>
+            <ul class="rules-inline">
+              <li>Kurgusal yüz kullan. Gerçek bir kişinin fotoğrafını kullanma.</li>
+              <li>Instagram'da "Yapay zekâ ile oluşturuldu", TikTok'ta "Yapay zekâ ile üretilen içerik" etiketini aç.</li>
+              <li>Müzik telifsiz olsun.</li>
+            </ul>
+          </div>
+          <div class="footer-row">
+            <span>Bu formatın yenileri için takipte kal.</span>
+            <a
+              class="btn btn-outline"
+              href="https://www.instagram.com/burakoksuz.tech/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram (@burakoksuz.tech)
+            </a>
+          </div>
         </div>
       </section>
-
-      <!-- 7. ALT BİLGİ -->
-      <footer>
-        <p class="footer-note">Bu formatın yenileri için takipte kal.</p>
-        <a
-          class="btn btn-secondary"
-          href="https://www.instagram.com/burakoksuz.tech/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Instagram (@burakoksuz.tech)
-        </a>
-      </footer>
     </main>
 
     <script>
       (function () {
         "use strict";
-
-        const liveStatus = document.getElementById("live-status");
-        function announce(msg) {
-          if (!liveStatus) return;
-          liveStatus.textContent = "";
-          window.setTimeout(function () {
-            liveStatus.textContent = msg;
-          }, 20);
-        }
 
         function selectElementText(el) {
           const range = document.createRange();
@@ -848,14 +832,18 @@ soft white light from above. Square 1:1, no text, no watermark, no wireframe, no
           }
         }
 
-        function copyFromElement(el, btn) {
+        document.addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-copy-target]");
+          if (!btn) return;
+          const el = document.getElementById(btn.getAttribute("data-copy-target"));
+          if (!el) return;
           const text = el.textContent || "";
+
           function markCopied() {
             const orig = btn.getAttribute("data-orig-label") || btn.textContent;
             btn.setAttribute("data-orig-label", orig);
             btn.textContent = "Kopyalandı";
             btn.setAttribute("data-copied", "true");
-            announce("Metin panoya kopyalandı.");
             window.setTimeout(function () {
               btn.textContent = orig;
               btn.removeAttribute("data-copied");
@@ -865,31 +853,15 @@ soft white light from above. Square 1:1, no text, no watermark, no wireframe, no
           if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
             navigator.clipboard.writeText(text).then(markCopied).catch(function () {
               selectElementText(el);
-              announce("Kopyalamak için seçili metni kullan.");
             });
           } else {
             selectElementText(el);
             try {
-              if (document.execCommand("copy")) {
-                markCopied();
-              } else {
-                announce("Kopyalamak için seçili metni kullan.");
-              }
-            } catch (_e) {
-              announce("Kopyalamak için seçili metni kullan.");
-            }
+              if (document.execCommand("copy")) markCopied();
+            } catch (_err) {}
           }
-        }
-
-        document.addEventListener("click", function (e) {
-          const btn = e.target.closest("[data-copy-target]");
-          if (!btn) return;
-          const targetId = btn.getAttribute("data-copy-target");
-          const el = document.getElementById(targetId);
-          if (el) copyFromElement(el, btn);
         });
 
-        // Mobile-safe autoplay + tap to unmute
         const demoFrame = document.getElementById("demo-video-frame");
         const demoVideo = document.getElementById("demo-video");
         const soundToggle = document.getElementById("sound-toggle");
@@ -899,9 +871,7 @@ soft white light from above. Square 1:1, no text, no watermark, no wireframe, no
           if (!demoVideo) return;
           demoVideo.muted = !soundOn;
           const p = demoVideo.play();
-          if (p && typeof p.catch === "function") {
-            p.catch(function () {});
-          }
+          if (p && typeof p.catch === "function") p.catch(function () {});
         }
 
         ensurePlay();
@@ -925,13 +895,6 @@ soft white light from above. Square 1:1, no text, no watermark, no wireframe, no
           demoFrame.addEventListener("click", function (e) {
             if (e.target === soundToggle) return;
             toggleSound();
-          });
-          demoFrame.addEventListener("keydown", function (e) {
-            if (e.key === "Enter") toggleSound();
-            if (e.key === " ") e.preventDefault();
-          });
-          demoFrame.addEventListener("keyup", function (e) {
-            if (e.key === " ") toggleSound();
           });
         }
         if (soundToggle) {
