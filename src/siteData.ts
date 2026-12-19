@@ -176,7 +176,7 @@ export const DOWNLOADS: DownloadResource[] = [
     category: 'Rehber',
     format: 'İnteraktif Rehber · CLI · .md',
     size: '4,9 KB',
-    desc: 'Açık kaynak yapay zeka güvenlik ajanı Shannon (KeygraphHQ/shannon) ile yalnızca yerel test ortamında kanıtlı sızma testi kurulumu, maliyet karşılaştırması ve indirilebilir Evrensel AI Rehberi (.md).',
+    desc: 'Açık kaynak yapay zeka güvenlik ajanı Shannon (KeygraphHQ/shannon) ile yalnızca yerel test ortamında kanıtlı sızma testi kurulumu, maliyet karşılaştırması ve indirilebilir MD dokümanı.',
     fileUrl: '/downloads/shannon-kurulum-rehberi.md',
     fileName: 'shannon-kurulum-rehberi.md',
     cover: '/kapaklar/yapay-zeka-rolleri.jpg',

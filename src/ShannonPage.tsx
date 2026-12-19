@@ -218,9 +218,16 @@ export default function ShannonPage({ onBackHome }: ShannonPageProps) {
         </p>
 
         <div className="shannon-cta-row">
+          <a
+            href={GUIDE_MD_URL}
+            download={GUIDE_MD_FILENAME}
+            className="bento-btn-primary shannon-cta-btn"
+          >
+            <Download size={16} aria-hidden="true" /> MD Dokümanını İndir
+          </a>
           <button
             type="button"
-            className="bento-btn-primary shannon-cta-btn"
+            className="shannon-cta-btn shannon-btn-outline"
             onClick={() => scrollTo('shannon-kurulum')}
           >
             <Terminal size={16} aria-hidden="true" /> Kurulum Komutlarına Git
@@ -484,7 +491,7 @@ export default function ShannonPage({ onBackHome }: ShannonPageProps) {
         <div className="shannon-section-head">
           <span className="shannon-eyebrow">KAYNAKLAR &amp; DOSYALAR</span>
           <h2 id="shannon-links-title" className="shannon-section-title">
-            Bağlantılar ve Evrensel AI Rehberi
+            Bağlantılar ve Kurulum Dokümanı
           </h2>
         </div>
 
@@ -511,7 +518,7 @@ export default function ShannonPage({ onBackHome }: ShannonPageProps) {
           </article>
 
           <article className="bento-card shannon-footer-card">
-            <h3 className="shannon-footer-title">Evrensel AI Rehberi (.md)</h3>
+            <h3 className="shannon-footer-title">Kurulum Dokümanı (.md)</h3>
             <p className="shannon-footer-desc">
               Dosyayı indirip doğrudan Claude Code, OpenAI Codex CLI, Google Antigravity veya Cursor
               sohbetine atarak güvenli yerel kurulumu ajanına yaptırabilirsin.
@@ -526,7 +533,7 @@ export default function ShannonPage({ onBackHome }: ShannonPageProps) {
               download={GUIDE_MD_FILENAME}
               className="bento-btn-primary shannon-link-btn"
             >
-              <Download size={15} aria-hidden="true" /> Rehberi İndir (.md)
+              <Download size={15} aria-hidden="true" /> MD Dokümanını İndir
             </a>
           </article>
         </div>

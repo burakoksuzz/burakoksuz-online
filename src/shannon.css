@@ -132,6 +132,17 @@
   transform: scale(0.985);
 }
 
+.shannon-btn-outline {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+
+.shannon-btn-outline:hover {
+  background: var(--chip);
+  border-color: rgba(79, 124, 255, 0.35);
+}
+
 .shannon-btn-danger-outline {
   background: #fff5f5;
   color: #b91c1c;
