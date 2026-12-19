@@ -1,0 +1,744 @@
+/* 3 Katmanli Site Kurulum Rehberi (#SITE) - Electric Cobalt / Bone Bento Design System */
+
+.sk-page {
+  padding-bottom: 72px;
+}
+
+.sk-section {
+  margin-top: 28px;
+  scroll-margin-top: 24px;
+}
+
+.sk-section-head {
+  margin-bottom: 14px;
+}
+
+.sk-section-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cobalt-dark);
+  margin-bottom: 6px;
+}
+
+.sk-section-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.sk-section-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--secondary);
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+/* Inline code */
+.sk-page p code,
+.sk-page li code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.87em;
+  background: var(--chip);
+  color: var(--ink);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* 1. HERO */
+.sk-hero {
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 820px) {
+  .sk-hero {
+    padding: 34px 36px;
+  }
+}
+
+.sk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.11);
+  border: 1px solid rgba(79, 124, 255, 0.24);
+  margin-bottom: 16px;
+}
+
+.sk-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  flex-shrink: 0;
+}
+
+.sk-hero-title {
+  margin: 0 0 14px;
+  font-size: clamp(1.75rem, 4.8vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  line-height: 1.1;
+  color: var(--ink);
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.sk-hero-sub {
+  margin: 0 0 22px;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--secondary);
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+
+.sk-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sk-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 11px 19px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sk-cta-btn:active {
+  transform: scale(0.98);
+}
+
+.sk-cta-btn:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.sk-btn-primary {
+  background: var(--ink);
+  color: #ffffff;
+  border: 1px solid var(--ink);
+  box-shadow: 0 4px 14px rgba(11, 11, 12, 0.12);
+}
+
+.sk-btn-primary:hover {
+  background: var(--cobalt-dark);
+  border-color: var(--cobalt-dark);
+  transform: translateY(-1px);
+}
+
+.sk-btn-secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+
+.sk-btn-secondary:hover {
+  background: var(--chip);
+  border-color: rgba(79, 124, 255, 0.4);
+  color: var(--cobalt-dark);
+}
+
+.sk-btn-secondary[data-copied] {
+  background: rgba(59, 196, 94, 0.12);
+  border-color: rgba(59, 196, 94, 0.4);
+  color: #166534;
+}
+
+.sk-btn-secondary[data-failed] {
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #991b1b;
+}
+
+@media (max-width: 520px) {
+  .sk-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sk-cta-btn {
+    width: 100%;
+  }
+}
+
+/* Visually hidden live region when status is also reflected on button */
+.sk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 2. 3 KATMANLI MIMARI - 4 KART */
+.sk-layers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .sk-layers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sk-layer-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  transition: transform 0.22s var(--ease-out), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sk-layer-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(79, 124, 255, 0.32);
+  box-shadow: var(--shadow-hover);
+}
+
+.sk-layer-card--optional {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fd 100%);
+  border-style: dashed;
+  border-color: rgba(79, 124, 255, 0.3);
+}
+
+.sk-layer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sk-layer-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.11);
+}
+
+.sk-layer-card--optional .sk-layer-tag {
+  color: var(--secondary);
+  background: var(--chip);
+}
+
+.sk-layer-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--secondary);
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.sk-layer-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.sk-layer-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--secondary);
+  text-wrap: pretty;
+  flex: 1;
+}
+
+.sk-layer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+
+.sk-repo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  max-width: 100%;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.sk-repo-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sk-repo-pill:hover,
+.sk-repo-pill:focus-visible {
+  color: var(--cobalt-dark);
+  border-color: rgba(79, 124, 255, 0.45);
+  background: rgba(79, 124, 255, 0.08);
+}
+
+.sk-footnote {
+  margin: 12px 2px 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* 3. KURULUM KOMUTLARI & 4. URETIM PROMPTU */
+.sk-code-card {
+  padding: 20px;
+}
+
+@media (min-width: 820px) {
+  .sk-code-card {
+    padding: 24px;
+  }
+}
+
+.sk-cmd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sk-codebox {
+  border-radius: 14px;
+  background: #101218;
+  color: #edf1ff;
+  border: 1px solid rgba(11, 11, 12, 0.14);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.sk-codebox--prompt {
+  background: #12151f;
+  border-color: rgba(79, 124, 255, 0.28);
+}
+
+.sk-codebox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px 9px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sk-codebox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b5bfd6;
+  min-width: 0;
+}
+
+.sk-codebox-label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sk-copy-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sk-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-inline-size: 36px;
+  min-block-size: 32px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s var(--ease-out);
+}
+
+.sk-copy-btn:hover {
+  background: rgba(79, 124, 255, 0.32);
+  border-color: rgba(153, 180, 255, 0.45);
+}
+
+.sk-copy-btn:active {
+  transform: scale(0.97);
+}
+
+.sk-copy-btn:focus-visible {
+  outline: 2px solid var(--cobalt-light);
+  outline-offset: 2px;
+}
+
+.sk-copy-btn[data-copied] {
+  background: rgba(59, 196, 94, 0.24);
+  border-color: rgba(59, 196, 94, 0.55);
+  color: #bbf7d0;
+}
+
+.sk-copy-btn[data-failed] {
+  background: rgba(239, 68, 68, 0.24);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fecaca;
+}
+
+.sk-codebox pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.62;
+  color: #eef2ff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sk-codebox--wrap pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.68;
+}
+
+.sk-codebox pre:focus-visible {
+  outline: 2px solid var(--cobalt-light);
+  outline-offset: -2px;
+}
+
+.sk-code-comment {
+  color: #8b96b0;
+}
+
+.sk-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sk-copy-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-inline-size: 44px;
+  min-block-size: 40px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.11);
+  border: 1px solid rgba(79, 124, 255, 0.28);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s var(--ease-out);
+}
+
+.sk-copy-all-btn:hover {
+  background: rgba(79, 124, 255, 0.18);
+  border-color: rgba(79, 124, 255, 0.45);
+}
+
+.sk-copy-all-btn:active {
+  transform: scale(0.98);
+}
+
+.sk-copy-all-btn[data-copied] {
+  background: rgba(59, 196, 94, 0.14);
+  border-color: rgba(59, 196, 94, 0.42);
+  color: #166534;
+}
+
+/* Info note box */
+.sk-note-box {
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: rgba(79, 124, 255, 0.08);
+  border: 1px solid rgba(79, 124, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .sk-note-box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+}
+
+.sk-note-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.sk-note-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-block-size: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--cobalt-dark);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, transform 0.16s var(--ease-out);
+}
+
+.sk-note-download:hover {
+  background: var(--ink);
+}
+
+.sk-note-download:active {
+  transform: scale(0.98);
+}
+
+/* 5. ONCESI / SONRASI KARSILASTIRMA */
+.sk-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .sk-compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sk-compare-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sk-compare-card--before {
+  background: #f8f8f7;
+  border-color: rgba(11, 11, 12, 0.1);
+}
+
+.sk-compare-card--after {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7ff 100%);
+  border: 1.5px solid rgba(79, 124, 255, 0.36);
+  box-shadow: 0 8px 26px rgba(79, 124, 255, 0.08);
+}
+
+.sk-compare-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sk-compare-badge--before {
+  color: #7f1d1d;
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.sk-compare-badge--after {
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.14);
+}
+
+.sk-compare-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.sk-compare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.sk-compare-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+
+.sk-compare-card--after .sk-compare-item {
+  color: var(--ink);
+}
+
+.sk-compare-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.sk-compare-icon--before {
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+}
+
+.sk-compare-icon--after {
+  background: rgba(59, 196, 94, 0.16);
+  color: #15803d;
+}
+
+/* 6. ALT BILGI VE BAGLANTILAR */
+.sk-footer-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 760px) {
+  .sk-footer-card {
+    padding: 26px 28px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.sk-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sk-footer-author {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.sk-footer-author a {
+  color: var(--cobalt-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sk-footer-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+
+.sk-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-cta-btn,
+  .sk-layer-card,
+  .sk-copy-btn,
+  .sk-copy-all-btn,
+  .sk-note-download,
+  .sk-repo-pill {
+    transition: opacity 0.15s ease;
+  }
+
+  .sk-cta-btn:active,
+  .sk-cta-btn:hover,
+  .sk-layer-card:hover,
+  .sk-copy-btn:active,
+  .sk-copy-all-btn:active,
+  .sk-note-download:active {
+    transform: none;
+  }
+}

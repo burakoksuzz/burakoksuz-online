@@ -28,7 +28,10 @@ import KafaPerformansPage from './KafaPerformansPage';
 import OpenReplyFlowPage from './OpenReplyFlowPage';
 import OpenReplyPage from './OpenReplyPage';
 import ScultaPage from './ScultaPage';
+import ShannonPage from './ShannonPage';
 import SinemaPage from './SinemaPage';
+import SiteKurulumPage from './SiteKurulumPage';
+import TbbRehberPage from './TbbRehberPage';
 import TokenDirectivesPage from './TokenDirectivesPage';
 import TokenPage from './TokenPage';
 import WrappedPage from './wrapped/WrappedPage';
@@ -91,6 +94,39 @@ function parseResourceHash(): string | null {
     decodedHash = hash;
   }
   const normalizedHash = decodedHash.replace(/\/+$/, '');
+  if (
+    normalizedHash === '#/rehber' ||
+    normalizedHash === '#/REHBER' ||
+    normalizedHash === '#/tbb' ||
+    normalizedHash === '#/TBB' ||
+    normalizedHash === '#/tbb-rehber' ||
+    normalizedHash === '#/TBB-REHBER' ||
+    normalizedHash === '#/kaynak/rehber' ||
+    normalizedHash === '#/kaynak/tbb' ||
+    normalizedHash === '#/kaynak/tbb-rehber'
+  ) {
+    return 'tbb-rehber';
+  }
+  if (
+    normalizedHash === '#/site' ||
+    normalizedHash === '#/SITE' ||
+    normalizedHash === '#/SİTE' ||
+    normalizedHash === '#/sİte' ||
+    normalizedHash === '#/site-kurulum' ||
+    normalizedHash === '#/3-katman' ||
+    normalizedHash === '#/kaynak/site'
+  ) {
+    return 'site';
+  }
+  if (
+    normalizedHash === '#/kalkan' ||
+    normalizedHash === '#/KALKAN' ||
+    normalizedHash === '#/shannon' ||
+    normalizedHash === '#/SHANNON' ||
+    normalizedHash === '#/kaynak/kalkan'
+  ) {
+    return 'shannon';
+  }
   if (
     normalizedHash === '#/skill' ||
     normalizedHash === '#/SKILL' ||
@@ -314,6 +350,9 @@ export default function App() {
         resourceId === 'token' ||
         resourceId === 'ai-wrapped' ||
         resourceId === 'sculta' ||
+        resourceId === 'shannon' ||
+        resourceId === 'site' ||
+        resourceId === 'tbb-rehber' ||
         resourceId === 'ig-yt-skill' ||
         resourceId === 'kafa-performans' ||
         resourceId === 'colibri' ||
@@ -356,7 +395,13 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'ig-yt-skill' ? (
+      {resourceId === 'tbb-rehber' ? (
+        <TbbRehberPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'site' ? (
+        <SiteKurulumPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'shannon' ? (
+        <ShannonPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'ig-yt-skill' ? (
         <IgYtSkillPage onBackHome={() => navigateHome()} />
       ) : resourceId === 'kafa-performans' ? (
         <KafaPerformansPage onBackHome={() => navigateHome()} />

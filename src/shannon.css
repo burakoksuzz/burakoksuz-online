@@ -1,0 +1,807 @@
+/* Shannon AI Güvenlik Testi (#KALKAN) - Electric Cobalt / Bone Bento Design System */
+
+.shannon-page {
+  padding-bottom: 76px;
+}
+
+.shannon-section {
+  margin-top: 26px;
+  scroll-margin-top: 20px;
+}
+
+.shannon-section-head {
+  margin-bottom: 14px;
+}
+
+.shannon-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cobalt-dark);
+  margin-bottom: 6px;
+}
+
+.shannon-section-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.shannon-section-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--secondary);
+  max-width: 72ch;
+}
+
+/* Inline code */
+.shannon-page p code,
+.shannon-page li code,
+.shannon-page span code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--chip);
+  color: var(--ink);
+  padding: 2px 6px;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+/* 1. HERO */
+.shannon-hero {
+  padding: 22px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 760px) {
+  .shannon-hero {
+    padding: 32px 34px;
+  }
+}
+
+.shannon-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.11);
+  border: 1px solid rgba(79, 124, 255, 0.24);
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+.shannon-hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.65rem, 5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+  color: var(--ink);
+  max-width: 24ch;
+}
+
+.shannon-hero-sub {
+  margin: 0 0 22px;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--secondary);
+  max-width: 66ch;
+}
+
+.shannon-cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .shannon-cta-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.shannon-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 46px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.shannon-cta-btn:active {
+  transform: scale(0.985);
+}
+
+.shannon-btn-danger-outline {
+  background: #fff5f5;
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.28);
+}
+
+.shannon-btn-danger-outline:hover {
+  background: #fee2e2;
+  border-color: rgba(220, 38, 38, 0.45);
+}
+
+/* 2. KRİTİK GÜVENLİK UYARISI (KIRMIZI KUTU) */
+.shannon-danger-box {
+  background: #fef2f2;
+  border: 1.5px solid #dc2626;
+  border-left-width: 6px;
+  border-radius: 20px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.08);
+}
+
+@media (min-width: 720px) {
+  .shannon-danger-box {
+    padding: 22px 24px;
+  }
+}
+
+.shannon-danger-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.shannon-danger-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.15rem, 3vw, 1.38rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #991b1b;
+  line-height: 1.25;
+}
+
+.shannon-danger-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.62;
+  color: #7f1d1d;
+}
+
+.shannon-danger-text code {
+  background: rgba(220, 38, 38, 0.12);
+  color: #7f1d1d;
+  font-weight: 600;
+}
+
+/* 3. NASIL ÇALIŞIR (3 ADIM + 5 SALDIRI TÜRÜ) */
+.shannon-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 860px) {
+  .shannon-steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+}
+
+.shannon-step-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shannon-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shannon-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(79, 124, 255, 0.11);
+  color: var(--cobalt-dark);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.shannon-step-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shannon-step-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.shannon-step-subtag {
+  display: inline-block;
+  width: fit-content;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cobalt-dark);
+  background: var(--chip);
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+
+.shannon-step-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--secondary);
+}
+
+.shannon-attack-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shannon-attack-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.shannon-attack-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.shannon-attack-item span {
+  display: block;
+}
+
+.shannon-attack-tech {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+/* 4. İKİ ÇALIŞTIRMA YOLU VE MALİYET (2 KART) */
+.shannon-cost-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .shannon-cost-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.shannon-cost-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shannon-cost-card--featured {
+  border-color: rgba(79, 124, 255, 0.35);
+  box-shadow: 0 8px 26px rgba(79, 124, 255, 0.08);
+}
+
+.shannon-cost-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shannon-cost-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.11);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.shannon-cost-kicker--api {
+  color: #1e293b;
+  background: var(--chip);
+}
+
+.shannon-cost-price {
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.shannon-cost-price small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--cobalt-dark);
+}
+
+.shannon-cost-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.shannon-cost-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+.shannon-cost-compare-pill {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shannon-cost-compare-pill strong {
+  color: var(--ink);
+}
+
+/* 5. KURULUM VE ÇALIŞTIRMA KOMUTLARI */
+.shannon-prereq-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  margin-bottom: 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.shannon-prereq-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(79, 124, 255, 0.12);
+  color: var(--cobalt-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.shannon-prereq-banner strong {
+  color: var(--ink);
+}
+
+.shannon-commands-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .shannon-commands-card {
+    padding: 22px;
+  }
+}
+
+.shannon-cmd-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shannon-cmd-caption {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shannon-cmd-step-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--cobalt-dark);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shannon-codebox {
+  border-radius: 13px;
+  overflow: hidden;
+  background: #12141a;
+  border: 1px solid #262a36;
+}
+
+.shannon-codebox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  background: #191c24;
+  border-bottom: 1px solid #262a36;
+}
+
+.shannon-codebox-lang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9ca3b5;
+}
+
+.shannon-copy-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shannon-copy-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #99b4ff;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.shannon-copy-status.is-visible {
+  opacity: 1;
+}
+
+.shannon-copy-status.is-error {
+  color: #fca5a5;
+}
+
+.shannon-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #232734;
+  border: 1px solid #363c4d;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.shannon-copy-btn:hover {
+  background: #2d3242;
+}
+
+.shannon-copy-btn:focus-visible {
+  outline: 2px solid var(--cobalt-light);
+  outline-offset: 2px;
+}
+
+.shannon-copy-btn[data-copied] {
+  background: var(--cobalt-dark);
+  border-color: var(--cobalt-dark);
+}
+
+.shannon-copy-btn[data-failed] {
+  background: #991b1b;
+  border-color: #dc2626;
+}
+
+.shannon-codebox pre {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.shannon-codebox code {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre;
+  color: #eef1f7;
+  background: transparent;
+  padding: 0;
+}
+
+.shannon-alt-divider {
+  border-top: 1px dashed var(--hairline);
+  padding-top: 16px;
+  margin-top: 4px;
+}
+
+/* 6. ÇALIŞTIRMADAN ÖNCE KONTROL LİSTESİ */
+.shannon-checklist-card {
+  padding: 20px;
+}
+
+@media (min-width: 720px) {
+  .shannon-checklist-card {
+    padding: 24px;
+  }
+}
+
+.shannon-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shannon-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.shannon-check-item:hover {
+  border-color: rgba(79, 124, 255, 0.35);
+}
+
+.shannon-check-item.is-checked {
+  background: rgba(59, 196, 94, 0.08);
+  border-color: rgba(59, 196, 94, 0.35);
+}
+
+.shannon-check-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(11, 11, 12, 0.25);
+  background: var(--card);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.shannon-check-item.is-checked .shannon-check-box {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.shannon-check-text {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.shannon-check-hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 7. ALT BİLGİ VE BAĞLANTILAR */
+.shannon-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .shannon-footer-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.shannon-footer-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shannon-footer-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.shannon-footer-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--secondary);
+}
+
+.shannon-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shannon-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.shannon-link-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.shannon-link-btn--secondary {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+
+.shannon-link-btn--secondary:hover {
+  background: var(--chip);
+  border-color: rgba(79, 124, 255, 0.35);
+}
+
+.shannon-credit-bar {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--secondary);
+}
+
+.shannon-credit-bar strong {
+  color: var(--ink);
+}
+
+.shannon-credit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--cobalt-dark);
+}
+
+.shannon-credit-link:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shannon-cta-btn,
+  .shannon-copy-btn,
+  .shannon-copy-status,
+  .shannon-check-item,
+  .shannon-check-box {
+    transition: none;
+  }
+}
