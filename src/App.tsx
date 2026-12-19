@@ -23,6 +23,7 @@ import BilgePage from './BilgePage';
 import CavemanPage from './CavemanPage';
 import ColibriPage from './ColibriPage';
 import FastPage from './FastPage';
+import IgYtSkillPage from './IgYtSkillPage';
 import KafaPerformansPage from './KafaPerformansPage';
 import OpenReplyFlowPage from './OpenReplyFlowPage';
 import OpenReplyPage from './OpenReplyPage';
@@ -90,6 +91,16 @@ function parseResourceHash(): string | null {
     decodedHash = hash;
   }
   const normalizedHash = decodedHash.replace(/\/+$/, '');
+  if (
+    normalizedHash === '#/skill' ||
+    normalizedHash === '#/SKILL' ||
+    normalizedHash === '#/ig-yt-skill' ||
+    normalizedHash === '#/IG-YT-SKILL' ||
+    normalizedHash === '#/ig-yt skill' ||
+    normalizedHash === '#/IG-YT SKILL'
+  ) {
+    return 'ig-yt-skill';
+  }
   if (
     normalizedHash === '#/kafa' ||
     normalizedHash === '#/KAFA' ||
@@ -303,6 +314,7 @@ export default function App() {
         resourceId === 'token' ||
         resourceId === 'ai-wrapped' ||
         resourceId === 'sculta' ||
+        resourceId === 'ig-yt-skill' ||
         resourceId === 'kafa-performans' ||
         resourceId === 'colibri' ||
         resourceId === 'colibri-tablo' ||
@@ -344,7 +356,9 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'kafa-performans' ? (
+      {resourceId === 'ig-yt-skill' ? (
+        <IgYtSkillPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'kafa-performans' ? (
         <KafaPerformansPage onBackHome={() => navigateHome()} />
       ) : resourceId === 'sculta' ? (
         <ScultaPage onBackHome={() => navigateHome()} />

@@ -1,0 +1,840 @@
+/* Instagram & YouTube 24 AI Skill (#SKILL) - Electric Cobalt / Bone Bento Design System */
+
+.igyt-page {
+  padding-bottom: 72px;
+}
+
+.igyt-section {
+  margin-top: 28px;
+}
+
+.igyt-section-head {
+  margin-bottom: 14px;
+}
+
+.igyt-section-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cobalt-dark);
+  margin-bottom: 6px;
+}
+
+.igyt-section-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.igyt-section-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--secondary);
+  max-width: 72ch;
+}
+
+/* Inline code */
+.igyt-page p code,
+.igyt-page li code,
+.igyt-page span code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--chip);
+  color: var(--ink);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* 1. HERO */
+.igyt-hero {
+  padding: 22px;
+}
+
+@media (min-width: 820px) {
+  .igyt-hero {
+    padding: 32px;
+  }
+}
+
+.igyt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.12);
+  border: 1px solid rgba(79, 124, 255, 0.24);
+  margin-bottom: 14px;
+}
+
+.igyt-hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.65rem, 4.2vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  color: var(--ink);
+  max-width: 24ch;
+}
+
+.igyt-hero-sub {
+  margin: 0 0 20px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--secondary);
+  max-width: 68ch;
+}
+
+.igyt-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.igyt-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.igyt-cta-btn:active {
+  transform: scale(0.98);
+}
+
+.igyt-btn-outline {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+
+.igyt-btn-outline:hover {
+  background: var(--chip);
+  border-color: rgba(79, 124, 255, 0.35);
+}
+
+.igyt-repo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.igyt-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary);
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.igyt-repo-link:hover {
+  color: var(--cobalt-dark);
+  border-color: rgba(79, 124, 255, 0.4);
+  background: rgba(79, 124, 255, 0.06);
+}
+
+.igyt-highlights-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+@media (min-width: 720px) {
+  .igyt-highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.igyt-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.igyt-highlight-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(79, 124, 255, 0.12);
+  color: var(--cobalt-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.igyt-highlight-item strong {
+  color: var(--ink);
+  display: block;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+/* 2. TEK PAKET OTOMATİK KURULUM */
+.igyt-zip-card {
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .igyt-zip-card {
+    padding: 26px 28px;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 28px;
+  }
+}
+
+.igyt-zip-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 16px 0 18px;
+}
+
+.igyt-zip-step {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.igyt-step-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--cobalt-dark);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.igyt-zip-box {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.igyt-zip-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.igyt-zip-filename {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.igyt-zip-size {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cobalt-dark);
+}
+
+.igyt-zip-contents {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.igyt-zip-contents li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.igyt-zip-contents li svg {
+  flex-shrink: 0;
+  color: var(--cobalt-dark);
+}
+
+.igyt-inline-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #12141a;
+  color: #eef1f7;
+  font-size: 13.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* 3. TEST SONUCU & NEDEN TÜRKÇE ALTYAPI */
+.igyt-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 780px) {
+  .igyt-compare-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.igyt-compare-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.igyt-compare-card--warn {
+  border-color: rgba(217, 119, 6, 0.28);
+  background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+}
+
+.igyt-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.igyt-card-kicker--ok {
+  background: rgba(59, 196, 94, 0.12);
+  color: #167936;
+}
+
+.igyt-card-kicker--warn {
+  background: rgba(217, 119, 6, 0.12);
+  color: #9a5204;
+}
+
+.igyt-compare-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.igyt-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.igyt-test-result-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #12141a;
+  border: 1px solid #262a36;
+  color: #eef1f7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.igyt-test-result-box strong {
+  color: #fbbf24;
+}
+
+.igyt-solution-bar {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(79, 124, 255, 0.08);
+  border: 1px solid rgba(79, 124, 255, 0.24);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.igyt-solution-bar strong {
+  color: var(--cobalt-dark);
+}
+
+/* 4. 24 MODÜL LİSTESİ */
+.igyt-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.igyt-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--secondary);
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.igyt-tab-btn:hover {
+  border-color: rgba(79, 124, 255, 0.4);
+  color: var(--ink);
+}
+
+.igyt-tab-btn.is-active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.igyt-module-group {
+  margin-bottom: 18px;
+}
+
+.igyt-module-group:last-child {
+  margin-bottom: 0;
+}
+
+.igyt-module-group-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.igyt-count-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--cobalt-dark);
+}
+
+.igyt-modules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 680px) {
+  .igyt-modules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1020px) {
+  .igyt-modules-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.igyt-module-card {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.igyt-module-name {
+  display: inline-block;
+  width: fit-content;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cobalt-dark);
+  background: rgba(79, 124, 255, 0.1);
+  padding: 3px 9px;
+  border-radius: 7px;
+}
+
+.igyt-module-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+/* 5. KOD BLOKLARI */
+.igyt-code-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.igyt-codebox {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #12141a;
+  border: 1px solid #262a36;
+}
+
+.igyt-codebox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #191c24;
+  border-bottom: 1px solid #262a36;
+}
+
+.igyt-codebox-lang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9ca3b5;
+}
+
+.igyt-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #232734;
+  border: 1px solid #363c4d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.igyt-copy-btn:hover {
+  background: #2d3242;
+}
+
+.igyt-copy-btn.is-copied {
+  background: var(--cobalt-dark);
+  border-color: var(--cobalt-dark);
+}
+
+.igyt-codebox pre {
+  margin: 0;
+  padding: 13px 14px;
+  overflow-x: auto;
+  max-height: 440px;
+}
+
+.igyt-codebox code {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.58;
+  white-space: pre;
+  color: #eef1f7;
+  background: transparent;
+  padding: 0;
+}
+
+.igyt-codebox--wrap code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 6. TÜRKÇE DOĞALLIK ALTYAPISI & ACCORDION */
+.igyt-arch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 720px) {
+  .igyt-arch-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.igyt-arch-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.igyt-arch-num {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--cobalt-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.igyt-arch-title {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.igyt-arch-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+/* Native accessible details/summary accordion */
+.igyt-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.igyt-accordion details {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.igyt-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.16s ease;
+}
+
+.igyt-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.igyt-accordion summary:hover {
+  background: rgba(79, 124, 255, 0.04);
+}
+
+.igyt-accordion summary::before {
+  content: '';
+  inline-size: 16px;
+  block-size: 16px;
+  flex-shrink: 0;
+  background-color: var(--cobalt-dark);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.igyt-accordion details[open] > summary::before {
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .igyt-accordion summary::before {
+    transition: rotate 0.2s ease;
+  }
+
+  .igyt-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.26s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.igyt-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.igyt-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+.igyt-accordion-body {
+  padding: 0 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.igyt-accordion-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.igyt-summary-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+}
+
+.igyt-summary-tag {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* 7. İLK DENEME PROMPT'LARI */
+.igyt-prompts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 820px) {
+  .igyt-prompts-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.igyt-prompt-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.igyt-prompt-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* 8. GÜVENLİK & KAYNAKLAR */
+.igyt-bottom-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.igyt-security-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+}
+
+.igyt-security-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(59, 196, 94, 0.14);
+  color: #167936;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.igyt-security-box h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.igyt-security-box p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.igyt-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13.5px;
+  color: var(--secondary);
+}
+
+.igyt-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -698,9 +698,12 @@ button {
 /* Downloads timeline list */
 .bento-timeline-mask {
   flex: 1;
+  max-height: 290px;
   overflow-y: auto;
   padding-left: 6px;
-  padding-right: 4px;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 124, 255, 0.35) transparent;
 }
 
 .bento-timeline-list {
@@ -975,7 +978,12 @@ button {
   flex-direction: column;
   gap: 8px;
   flex: 1;
-  justify-content: center;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+  justify-content: flex-start;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 124, 255, 0.35) transparent;
 }
 
 .bento-comment-file-row {

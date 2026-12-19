@@ -146,6 +146,18 @@ export const VIDEOS: VideoItem[] = [
 
 export const DOWNLOADS: DownloadResource[] = [
   {
+    id: 'ig-yt-skill',
+    keyword: 'IG-YT SKILL',
+    title: 'Instagram ve YouTube İçin 24 Uzman AI Skill (Türkçe Doğallık Altyapılı)',
+    category: 'Rehber',
+    format: 'Tek Paket (.zip) · 24 Modül + Türkçe Altyapı',
+    size: '17,2 KB',
+    desc: "13 Instagram ve 11 YouTube açık kaynak AI skill modülünü tek klasörle Claude Code, Codex ya da Antigravity'ye ekle; 2 geçişli ve 4 deterministik kapılı Türkçe doğallık altyapısını tek ZIP paketiyle otomatik kur.",
+    fileUrl: '/downloads/ig-yt-agent-skill-turkce-paket.zip',
+    fileName: 'ig-yt-agent-skill-turkce-paket.zip',
+    cover: '/kapaklar/yapay-zeka-rolleri.jpg',
+  },
+  {
     id: 'kafa-performans',
     keyword: 'KAFA',
     title: 'Kafa Performans: Blender kuklasını gerçek yüze çevir',
