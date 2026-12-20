@@ -34,6 +34,7 @@ import SiteKurulumPage from './SiteKurulumPage';
 import TbbRehberPage from './TbbRehberPage';
 import TokenDirectivesPage from './TokenDirectivesPage';
 import TokenPage from './TokenPage';
+import Wef2027Page from './Wef2027Page';
 import WrappedPage from './wrapped/WrappedPage';
 import { SHARE_PALETTE_IDS, SPOTIFY_PALETTES } from './wrapped/palettes';
 import {
@@ -86,6 +87,10 @@ function formatTime(totalSeconds: number) {
 }
 
 function parseResourceHash(): string | null {
+  const normalizedPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  if (normalizedPath === '/wef-2027') {
+    return 'wef-2027';
+  }
   const hash = window.location.hash;
   let decodedHash = hash;
   try {
@@ -94,6 +99,9 @@ function parseResourceHash(): string | null {
     decodedHash = hash;
   }
   const normalizedHash = decodedHash.replace(/\/+$/, '');
+  if (normalizedHash === '#/wef-2027' || normalizedHash === '#/WEF-2027') {
+    return 'wef-2027';
+  }
   if (
     normalizedHash === '#/rehber' ||
     normalizedHash === '#/REHBER' ||
@@ -235,7 +243,7 @@ export default function App() {
   const activeVideo = VIDEOS[activeVideoIdx];
 
   useEffect(() => {
-    const onHashChange = () => {
+    const onRouteChange = () => {
       setResourceId(parseResourceHash());
       const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
       if (typeof gtag === 'function') {
@@ -244,18 +252,32 @@ export default function App() {
         });
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', onRouteChange);
+    window.addEventListener('popstate', onRouteChange);
+    return () => {
+      window.removeEventListener('hashchange', onRouteChange);
+      window.removeEventListener('popstate', onRouteChange);
+    };
   }, []);
 
   const navigateToResource = (id: string) => {
     setSelectedVideo(null);
-    window.location.hash = `#/kaynak/${encodeURIComponent(id)}`;
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', `/#/kaynak/${encodeURIComponent(id)}`);
+      setResourceId(parseResourceHash());
+    } else {
+      window.location.hash = `#/kaynak/${encodeURIComponent(id)}`;
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navigateHome = (sectionHash?: string) => {
-    window.location.hash = sectionHash ? sectionHash : '';
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', sectionHash ? `/${sectionHash}` : '/');
+      setResourceId(parseResourceHash());
+    } else {
+      window.location.hash = sectionHash ? sectionHash : '';
+    }
     if (!sectionHash) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -347,6 +369,7 @@ export default function App() {
         </a>
 
         {activeResource ||
+        resourceId === 'wef-2027' ||
         resourceId === 'token' ||
         resourceId === 'ai-wrapped' ||
         resourceId === 'sculta' ||
@@ -395,7 +418,9 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'tbb-rehber' ? (
+      {resourceId === 'wef-2027' ? (
+        <Wef2027Page onBackHome={() => navigateHome()} />
+      ) : resourceId === 'tbb-rehber' ? (
         <TbbRehberPage onBackHome={() => navigateHome()} />
       ) : resourceId === 'site' ? (
         <SiteKurulumPage onBackHome={() => navigateHome()} />
