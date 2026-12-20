@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -9,12 +9,11 @@ import {
   ExternalLink,
   FileCode2,
   FolderArchive,
-  Instagram,
   Layers,
+  Play,
   ShieldCheck,
   Sparkles,
   Terminal,
-  Youtube,
 } from 'lucide-react';
 import { SITE_PROFILE } from './siteData';
 import './ig-yt-skill.css';
@@ -27,6 +26,72 @@ const ZIP_URL = '/downloads/ig-yt-agent-skill-turkce-paket.zip';
 const ZIP_FILENAME = 'ig-yt-agent-skill-turkce-paket.zip';
 const IG_REPO_URL = 'https://github.com/Jakeschincariol/instagram-agent-skill';
 const YT_REPO_URL = 'https://github.com/Jakeschincariol/youtube-agent-skill';
+const INSTAGRAM_REELS_URL = 'https://www.instagram.com/reel/DhLnWF3RYU_/';
+
+function InstagramBrandLogo({ size = 20 }: { size?: number }) {
+  const uid = useId().replace(/:/g, '');
+  const gradId = `ig-grad-${uid}`;
+  const glowId = `ig-glow-${uid}`;
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="igyt-brand-svg"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FEDB37" />
+          <stop offset="28%" stopColor="#F46F30" />
+          <stop offset="56%" stopColor="#D62976" />
+          <stop offset="82%" stopColor="#962FBF" />
+          <stop offset="100%" stopColor="#4F5BD5" />
+        </linearGradient>
+        <radialGradient id={glowId} cx="0.28" cy="0.95" r="0.85">
+          <stop offset="0%" stopColor="#FFDD55" />
+          <stop offset="38%" stopColor="#FF543E" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#C837AB" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect x="1" y="1" width="22" height="22" rx="6" fill={`url(#${gradId})`} />
+      <rect x="1" y="1" width="22" height="22" rx="6" fill={`url(#${glowId})`} />
+      <rect
+        x="5.6"
+        y="5.6"
+        width="12.8"
+        height="12.8"
+        rx="3.7"
+        stroke="#FFFFFF"
+        strokeWidth="1.9"
+      />
+      <circle cx="12" cy="12" r="3.1" stroke="#FFFFFF" strokeWidth="1.9" />
+      <circle cx="15.7" cy="8.3" r="1.05" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+function YouTubeBrandLogo({ size = 22 }: { size?: number }) {
+  const height = Math.round((size * 16) / 22);
+  return (
+    <svg
+      width={size}
+      height={height}
+      viewBox="0 0 28 20"
+      fill="none"
+      aria-hidden="true"
+      className="igyt-brand-svg"
+    >
+      <path
+        d="M27.42 3.12a3.52 3.52 0 0 0-2.48-2.49C22.75 0 14 0 14 0S5.25 0 3.06.63A3.52 3.52 0 0 0 .58 3.12C0 5.32 0 10 0 10s0 4.68.58 6.88a3.52 3.52 0 0 0 2.48 2.49C5.25 20 14 20 14 20s8.75 0 10.94-.63a3.52 3.52 0 0 0 2.48-2.49C28 14.68 28 10 28 10s0-4.68-.58-6.88Z"
+        fill="#FF0000"
+      />
+      <path d="M11.2 14.28 18.48 10 11.2 5.72v8.56Z" fill="#FFFFFF" />
+    </svg>
+  );
+}
 
 const IG_MODULES = [
   { name: 'ig-reel', desc: 'Reels senaryosu, ritim (beats.py) ve kanca puanlama (hookscore.py)' },
@@ -328,104 +393,153 @@ export default function IgYtSkillPage({ onBackHome }: IgYtSkillPageProps) {
         <span className="bento-keyword-pill">#IG-YT SKILL</span>
       </div>
 
-      {/* 1. BAŞLIK VE GİRİŞ */}
-      <section className="bento-card igyt-hero" aria-labelledby="igyt-hero-title">
-        <span className="igyt-badge">
-          <Sparkles size={13} /> 24 Açık Kaynak Modül · Türkçe Doğallık Altyapılı
-        </span>
-        <h1 id="igyt-hero-title" className="igyt-hero-title">
-          Instagram ve YouTube İçin 24 Uzman AI Skill (Türkçe Doğallık Altyapılı)
-        </h1>
-        <p className="igyt-hero-sub">
-          Yabancıların kullandığı açık kaynak Instagram (13 modül) ve YouTube (11 modül) yapay zekâ paketlerini tek
-          klasörle Claude Code, Codex ya da Antigravity'ye ekle; üstüne 2 geçişli ve 4 deterministik kapılı Türkçe
-          doğallık altyapısını kur.
-        </p>
+      {/* 1. BAŞLIK, GİRİŞ VE REELS ÖNİZLEME */}
+      <div className="igyt-hero-split">
+        <section className="bento-card igyt-hero" aria-labelledby="igyt-hero-title">
+          <div className="igyt-hero-top">
+            <div className="igyt-brand-pair" aria-label="YouTube ve Instagram">
+              <span className="igyt-brand-chip">
+                <YouTubeBrandLogo size={24} />
+              </span>
+              <span className="igyt-brand-chip">
+                <InstagramBrandLogo size={20} />
+              </span>
+            </div>
+            <span className="igyt-badge">
+              <Sparkles size={13} /> 24 Açık Kaynak Modül · Türkçe Doğallık Altyapılı
+            </span>
+          </div>
 
-        <div className="igyt-cta-row">
-          <a className="bento-btn-primary igyt-cta-btn" href={ZIP_URL} download={ZIP_FILENAME}>
-            <Download size={16} /> Tek Paketi İndir (.zip, 17,2 KB)
-          </a>
-          <button
-            type="button"
-            className="igyt-cta-btn igyt-btn-outline"
-            onClick={() => scrollTo('igyt-moduller')}
-          >
-            24 Modülü İncele
-          </button>
-          <button
-            type="button"
-            className="igyt-cta-btn igyt-btn-outline"
-            onClick={() => scrollTo('igyt-manuel')}
-          >
-            Manuel Kurulum
-          </button>
-        </div>
+          <h1 id="igyt-hero-title" className="igyt-hero-title">
+            Instagram ve YouTube İçin 24 Uzman AI Skill (Türkçe Doğallık Altyapılı)
+          </h1>
+          <p className="igyt-hero-sub">
+            Yabancıların kullandığı açık kaynak Instagram (13 modül) ve YouTube (11 modül) yapay zekâ paketlerini tek
+            klasörle Claude Code, Codex ya da Antigravity'ye ekle; üstüne 2 geçişli ve 4 deterministik kapılı Türkçe
+            doğallık altyapısını kur.
+          </p>
 
-        <div className="igyt-repo-row">
+          <div className="igyt-cta-row">
+            <a className="bento-btn-primary igyt-cta-btn" href={ZIP_URL} download={ZIP_FILENAME}>
+              <Download size={16} /> Tek Paketi İndir (.zip, 17,2 KB)
+            </a>
+            <button
+              type="button"
+              className="igyt-cta-btn igyt-btn-outline"
+              onClick={() => scrollTo('igyt-moduller')}
+            >
+              24 Modülü İncele
+            </button>
+            <button
+              type="button"
+              className="igyt-cta-btn igyt-btn-outline"
+              onClick={() => scrollTo('igyt-manuel')}
+            >
+              Manuel Kurulum
+            </button>
+          </div>
+
+          <div className="igyt-repo-row">
+            <a
+              href={IG_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="igyt-repo-link"
+            >
+              <InstagramBrandLogo size={16} /> Instagram Agent Skill (13 modül) <ExternalLink size={12} />
+            </a>
+            <a
+              href={YT_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="igyt-repo-link"
+            >
+              <YouTubeBrandLogo size={18} /> YouTube Agent Skill (11 modül) <ExternalLink size={12} />
+            </a>
+          </div>
+
+          <div className="igyt-highlights-grid">
+            <div className="igyt-highlight-item">
+              <span className="igyt-highlight-icon igyt-highlight-icon--brand">
+                <InstagramBrandLogo size={19} />
+              </span>
+              <div>
+                <strong>13 Instagram modülü</strong>
+                <code>ig-reel</code>, <code>ig-caption</code>, <code>ig-carousel</code>, <code>ig-plan</code> ve
+                diğerleri.
+              </div>
+            </div>
+
+            <div className="igyt-highlight-item">
+              <span className="igyt-highlight-icon igyt-highlight-icon--brand">
+                <YouTubeBrandLogo size={21} />
+              </span>
+              <div>
+                <strong>11 YouTube modülü</strong>
+                <code>yt-package</code>, <code>yt-script</code>, <code>yt-shorts</code>, <code>yt-retention</code> ve
+                diğerleri.
+              </div>
+            </div>
+
+            <div className="igyt-highlight-item">
+              <span className="igyt-highlight-icon">
+                <Layers size={15} />
+              </span>
+              <div>
+                <strong>3 parçalı Türkçe doğallık altyapısı</strong>
+                <code>turkce-dogal/SKILL.md</code> + <code>config/turkce_klise.json</code> +{' '}
+                <code>scripts/turkce_kapi.py</code>.
+              </div>
+            </div>
+
+            <div className="igyt-highlight-item">
+              <span className="igyt-highlight-icon">
+                <ShieldCheck size={15} />
+              </span>
+              <div>
+                <strong>Yerel ve güvenli çalışma</strong>
+                Hesaba bot girişi yok, şifre veya API token istemez; son onay her zaman sende kalır.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside
+          className="bento-card igyt-video-card"
+          aria-label="Instagram ve YouTube Agent Skill Reels önizlemesi"
+        >
           <a
-            href={IG_REPO_URL}
+            href={INSTAGRAM_REELS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="igyt-repo-link"
+            className="igyt-video-wrap igyt-video-link"
+            aria-label="Videonun tamamını Instagram'da izle"
           >
-            <Instagram size={14} /> Instagram Agent Skill (13 modül) <ExternalLink size={12} />
+            <video
+              className="igyt-video-player"
+              autoPlay
+              muted
+              playsInline
+              preload="metadata"
+              poster="/kapaklar/ig-yt-skill.jpg"
+              src="/video/ig-yt-skill.mp4"
+              onTimeUpdate={(e) => {
+                if (e.currentTarget.currentTime >= 5) {
+                  e.currentTarget.currentTime = 0;
+                }
+              }}
+            />
+            <span className="igyt-video-overlay">
+              <span className="igyt-play-circle">
+                <Play size={20} fill="currentColor" />
+              </span>
+              <span className="igyt-play-pill">
+                Instagram&apos;da İzle <ExternalLink size={12} />
+              </span>
+            </span>
           </a>
-          <a
-            href={YT_REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="igyt-repo-link"
-          >
-            <Youtube size={14} /> YouTube Agent Skill (11 modül) <ExternalLink size={12} />
-          </a>
-        </div>
-
-        <div className="igyt-highlights-grid">
-          <div className="igyt-highlight-item">
-            <span className="igyt-highlight-icon">
-              <Instagram size={15} />
-            </span>
-            <div>
-              <strong>13 Instagram modülü</strong>
-              <code>ig-reel</code>, <code>ig-caption</code>, <code>ig-carousel</code>, <code>ig-plan</code> ve
-              diğerleri.
-            </div>
-          </div>
-
-          <div className="igyt-highlight-item">
-            <span className="igyt-highlight-icon">
-              <Youtube size={15} />
-            </span>
-            <div>
-              <strong>11 YouTube modülü</strong>
-              <code>yt-package</code>, <code>yt-script</code>, <code>yt-shorts</code>, <code>yt-retention</code> ve
-              diğerleri.
-            </div>
-          </div>
-
-          <div className="igyt-highlight-item">
-            <span className="igyt-highlight-icon">
-              <Layers size={15} />
-            </span>
-            <div>
-              <strong>3 parçalı Türkçe doğallık altyapısı</strong>
-              <code>turkce-dogal/SKILL.md</code> + <code>config/turkce_klise.json</code> +{' '}
-              <code>scripts/turkce_kapi.py</code>.
-            </div>
-          </div>
-
-          <div className="igyt-highlight-item">
-            <span className="igyt-highlight-icon">
-              <ShieldCheck size={15} />
-            </span>
-            <div>
-              <strong>Yerel ve güvenli çalışma</strong>
-              Hesaba bot girişi yok, şifre veya API token istemez; son onay her zaman sende kalır.
-            </div>
-          </div>
-        </div>
-      </section>
+        </aside>
+      </div>
 
       {/* 2. TEK PAKETLE OTOMATİK KURULUM */}
       <section id="igyt-paket" className="igyt-section" aria-labelledby="igyt-paket-title">
@@ -592,7 +706,7 @@ export default function IgYtSkillPage({ onBackHome }: IgYtSkillPageProps) {
             className={`igyt-tab-btn${moduleTab === 'ig' ? ' is-active' : ''}`}
             onClick={() => setModuleTab('ig')}
           >
-            <Instagram size={14} /> Instagram (13)
+            <InstagramBrandLogo size={15} /> Instagram (13)
           </button>
           <button
             type="button"
@@ -601,13 +715,14 @@ export default function IgYtSkillPage({ onBackHome }: IgYtSkillPageProps) {
             className={`igyt-tab-btn${moduleTab === 'yt' ? ' is-active' : ''}`}
             onClick={() => setModuleTab('yt')}
           >
-            <Youtube size={14} /> YouTube (11)
+            <YouTubeBrandLogo size={18} /> YouTube (11)
           </button>
         </div>
 
         {(moduleTab === 'all' || moduleTab === 'ig') && (
           <div className="igyt-module-group">
             <h3 className="igyt-module-group-title">
+              <InstagramBrandLogo size={20} />
               13 Instagram Modülü (<code>ig-*</code>)
               <span className="igyt-count-pill">13 modül</span>
             </h3>
@@ -625,6 +740,7 @@ export default function IgYtSkillPage({ onBackHome }: IgYtSkillPageProps) {
         {(moduleTab === 'all' || moduleTab === 'yt') && (
           <div className="igyt-module-group">
             <h3 className="igyt-module-group-title">
+              <YouTubeBrandLogo size={22} />
               11 YouTube Modülü (<code>yt-*</code>)
               <span className="igyt-count-pill">11 modül</span>
             </h3>
@@ -882,12 +998,20 @@ export default function IgYtSkillPage({ onBackHome }: IgYtSkillPageProps) {
 
             <div className="igyt-footer-links">
               <a
+                href={INSTAGRAM_REELS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="igyt-repo-link"
+              >
+                <InstagramBrandLogo size={15} /> Reels Videosunu İzle <ExternalLink size={12} />
+              </a>
+              <a
                 href={IG_REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="igyt-repo-link"
               >
-                Jakeschincariol/instagram-agent-skill <ExternalLink size={12} />
+                <InstagramBrandLogo size={15} /> Jakeschincariol/instagram-agent-skill <ExternalLink size={12} />
               </a>
               <a
                 href={YT_REPO_URL}
@@ -895,7 +1019,7 @@ export default function IgYtSkillPage({ onBackHome }: IgYtSkillPageProps) {
                 rel="noopener noreferrer"
                 className="igyt-repo-link"
               >
-                Jakeschincariol/youtube-agent-skill <ExternalLink size={12} />
+                <YouTubeBrandLogo size={17} /> Jakeschincariol/youtube-agent-skill <ExternalLink size={12} />
               </a>
               <a
                 href={SITE_PROFILE.instagramUrl}

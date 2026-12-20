@@ -191,7 +191,7 @@ export const DOWNLOADS: DownloadResource[] = [
     desc: "13 Instagram ve 11 YouTube açık kaynak AI skill modülünü tek klasörle Claude Code, Codex ya da Antigravity'ye ekle; 2 geçişli ve 4 deterministik kapılı Türkçe doğallık altyapısını tek ZIP paketiyle otomatik kur.",
     fileUrl: '/downloads/ig-yt-agent-skill-turkce-paket.zip',
     fileName: 'ig-yt-agent-skill-turkce-paket.zip',
-    cover: '/kapaklar/yapay-zeka-rolleri.jpg',
+    cover: '/kapaklar/ig-yt-skill.jpg',
   },
   {
     id: 'kafa-performans',
