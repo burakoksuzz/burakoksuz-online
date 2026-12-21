@@ -22,6 +22,7 @@ import AnimationsPage from './AnimationsPage';
 import BilgePage from './BilgePage';
 import CavemanPage from './CavemanPage';
 import ClaudeWidgetsPage from './ClaudeWidgetsPage';
+import CodeFinder from './CodeFinder';
 import ColibriPage from './ColibriPage';
 import FastPage from './FastPage';
 import IgYtSkillPage from './IgYtSkillPage';
@@ -93,6 +94,10 @@ function parseResourceHash(): string | null {
   return parseRoute(window.location.pathname, window.location.hash);
 }
 
+/** Mobilde ilk görünen kart sayısı; bento.css içindeki .is-collapsed kurallarıyla aynı olmalı. */
+const MOBILE_VIDEO_LIMIT = 3;
+const MOBILE_DOWNLOAD_LIMIT = 5;
+
 const HOME_TITLE = 'Burak Öksüz — Yapay Zekâ (AI), Teknoloji & İçerik Merkezi';
 
 /** Kendi sekme başlığını ayarlamayan sayfalar için başlık. */
@@ -129,6 +134,9 @@ export default function App() {
   // Modals & filters
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
   const [videoFilter, setVideoFilter] = useState<'Tümü' | 'Instagram' | 'TikTok'>('Tümü');
+  // Mobilde uzun listeler kısaltılmış başlar; masaüstünde hepsi görünür (bkz. .is-collapsed)
+  const [showAllVideos, setShowAllVideos] = useState(false);
+  const [showAllDownloads, setShowAllDownloads] = useState(false);
   const [downloadQuery, setDownloadQuery] = useState('');
   const [downloadCategory, setDownloadCategory] = useState<string>('Tümü');
   const [wrappedHoverIdx, setWrappedHoverIdx] = useState<number>(() =>
@@ -278,6 +286,10 @@ export default function App() {
         ]),
     );
   }, [downloadQuery, downloadCategory]);
+
+  const videosCollapsed = !showAllVideos && filteredVideos.length > MOBILE_VIDEO_LIMIT;
+  const downloadsCollapsed =
+    !showAllDownloads && !downloadQuery.trim() && filteredDownloads.length > MOBILE_DOWNLOAD_LIMIT;
 
   const linkedPageIdFor = (video: VideoItem): string | undefined => video.downloadId;
 
@@ -564,6 +576,8 @@ export default function App() {
 
               <p className="bento-bio">{SITE_PROFILE.bio}</p>
 
+              <CodeFinder onOpen={navigateToResource} />
+
               <div className="bento-pills-row">
                 <div className="bento-voice-pill" aria-hidden="true">
                   <span className="bento-voice-btn bento-voice-btn--static">
@@ -596,7 +610,7 @@ export default function App() {
                   <span>{SITE_PROFILE.availabilityText}</span>
                 </a>
 
-                <a href={`mailto:${SITE_PROFILE.email}`} className="bento-status-pill">
+                <a href={`mailto:${SITE_PROFILE.email}`} className="bento-status-pill bento-status-pill--mail">
                   <Mail size={15} />
                   <span>{SITE_PROFILE.email}</span>
                 </a>
@@ -884,7 +898,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bento-video-grid">
+            <div className={`bento-video-grid ${videosCollapsed ? 'is-collapsed' : ''}`}>
               {filteredVideos.map((video) => {
                 const pageId = linkedPageIdFor(video);
                 return (
@@ -893,7 +907,7 @@ export default function App() {
                       className="bento-video-cover-wrap"
                       onClick={() => setSelectedVideo(video)}
                     >
-                      <img src={video.cover} alt={video.title} className="bento-video-cover" />
+                      <img src={video.cover} alt={video.title} className="bento-video-cover" loading="lazy" />
                       <span className={`bento-video-badge ${video.featured ? 'bento-video-badge--featured' : ''}`}>
                         {video.featured ? 'Ana Video' : video.platform}
                       </span>
@@ -933,6 +947,16 @@ export default function App() {
                 );
               })}
             </div>
+
+            {videosCollapsed && (
+              <button
+                type="button"
+                className="bento-show-more"
+                onClick={() => setShowAllVideos(true)}
+              >
+                Tüm videoları göster ({filteredVideos.length})
+              </button>
+            )}
           </section>
 
           {/* SECTION 2: RESOURCE PAGES DIRECTORY */}
@@ -985,7 +1009,7 @@ export default function App() {
               </div>
             )}
 
-            <div className="bento-download-grid">
+            <div className={`bento-download-grid ${downloadsCollapsed ? 'is-collapsed' : ''}`}>
               {filteredDownloads.map((item) => (
                 <article
                   key={item.id}
@@ -1016,6 +1040,16 @@ export default function App() {
                 </article>
               ))}
             </div>
+
+            {downloadsCollapsed && (
+              <button
+                type="button"
+                className="bento-show-more"
+                onClick={() => setShowAllDownloads(true)}
+              >
+                Tüm dosyaları göster ({filteredDownloads.length})
+              </button>
+            )}
           </section>
 
           {/* SECTION 3: HAKKINDA */}

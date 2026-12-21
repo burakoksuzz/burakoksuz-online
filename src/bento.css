@@ -1290,6 +1290,12 @@ button {
   color: var(--ink);
 }
 
+/* Yalnızca mobilde görünen kod arama kutusu ve "tümünü göster" düğmesi */
+.bento-finder,
+.bento-show-more {
+  display: none;
+}
+
 /* Arama sonucu boş */
 .bento-search-empty {
   display: flex;
@@ -3428,28 +3434,170 @@ button {
   }
 
   .bento-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .bento-nav a {
+    flex: 1;
+    padding: 9px 6px;
+    text-align: center;
+  }
+
+  .bento-finder {
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .bento-finder-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .bento-finder-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 16px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1.5px solid var(--cobalt);
+    color: var(--cobalt-dark);
+  }
+
+  .bento-finder-field:focus-within {
+    box-shadow: 0 0 0 4px var(--cobalt-soft);
+  }
+
+  .bento-finder-field input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    outline: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+  }
+
+  .bento-finder-results {
+    margin: 8px 0 0;
+    padding: 4px;
+    list-style: none;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+  }
+
+  .bento-finder-results button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 10px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .bento-finder-results li + li {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .bento-finder-results svg,
+  .bento-finder-results .bento-keyword-pill {
+    flex-shrink: 0;
+  }
+
+  .bento-finder-title {
+    flex: 1;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .bento-finder-empty {
+    margin: 0;
+    font-size: 14px;
+    color: var(--secondary);
+  }
+
+  .bento-finder-empty:not(:empty) {
+    margin-top: 8px;
+  }
+
+  /* Başka kartlarda da bulunan veya yalnızca süs olan öğeler */
+  .bento-voice-pill,
+  .bento-status-pill--mail,
+  .bento-card--comment-list {
     display: none;
+  }
+
+  .bento-segmented-btn {
+    padding-inline: 2px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .bento-pills-row {
+    gap: 8px;
+  }
+
+  .bento-status-pill {
+    height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .bento-video-grid.is-collapsed > :nth-child(n + 4),
+  .bento-download-grid.is-collapsed > :nth-child(n + 6) {
+    display: none;
+  }
+
+  .bento-show-more {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 16px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    color: var(--cobalt-dark);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bento-section {
+    margin-top: 44px;
+  }
+
+  /* 16px altındaki alanlarda iOS sayfayı yakınlaştırır */
+  .bento-search-box input {
+    font-size: 16px;
   }
 
   .bento-hero {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
+    padding: 8px 0 28px;
   }
 
   .bento-avatar-wrap {
-    width: 108px;
-    height: 108px;
-  }
-
-  .bento-voice-pill {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .bento-waveform {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
+    width: 84px;
+    height: 84px;
   }
 
   .bento-card--downloads,
