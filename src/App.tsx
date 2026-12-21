@@ -21,6 +21,7 @@ import {
 import AnimationsPage from './AnimationsPage';
 import BilgePage from './BilgePage';
 import CavemanPage from './CavemanPage';
+import ClaudeWidgetsPage from './ClaudeWidgetsPage';
 import ColibriPage from './ColibriPage';
 import FastPage from './FastPage';
 import IgYtSkillPage from './IgYtSkillPage';
@@ -278,6 +279,7 @@ export default function App() {
         </a>
 
         {activeResource ||
+        resourceId === 'claude-widget-promptlari' ||
         resourceId === 'wef-2027' ||
         resourceId === 'token' ||
         resourceId === 'ai-wrapped' ||
@@ -327,7 +329,9 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'wef-2027' ? (
+      {resourceId === 'claude-widget-promptlari' ? (
+        <ClaudeWidgetsPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'wef-2027' ? (
         <Wef2027Page onBackHome={() => navigateHome()} />
       ) : resourceId === 'tbb-rehber' ? (
         <TbbRehberPage onBackHome={() => navigateHome()} />

@@ -146,6 +146,18 @@ export const VIDEOS: VideoItem[] = [
 
 export const DOWNLOADS: DownloadResource[] = [
   {
+    id: 'claude-widget-promptlari',
+    keyword: 'WIDGET',
+    title: "Claude ile Kod Yazmadan Kendi Telefon Widget'ını Yap (36 Hareketli Örnek)",
+    category: 'Prompt',
+    format: '36 Hareketli MP4 · Tek Paket (.zip)',
+    size: '16,2 KB',
+    desc: "Claude mobil uygulamasının Home Screen Widgets (Beta) özelliğiyle kod yazmadan tek promptla yapılabilen 36 canlı telefon widget'ı, hareketli önizlemeleri, kopyala-yapıştır promptları ve tek ZIP paketi.",
+    fileUrl: '/downloads/Claude-Widget-Prompt-Paketi.zip',
+    fileName: 'Claude-Widget-Prompt-Paketi.zip',
+    cover: '/kapaklar/claude-widget-promptlari.jpg',
+  },
+  {
     id: 'tbb-rehber',
     keyword: 'REHBER',
     title: 'Dilekçeyi Yapay Zekâ Yazdı. Ücret Düşer mi? — TBB Tavsiye Rehberi',

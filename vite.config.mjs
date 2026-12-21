@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(rootDir, 'index.html'),
         wef2027: resolve(rootDir, 'wef-2027/index.html'),
+        claudeWidgetPromptlari: resolve(rootDir, 'claude-widget-promptlari/index.html'),
       },
     },
   },

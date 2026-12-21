@@ -3,6 +3,7 @@ import { foldText } from './turkishText';
 
 /** Temiz URL'i olan sayfalar (<slug>/index.html). */
 const PATH_ROUTES: Record<string, string> = {
+  '/claude-widget-promptlari': 'claude-widget-promptlari',
   '/wef-2027': 'wef-2027',
 };
 
