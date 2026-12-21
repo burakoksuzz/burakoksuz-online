@@ -21,6 +21,7 @@ import {
 import AnimationsPage from './AnimationsPage';
 import BilgePage from './BilgePage';
 import CavemanPage from './CavemanPage';
+import ClaudeWidgetsPage from './ClaudeWidgetsPage';
 import ColibriPage from './ColibriPage';
 import FastPage from './FastPage';
 import IgYtSkillPage from './IgYtSkillPage';
@@ -88,6 +89,9 @@ function formatTime(totalSeconds: number) {
 
 function parseResourceHash(): string | null {
   const normalizedPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  if (normalizedPath === '/claude-widget-promptlari') {
+    return 'claude-widget-promptlari';
+  }
   if (normalizedPath === '/wef-2027') {
     return 'wef-2027';
   }
@@ -99,6 +103,18 @@ function parseResourceHash(): string | null {
     decodedHash = hash;
   }
   const normalizedHash = decodedHash.replace(/\/+$/, '');
+  if (
+    normalizedHash === '#/claude-widget-promptlari' ||
+    normalizedHash === '#/CLAUDE-WIDGET-PROMPTLARI' ||
+    normalizedHash === '#/widget' ||
+    normalizedHash === '#/WIDGET' ||
+    normalizedHash === '#/WİDGET' ||
+    normalizedHash === '#/wİdget' ||
+    normalizedHash === '#/kaynak/widget' ||
+    normalizedHash === '#/kaynak/WIDGET'
+  ) {
+    return 'claude-widget-promptlari';
+  }
   if (normalizedHash === '#/wef-2027' || normalizedHash === '#/WEF-2027') {
     return 'wef-2027';
   }
@@ -369,6 +385,7 @@ export default function App() {
         </a>
 
         {activeResource ||
+        resourceId === 'claude-widget-promptlari' ||
         resourceId === 'wef-2027' ||
         resourceId === 'token' ||
         resourceId === 'ai-wrapped' ||
@@ -418,7 +435,9 @@ export default function App() {
       </header>
 
       {/* ROUTE 1: Dedicated Pages */}
-      {resourceId === 'wef-2027' ? (
+      {resourceId === 'claude-widget-promptlari' ? (
+        <ClaudeWidgetsPage onBackHome={() => navigateHome()} />
+      ) : resourceId === 'wef-2027' ? (
         <Wef2027Page onBackHome={() => navigateHome()} />
       ) : resourceId === 'tbb-rehber' ? (
         <TbbRehberPage onBackHome={() => navigateHome()} />
