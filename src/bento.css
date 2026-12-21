@@ -1290,6 +1290,24 @@ button {
   color: var(--ink);
 }
 
+/* Arama sonucu boş */
+.bento-search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.bento-search-empty h3,
+.bento-search-empty p {
+  margin: 0;
+}
+
+.bento-search-empty p {
+  margin-bottom: 8px;
+  color: var(--secondary);
+}
+
 /* Downloads grid */
 .bento-download-grid {
   display: grid;

@@ -37,6 +37,8 @@ import TokenPage from './TokenPage';
 import Wef2027Page from './Wef2027Page';
 import WrappedPage from './wrapped/WrappedPage';
 import { SHARE_PALETTE_IDS, SPOTIFY_PALETTES } from './wrapped/palettes';
+import { aliasesFor, parseRoute } from './routes';
+import { matchesSearch } from './turkishText';
 import {
   ABOUT_INFO,
   DOWNLOADS,
@@ -87,114 +89,7 @@ function formatTime(totalSeconds: number) {
 }
 
 function parseResourceHash(): string | null {
-  const normalizedPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-  if (normalizedPath === '/wef-2027') {
-    return 'wef-2027';
-  }
-  const hash = window.location.hash;
-  let decodedHash = hash;
-  try {
-    decodedHash = decodeURIComponent(hash);
-  } catch {
-    decodedHash = hash;
-  }
-  const normalizedHash = decodedHash.replace(/\/+$/, '');
-  if (normalizedHash === '#/wef-2027' || normalizedHash === '#/WEF-2027') {
-    return 'wef-2027';
-  }
-  if (
-    normalizedHash === '#/rehber' ||
-    normalizedHash === '#/REHBER' ||
-    normalizedHash === '#/tbb' ||
-    normalizedHash === '#/TBB' ||
-    normalizedHash === '#/tbb-rehber' ||
-    normalizedHash === '#/TBB-REHBER' ||
-    normalizedHash === '#/kaynak/rehber' ||
-    normalizedHash === '#/kaynak/tbb' ||
-    normalizedHash === '#/kaynak/tbb-rehber'
-  ) {
-    return 'tbb-rehber';
-  }
-  if (
-    normalizedHash === '#/site' ||
-    normalizedHash === '#/SITE' ||
-    normalizedHash === '#/SİTE' ||
-    normalizedHash === '#/sİte' ||
-    normalizedHash === '#/site-kurulum' ||
-    normalizedHash === '#/3-katman' ||
-    normalizedHash === '#/kaynak/site'
-  ) {
-    return 'site';
-  }
-  if (
-    normalizedHash === '#/kalkan' ||
-    normalizedHash === '#/KALKAN' ||
-    normalizedHash === '#/shannon' ||
-    normalizedHash === '#/SHANNON' ||
-    normalizedHash === '#/kaynak/kalkan'
-  ) {
-    return 'shannon';
-  }
-  if (
-    normalizedHash === '#/skill' ||
-    normalizedHash === '#/SKILL' ||
-    normalizedHash === '#/ig-yt-skill' ||
-    normalizedHash === '#/IG-YT-SKILL' ||
-    normalizedHash === '#/ig-yt skill' ||
-    normalizedHash === '#/IG-YT SKILL'
-  ) {
-    return 'ig-yt-skill';
-  }
-  if (
-    normalizedHash === '#/kafa' ||
-    normalizedHash === '#/KAFA' ||
-    normalizedHash === '#/kafa-performans' ||
-    normalizedHash === '#/KAFA-PERFORMANS'
-  ) {
-    return 'kafa-performans';
-  }
-  if (
-    normalizedHash === '#/sculta' ||
-    normalizedHash === '#/SCULTA'
-  ) {
-    return 'sculta';
-  }
-  if (
-    normalizedHash === '#/sinema' ||
-    normalizedHash === '#/SINEMA' ||
-    normalizedHash === '#/SİNEMA' ||
-    normalizedHash === '#/sİnema'
-  ) {
-    return 'sinema';
-  }
-  if (hash === '#/colibri' || hash === '#/COLIBRI' || hash === '#/model' || hash === '#/MODEL') {
-    return 'colibri';
-  }
-  if (hash === '#/colibri/tablo' || hash === '#/model/tablo') {
-    return 'colibri-tablo';
-  }
-  if (hash === '#/colibri/kurulum' || hash === '#/model/kurulum') {
-    return 'colibri-kurulum';
-  }
-  if (hash === '#/bilge' || hash === '#/BILGE') {
-    return 'bilge';
-  }
-  if (hash === '#/fast' || hash === '#/FAST') {
-    return 'fast';
-  }
-  if (hash === '#/wrapped' || hash === '#/kaynak/ai-wrapped') {
-    return 'ai-wrapped';
-  }
-  if (hash === '#/openreply' || hash === '#/kurulum') {
-    return 'openreply';
-  }
-  if (hash === '#/openreply-akis') {
-    return 'openreply-akis';
-  }
-  if (hash.startsWith('#/kaynak/')) {
-    return decodeURIComponent(hash.slice('#/kaynak/'.length));
-  }
-  return null;
+  return parseRoute(window.location.pathname, window.location.hash);
 }
 
 export default function App() {
@@ -211,6 +106,8 @@ export default function App() {
   );
   const [activeVideoIdx, setActiveVideoIdx] = useState(defaultPreviewIdx);
   const [cardVideoPlaying, setCardVideoPlaying] = useState(false);
+  const [cardVideoTime, setCardVideoTime] = useState(0);
+  const [cardVideoProgress, setCardVideoProgress] = useState(0);
   const cardVideoRef = useRef<HTMLVideoElement | null>(null);
 
   // How it works segmented step
@@ -260,6 +157,13 @@ export default function App() {
     };
   }, []);
 
+  // Bölümler React ile sonradan çizildiği için tarayıcı #videolar, #dosyalar gibi linklere ilk açılışta inemez
+  useEffect(() => {
+    const { hash } = window.location;
+    if (resourceId || hash.length < 2 || hash.startsWith('#/')) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }, [resourceId]);
+
   const navigateToResource = (id: string) => {
     setSelectedVideo(null);
     if (window.location.pathname !== '/') {
@@ -308,6 +212,11 @@ export default function App() {
     }
   }, [cardVideoPlaying, activeVideoIdx]);
 
+  useEffect(() => {
+    setCardVideoTime(0);
+    setCardVideoProgress(0);
+  }, [activeVideoIdx]);
+
   const handleStepClick = (idx: number) => {
     setActiveStep(idx);
     setStepHoldUntil(Date.now() + 7000);
@@ -324,16 +233,16 @@ export default function App() {
   );
 
   const filteredDownloads = useMemo(() => {
-    const q = downloadQuery.trim().toLowerCase();
-    return DOWNLOADS.filter((item) => {
-      const matchesCat = downloadCategory === 'Tümü' || item.category === downloadCategory;
-      const matchesQ =
-        !q ||
-        item.keyword.toLowerCase().includes(q) ||
-        item.title.toLowerCase().includes(q) ||
-        item.desc.toLowerCase().includes(q);
-      return matchesCat && matchesQ;
-    });
+    return DOWNLOADS.filter(
+      (item) =>
+        (downloadCategory === 'Tümü' || item.category === downloadCategory) &&
+        matchesSearch(downloadQuery, [
+          item.keyword,
+          item.title,
+          item.desc,
+          ...aliasesFor(item.id),
+        ]),
+    );
   }, [downloadQuery, downloadCategory]);
 
   const linkedPageIdFor = (video: VideoItem): string | undefined => video.downloadId;
@@ -723,6 +632,11 @@ export default function App() {
                     muted
                     loop
                     playsInline
+                    onTimeUpdate={(e) => {
+                      const { currentTime, duration } = e.currentTarget;
+                      setCardVideoTime(currentTime);
+                      setCardVideoProgress(duration > 0 ? currentTime / duration : 0);
+                    }}
                     className="bento-media-thumb"
                   />
                   <span className="bento-media-expand">İzle</span>
@@ -740,10 +654,14 @@ export default function App() {
                     <div className="bento-progress-track">
                       <div
                         className="bento-progress-fill"
-                        style={{ width: cardVideoPlaying ? '68%' : '36%' }}
+                        style={{ width: `${cardVideoProgress * 100}%` }}
                       />
                     </div>
-                    <span className="bento-progress-time">{activeVideo.duration}</span>
+                    <span className="bento-progress-time">
+                      {cardVideoTime > 0
+                        ? `${formatTime(cardVideoTime)} / ${activeVideo.duration}`
+                        : activeVideo.duration}
+                    </span>
                   </div>
 
                   <div className="bento-media-controls">
@@ -1012,6 +930,23 @@ export default function App() {
                 </button>
               ))}
             </div>
+
+            {filteredDownloads.length === 0 && (
+              <div className="bento-card bento-search-empty" role="status">
+                <h3>Aramana uygun dosya bulunamadı</h3>
+                <p>Videoda geçen kodu tek kelimeyle yazmayı dene ya da tüm dosyalara göz at.</p>
+                <button
+                  type="button"
+                  className="bento-btn-primary"
+                  onClick={() => {
+                    setDownloadQuery('');
+                    setDownloadCategory('Tümü');
+                  }}
+                >
+                  Tüm dosyaları göster
+                </button>
+              </div>
+            )}
 
             <div className="bento-download-grid">
               {filteredDownloads.map((item) => (
