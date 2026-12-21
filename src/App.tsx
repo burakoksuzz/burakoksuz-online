@@ -93,6 +93,17 @@ function parseResourceHash(): string | null {
   return parseRoute(window.location.pathname, window.location.hash);
 }
 
+const HOME_TITLE = 'Burak Öksüz — Yapay Zekâ (AI), Teknoloji & İçerik Merkezi';
+
+/** Kendi sekme başlığını ayarlamayan sayfalar için başlık. */
+function titleForResource(id: string): string | undefined {
+  if (id === 'ai-wrapped') return 'ChatGPT & Claude Wrapped';
+  const baseId = id.startsWith('colibri-') ? 'colibri' : id;
+  return (
+    DOWNLOADS.find((d) => d.id === baseId)?.title ?? VIDEOS.find((v) => v.downloadId === baseId)?.title
+  );
+}
+
 export default function App() {
   const [resourceId, setResourceId] = useState<string | null>(() => parseResourceHash());
 
@@ -157,6 +168,28 @@ export default function App() {
       window.removeEventListener('popstate', onRouteChange);
     };
   }, []);
+
+  // Sekme başlığı: başlığını kendi ayarlayan sayfalara dokunma, ana sayfaya dönünce sıfırla
+  useEffect(() => {
+    if (!resourceId) {
+      document.title = HOME_TITLE;
+      return;
+    }
+    const title = titleForResource(resourceId);
+    if (title && document.title === HOME_TITLE) document.title = `${title} | ${SITE_PROFILE.name}`;
+    return () => {
+      document.title = HOME_TITLE;
+    };
+  }, [resourceId]);
+
+  useEffect(() => {
+    if (!selectedVideo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedVideo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedVideo]);
 
   // Bölümler React ile sonradan çizildiği için tarayıcı #videolar, #dosyalar gibi linklere ilk açılışta inemez
   useEffect(() => {
@@ -1063,7 +1096,12 @@ export default function App() {
       {/* Video Preview Modal */}
       {selectedVideo && (
         <div className="bento-modal-backdrop" onClick={() => setSelectedVideo(null)}>
-          <div className="bento-modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="bento-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedVideo.title}
+            onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="bento-modal-close"

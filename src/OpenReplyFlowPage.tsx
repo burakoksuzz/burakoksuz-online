@@ -16,6 +16,7 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react';
+import { copyText } from './clipboard';
 import {
   FLOW_NODES,
   SETUP_ROADMAP_STAGES,
@@ -162,7 +163,7 @@ export default function OpenReplyFlowPage({ onBackHome, onNavigate }: OpenReplyF
 
   const handleCopyStageCmd = async (cmd: string) => {
     try {
-      await navigator.clipboard.writeText(cmd);
+      await copyText(cmd);
       setCopiedCmd(true);
       window.setTimeout(() => setCopiedCmd(false), 1800);
     } catch {

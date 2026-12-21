@@ -14,6 +14,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
+import { matchesSearch } from './turkishText';
 import { LiveWidgetPreview } from './LiveWidgetPreview';
 import {
   HERO_HEADING,
@@ -287,16 +288,18 @@ export default function ClaudeWidgetsPage({ onBackHome }: ClaudeWidgetsPageProps
   }, []);
 
   const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLocaleLowerCase('tr-TR');
-    return WIDGET_ITEMS.filter((item) => {
-      const sectionMatch = selectedSection === 'ALL' || item.section === selectedSection;
-      if (!sectionMatch) return false;
-      if (!q) return true;
-      const haystack = `${item.id} ${item.num} ${item.title} ${item.purpose} ${item.source} ${item.prompt}`.toLocaleLowerCase(
-        'tr-TR',
-      );
-      return haystack.includes(q);
-    });
+    return WIDGET_ITEMS.filter(
+      (item) =>
+        (selectedSection === 'ALL' || item.section === selectedSection) &&
+        matchesSearch(searchQuery, [
+          String(item.id),
+          item.num,
+          item.title,
+          item.purpose,
+          item.source,
+          item.prompt,
+        ]),
+    );
   }, [selectedSection, searchQuery]);
 
   const groupedSections = useMemo(() => {

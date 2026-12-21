@@ -18,6 +18,7 @@ import {
   Terminal,
   Wrench,
 } from 'lucide-react';
+import { copyText } from './clipboard';
 import {
   AI_ASSISTANT_PROMPT,
   ENV_TEMPLATE_TEXT,
@@ -92,7 +93,7 @@ export default function OpenReplyPage({ onBackHome, onNavigate }: OpenReplyPageP
 
   const handleCopy = async (key: string, text: string) => {
     try {
-      await navigator.clipboard.writeText(text);
+      await copyText(text);
       setCopiedKey(key);
       window.setTimeout(() => {
         setCopiedKey((cur) => (cur === key ? null : cur));

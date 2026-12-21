@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Sparkles,
 } from 'lucide-react';
+import { copyText } from './clipboard';
 import {
   CATEGORIES,
   CONTEXT_SHARE,
@@ -172,7 +173,7 @@ export default function CavemanPage({ onBackHome, onNavigate }: CavemanPageProps
 
   const handleCopyPrompt = async () => {
     try {
-      await navigator.clipboard.writeText('Kısa ve öz cevap ver.');
+      await copyText('Kısa ve öz cevap ver.');
       setCopiedPrompt(true);
       window.setTimeout(() => setCopiedPrompt(false), 1800);
     } catch {

@@ -8,6 +8,7 @@ import {
   ExternalLink,
   Sparkles,
 } from 'lucide-react';
+import { copyText } from './clipboard';
 
 interface TokenDirectivesPageProps {
   onBackHome: () => void;
@@ -190,7 +191,7 @@ export default function TokenDirectivesPage({ onBackHome, onNavigate }: TokenDir
 
   const handleCopy = async (item: DirectiveItem) => {
     try {
-      await navigator.clipboard.writeText(item.code);
+      await copyText(item.code);
       setCopiedId(item.id);
       window.setTimeout(() => {
         setCopiedId((cur) => (cur === item.id ? null : cur));

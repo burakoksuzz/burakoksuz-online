@@ -13,6 +13,7 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
+import { matchesSearch } from './turkishText';
 import {
   ARCHITECTURE_DIAGRAMS,
   COLIBRI_LINKS,
@@ -229,16 +230,11 @@ export default function ColibriPage({ onBackHome, initialView = 'overview' }: Co
   }, [ramFilter, diskFilter]);
 
   const filteredCatalogModels = useMemo(() => {
-    const q = catalogQuery.trim().toLowerCase();
     return FULL_CATALOG_MODELS.filter((m) => {
       const okGroup = catalogGroup === 'all' || m.group === catalogGroup;
       const okRam = ramFilter === 'all' || m.ramTiers.includes(ramFilter);
       const okDisk = diskFilter === 'all' || m.disks.includes(diskFilter);
-      const okQ =
-        !q ||
-        m.name.toLowerCase().includes(q) ||
-        m.modelId.toLowerCase().includes(q) ||
-        m.note.toLowerCase().includes(q);
+      const okQ = matchesSearch(catalogQuery, [m.name, m.modelId, m.note]);
       return okGroup && okRam && okDisk && okQ;
     });
   }, [catalogGroup, ramFilter, diskFilter, catalogQuery]);

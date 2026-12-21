@@ -15,6 +15,7 @@ import {
   Sparkles,
   Terminal,
 } from 'lucide-react';
+import { copyText } from './clipboard';
 import { SITE_PROFILE } from './siteData';
 import './ig-yt-skill.css';
 
@@ -374,12 +375,12 @@ export default function IgYtSkillPage({ onBackHome }: IgYtSkillPageProps) {
 
   const copyQuickPrompt = () => {
     const text = 'Bunu bilgisayarıma kur';
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(text).then(() => {
+    copyText(text)
+      .then(() => {
         setCopiedQuickPrompt(true);
         window.setTimeout(() => setCopiedQuickPrompt(false), 1800);
-      });
-    }
+      })
+      .catch(() => setCopiedQuickPrompt(false));
   };
 
   return (

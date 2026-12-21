@@ -14,6 +14,8 @@ import {
   Search,
   Sparkles,
 } from 'lucide-react';
+import { copyText } from './clipboard';
+import { matchesSearch } from './turkishText';
 import { ANIMATION_PROMPTS, type AnimationPrompt } from './animationsData';
 import { LIVE_DEMOS, LiveAnimationCanvas, type DemoKey } from './AnimationDemos';
 
@@ -46,15 +48,9 @@ export default function AnimationsPage({ onBackHome }: AnimationsPageProps) {
   );
 
   const filteredPrompts = useMemo(() => {
-    const q = query.trim().toLowerCase();
     return ANIMATION_PROMPTS.filter((item) => {
       const catOk = selectedCategory === 'Tümü' || item.category === selectedCategory;
-      const qOk =
-        !q ||
-        item.num.includes(q) ||
-        item.title.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q);
+      const qOk = matchesSearch(query, [item.num, item.title, item.summary, item.category]);
       return catOk && qOk;
     });
   }, [selectedCategory, query]);
@@ -63,7 +59,7 @@ export default function AnimationsPage({ onBackHome }: AnimationsPageProps) {
 
   const handleCopy = async (item: AnimationPrompt) => {
     try {
-      await navigator.clipboard.writeText(item.prompt);
+      await copyText(item.prompt);
       setCopiedId(item.id);
       window.setTimeout(() => {
         setCopiedId((cur) => (cur === item.id ? null : cur));
@@ -118,7 +114,15 @@ export default function AnimationsPage({ onBackHome }: AnimationsPageProps) {
           </p>
 
           <div className="ec-hero-cta-row">
-            <a href="#promptlar" className="ec-btn-cobalt">
+            <a
+              href="#promptlar"
+              className="ec-btn-cobalt"
+              onClick={(e) => {
+                // Hash değişirse App ana sayfaya döner; yalnızca bölüme kaydır
+                e.preventDefault();
+                document.getElementById('promptlar')?.scrollIntoView({ block: 'start' });
+              }}
+            >
               50 Promptu Gör <ArrowDown size={15} />
             </a>
             <a
